@@ -35,9 +35,18 @@ python3 -m http.server 8000
 
 | 파일 | 설명 |
 |---|---|
-| `index.html` | 게임 본체 (HTML/CSS/JS/이미지 모두 인라인, 외부 요청 없음) |
+| `index.html` | 게임 본체 (HTML/CSS/JS/이미지 모두 인라인 + GoatCounter 집계 스크립트 1줄) |
+| `og-image.jpg` | 링크 공유 썸네일 (1200×630) |
 | `README.md` | 이 문서 |
 
 ## 배포
 
-GitHub Pages (`main` 브랜치 루트)로 배포됩니다. 소스는 `work/survival-boss-v3/src/` → `python3 work/survival-boss-v3/build.py` 로 빌드합니다.
+GitHub Pages (`main` 브랜치 루트)로 배포됩니다. 소스는 `work/survival-boss-v3/src/` →
+`python3 work/survival-boss-v3/build.py` 로 빌드하고, `python3 work/survival-boss-v3/make_pages.py` 로
+OG/Twitter 메타 8줄 + GoatCounter 스크립트를 붙여 `deploy/survival-boss-pages/index.html` 을 만듭니다.
+
+- **방문·플레이 집계 (GoatCounter)**: `https://survival-boss.goatcounter.com/count` — `<head>` 의 `count.js` 스크립트로 페이지뷰를,
+  게임 소스의 `gcEvent()` 훅으로 `ev/start` · `ev/stage_clear_<1..12>` · `ev/stage_fail_<1..12>` · `ev/boss_clear_<id>` ·
+  `ev/boss_fail_<id>` · `ev/ending_clear` · `ev/challenge_share` · `ev/bad_review_share` 이벤트를 보냅니다.
+- 이 스크립트는 **GitHub Pages 배포본에만** 들어갑니다(피클 미니앱 빌드 `mini-apps/survival-boss/index.html` 에는 넣지 않음 — 외부 요청 0 원칙).
+  훅은 `window.goatcounter` 가 없으면 조용히 무시하므로 오프라인·광고 차단·미니앱에서도 오류가 없습니다.
