@@ -1738,9 +1738,9 @@ button:active { transform: translateY(2px); }
 .bc-how { font-family: var(--f-title); font-size: 15px; line-height: 1.3; color: #fff; margin-top: 5px; background: rgba(0,0,0,.35); border-radius: 12px; padding: 7px 9px; border: 1px solid rgba(255,211,77,.45); word-break: keep-all; }
 .bc-how small { font-size: 12.5px; color: #FFE0A0; }
 .bc-line { font-family: var(--f-title); font-size: 12.5px; line-height: 1.25; color: #FFE0A0; margin-top: 5px; word-break: keep-all; }
-.bc-info { display: flex; justify-content: center; gap: 8px; margin-top: 7px; font-family: var(--f-title); font-size: 13px; color: #FFE9C4; }
+.bc-info { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 8px; margin-top: 7px; font-family: var(--f-title); font-size: 13px; color: #FFE9C4; }
 .bc-info span { background: rgba(0,0,0,.42); border: 1px solid #A85A2A; border-radius: 10px; padding: 4px 9px; }
-.bc-info b { font-family: var(--f-num); font-size: 16px; color: #FFD34D; }
+.bc-info b { font-family: var(--f-num); font-size: 14.5px; color: #FFD34D; }
 .bc-note { margin-top: 6px; font-size: 11.5px; line-height: 1.32; color: #FFD0C0; font-weight: 600; }
 .bc-start { width: 100%; margin-top: 9px; font-size: 20px; padding: 14px 10px; animation: bcBtn 0.8s ease-in-out infinite; }
 @keyframes bcBtn { 0%, 100% { box-shadow: 0 4px 0 #6A0E16, 0 0 8px rgba(255,120,80,.5); } 50% { box-shadow: 0 4px 0 #6A0E16, 0 0 22px rgba(255,200,80,.95); } }
@@ -2243,9 +2243,9 @@ const STAGES = [
   {
     id: 'mar', month: '3월', name: '첫 부가세', goal: 7800000, duration: 150,
     rent: 1200000, costRate: 0.28,
-    tier: '핫플', stars: '★★★', starN: 3, tierTag: '3월 · 핫플 (4테이블 + 중간보스 🎬 유튜버 먹튀단)', tagline: '4테이블 · 개진상 3톡 · 기억력 페이드 · 중간보스 🎬 유튜버(카메라 앵글 6번 밀어내기!)',
+    tier: '핫플', stars: '★★★', starN: 3, tierTag: '3월 · 핫플 (4테이블 + 중간보스 🎬 유튜버 먹튀단)', tagline: '4테이블 · 개진상 3톡 · 기억력 페이드 · 중간보스 🎬 유튜버(🔴 REC 타이밍 반격 · 30초 버티기!)',
     weather: 'petal', weatherIcon: '🌸', theme: 'mar', atmo: 'dusk',
-    intro: '테이블 4개 풀가동! 34초쯤 악명 유튜버 먹튀단이 들이닥쳐요 — 주문을 쳐내며 카메라 앵글을 6번 밀어내라! (스와이프 · 탭 4번 보조) 보스전 동안 본편 타이머는 멈춰요!',
+    intro: '테이블 4개 풀가동! 34초쯤 악명 유튜버 먹튀단이 들이닥쳐요 — 30초만 버텨요! 🔴 REC 켜질 때만 스와이프로 밀어내 반격! (REC 중 연속 탭 3번도 OK) 보스전 동안 본편 타이머는 멈춰요!',
     tables: 4, wave: { min: 3, max: 4, grow: 0.08 }, pat: 12.5, item2: 0.28, unitRate: 0.00166, dirt: 0.23,
     waveGap: 0.32, fadeFrom: 0.40, fadeAfter: 1.5, scrambleFrom: 0.04, villainMul: 0.80, villainLimitMul: 1.1,
     villainHp: 2, landlordHp: 3, inspectorFine: 700000, influencerBonus: 850000,
@@ -2266,9 +2266,9 @@ const STAGES = [
   {
     id: 'apr', month: '4월', name: '벚꽃 피크', goal: 8000000, duration: 150,
     rent: 1500000, costRate: 0.28,
-    tier: '성장', stars: '★★☆', starN: 2, tierTag: '4월 · 성장 (봄 피크 + 중간보스 🏪 프랜차이즈)', tagline: '4테이블 · 벚꽃 배경 · 점심 러시 · 중간보스 🏪 프랜차이즈(전단지 7장 떼어내기!)',
+    tier: '성장', stars: '★★☆', starN: 2, tierTag: '4월 · 성장 (봄 피크 + 중간보스 🏪 프랜차이즈)', tagline: '4테이블 · 벚꽃 배경 · 점심 러시 · 중간보스 🏪 프랜차이즈(전단지 떼기 + 주문 4잔!)',
     weather: 'petal', weatherIcon: '🌸', theme: 'apr', atmo: 'spring',
-    intro: '벚꽃 흩날리는 봄 피크 시즌! 34초쯤 옆집 프랜차이즈가 기습 오픈 — 주문을 쳐내며 매장에 붙은 전단지 7장을 길게 누르거나 끌어서 떼어내요! (탭 5번 보조)',
+    intro: '벚꽃 흩날리는 봄 피크 시즌! 34초쯤 옆집 프랜차이즈가 기습 오픈 — 전단지는 꾹 누르거나 밀어서 떼고 (연속 탭 5번도 OK), 동시에 주문 4잔을 서빙하면 승리!',
     tables: 4, wave: { min: 3, max: 4, grow: 0.16 }, pat: 13.0, item2: 0.29, item3: 0.0, unitRate: 0.00170, dirt: 0.23,
     waveGap: 0.30, fadeFrom: null, fadeAfter: null, scrambleFrom: 0.06, villainMul: 0.78, villainLimitMul: 1.12,
     villainHp: 2, landlordHp: 2, inspectorFine: 800000, influencerBonus: 1000000,
@@ -2334,9 +2334,9 @@ const STAGES = [
   {
     id: 'jun', month: '6월', name: '장마 위생 점검', goal: 9300000, duration: 150,
     rent: 1800000, costRate: 0.29,
-    tier: '위기', stars: '★★★', starN: 3, tierTag: '6월 · 위기 (장마 + 중간보스 🧹 구청 위생 점검단)', tagline: '4테이블 · 장마 비 · 기억력 페이드 · 중간보스 🧹 위생 점검단(얼룩 4곳 문지르기!)',
+    tier: '위기', stars: '★★★', starN: 3, tierTag: '6월 · 위기 (장마 + 중간보스 🧹 구청 위생 점검단)', tagline: '4테이블 · 장마 비 · 기억력 페이드 · 중간보스 🧹 위생 점검단(얼룩 닦기 + 테이블 3초 안에 치우기!)',
     weather: 'rain', weatherIcon: '🌧️', theme: 'jun', atmo: 'rain',
-    intro: '장마가 시작됐어요! 후반 주문표가 흐려지고, 40초쯤 구청 위생 점검단이 들이닥쳐요 — 주문을 쳐내며 매장 얼룩 4곳을 문질러 싹 닦아요! (드래그 · 탭 보조) 보스전 동안 본편 타이머는 멈춰요!',
+    intro: '장마가 시작됐어요! 후반 주문표가 흐려지고, 40초쯤 구청 위생 점검단이 들이닥쳐요 — 32초 동안 얼룩은 문질러 닦고(탭 5번도 OK), 더러운 테이블은 3초 안에 치워요! 보스전 동안 본편 타이머는 멈춰요!',
     tables: 4, wave: { min: 3, max: 4, grow: 0.10 }, pat: 12.5, item2: 0.30, item3: 0.05, unitRate: 0.00146, dirt: 0.22,
     waveGap: 0.26, fadeFrom: 0.55, fadeAfter: 1.6, scrambleFrom: 0.06, villainMul: 0.82, villainLimitMul: 1.08,
     villainHp: 2, landlordHp: 2, inspectorFine: 900000, influencerBonus: 1150000,
@@ -2421,9 +2421,9 @@ const STAGES = [
   {
     id: 'aug', month: '8월', name: '사장님 투병', goal: 10900000, duration: 150,
     rent: 2100000, costRate: 0.30,
-    tier: '노무', stars: '★★★', starN: 3, tierTag: '8월 · 노무 (폭염 + 중간보스 📋 근로감독관 + 사장님 투병)', tagline: '4테이블 · 중간보스 📋 근로감독관(서류 6장 ✓ 체크!) · 사장님 투병(쌍화탕으로 즉시 회복)',
+    tier: '노무', stars: '★★★', starN: 3, tierTag: '8월 · 노무 (폭염 + 중간보스 📋 근로감독관 + 사장님 투병)', tagline: '4테이블 · 중간보스 📋 근로감독관(정상 ✓ / 오류 ✗ 6장 분류!) · 사장님 투병(쌍화탕으로 즉시 회복)',
     weather: 'heat', weatherIcon: '🔥', theme: 'aug', atmo: 'summer',
-    intro: '폭염 한복판, 30초쯤 근로감독관이 들이닥쳐요 — 주문을 쳐내며 근로계약서·주휴수당·연장수당·급여명세서 6장에 ✓를 그어라! (스와이프 · 탭 3번 보조) 그 뒤엔 몸살·허리 삐끗 투병도 조심!',
+    intro: '폭염 한복판, 30초쯤 근로감독관이 들이닥쳐요 — 정상 서류는 오른쪽으로 밀어 ✓ 제출, 누락·오류는 왼쪽으로 밀어 ✗ 보완! 6장을 정확히 분류하라 (오판 3번이면 시정명령) 그 뒤엔 몸살·허리 삐끗 투병도 조심!',
     tables: 4, wave: { min: 3, max: 4, grow: 0.10 }, pat: 12.2, item2: 0.30, item3: 0.05, unitRate: 0.00135, dirt: 0.22,
     waveGap: 0.22, fadeFrom: 0.5, fadeAfter: 1.55, scrambleFrom: 0.06, villainMul: 0.84, villainLimitMul: 1.06,
     villainHp: 2, landlordHp: 2, inspectorFine: 1000000, influencerBonus: 1300000,
@@ -2512,9 +2512,9 @@ const STAGES = [
   {
     id: 'oct', month: '10월', name: '단풍 가성비', goal: 13000000, duration: 150,
     rent: 2500000, costRate: 0.30,
-    tier: '재계약', stars: '★★★', starN: 3, tierTag: '10월 · 재계약 (중간보스 🏢 건물주 재계약 · 독소조항 X긋기)', tagline: '4테이블 · 중간보스 🏢 건물주 재계약(독소조항 6개 X긋기!) · 내 상가 보유 시 🍂 가을 단체주문 대란!',
+    tier: '재계약', stars: '★★★', starN: 3, tierTag: '10월 · 재계약 (중간보스 🏢 건물주 재계약 · 독소 ✗ / 정상 ✓)', tagline: '4테이블 · 중간보스 🏢 건물주 재계약(독소조항 20종 vs 정상 조항 10종 구분!) · 내 상가 보유 시 🍂 가을 단체주문 대란!',
     weather: 'leaves', weatherIcon: '🍁', theme: 'oct', atmo: 'autumn',
-    intro: '가을 단풍과 함께 건물주가 재계약서를 들고 와요! 34초쯤 등장 — 주문을 쳐내며 독소조항 6개에 X를 그어 무효로! (스와이프 · 탭 4번 보조) 내 상가 매입권이 있으면 🍂 가을 단체주문 대란으로 바뀌어요!',
+    intro: '가을 단풍과 함께 건물주가 재계약서를 들고 와요! 34초쯤 등장 — 독소조항은 왼쪽으로 밀어 X(7초 넘기면 서명!), 정상 조항은 오른쪽으로 밀어 통과! 오판 3번이면 실패! 내 상가 매입권이 있으면 🍂 가을 단체주문 대란으로 바뀌어요!',
     tables: 4, wave: { min: 3, max: 4, grow: 0.08 }, pat: 11.6, item2: 0.34, item3: 0.10, unitRate: 0.00122, dirt: 0.24,
     waveGap: 0.20, fadeFrom: 0.34, fadeAfter: 1.4, scrambleFrom: 0.04, villainMul: 0.86, villainLimitMul: 1.05,
     villainHp: 2, landlordHp: 3, inspectorFine: 1200000, influencerBonus: 1600000, bias: 'lb',
@@ -2606,9 +2606,9 @@ const STAGES = [
   {
     id: 'dec', month: '12월', name: '연말 대란', goal: 16400000, duration: 150,
     rent: 3100000, costRate: 0.32,
-    tier: '완주', stars: '★★★★', starN: 4, tierTag: '12월 · 완주 (최종보스 🧾 국세청 세무조사 + 연말 대란)', tagline: '4테이블 · 최종보스 🧾 국세청 세무조사(55초 · 현금영수증·세금계산서·매입증빙 10개 맞추기!) · 내 상가 보유와 무관하게 무조건 등장!',
+    tier: '완주', stars: '★★★★', starN: 4, tierTag: '12월 · 완주 (최종보스 🧾 국세청 세무조사 + 연말 대란)', tagline: '4테이블 · 최종보스 🧾 국세청 세무조사(정상 ✓ / 허위·누락 ✗ 8건 분류 + 연말 주문 4잔!) · 내 상가 보유와 무관하게 무조건 등장!',
     weather: 'snow', weatherIcon: '❄️', theme: 'dec', atmo: 'winter',
-    intro: '드디어 12월, 연말 대란! 36초쯤 최종보스 🧾 국세청 세무조사가 무조건 들이닥쳐요 — 주문을 쳐내며 현금영수증·세금계산서·매입증빙 10건을 맞춰 제출하라! (스와이프 업 · 탭 보조) 실패하면 추징금이에요!',
+    intro: '드디어 12월, 연말 대란! 36초쯤 최종보스 🧾 국세청 세무조사가 무조건 들이닥쳐요 — 정상 증빙은 오른쪽으로 밀어 ✓ 제출, 허위·누락은 왼쪽으로 밀어 ✗ 보정! 8건 분류 + 연말 주문 4잔을 채우면 통과 (오판 3번이면 추징금)!',
     tables: 4, wave: { min: 3, max: 4, grow: 0.05 }, pat: 11.0, item2: 0.34, item3: 0.10, unitRate: 0.00126, dirt: 0.25,
     waveGap: 0.18, fadeFrom: 0.36, fadeAfter: 1.5, scrambleFrom: 0.03, villainMul: 0.90, villainLimitMul: 1.0,
     villainHp: 2, landlordHp: 3, inspectorFine: 1500000, influencerBonus: 2000000,
@@ -2659,67 +2659,81 @@ const STAGES = [
    · 조작은 드래그/스와이프가 주, 짧은 탭은 보조!
    ===================================================================== */
 const BOSS_DEFS = {
-  /* 3월 — 🎬 악명 유튜버 먹튀단: 카메라 앵글 밀어내기 */
+  /* 3월 — 🎬 악명 유튜버 먹튀단: 30초 버티기 + 🔴 REC 타이밍 반격 */
   foodie: {
     icon: '🎬', name: '악명 유튜버 먹튀단', short: '유튜버 먹튀단', cls: 'foodie', kind: 'mid',
-    act: '카메라 앵글 밀어내기', how: '카메라를 크게 스와이프로 밀어내기 <small>(탭 4번도 OK)</small>',
-    line: '34초 안에 카메라 앵글 6번 밀어내기! (스와이프 · 탭 4번 보조)',
-    banner: '🎬 악명 유튜버 먹튀단 등장! 주문 쳐내며 카메라 앵글을 6번 밀어내라 — 크게 스와이프!',
-    dur: 34, need: 6, tapNeed: 4, failFrac: 0.09, bonusFrac: 0.03, buff: 1.6, buffT: 10, buffName: '떡상 스타',
+    act: 'REC 타이밍 반격',
+    how: '🔴 <b>REC 켜지면 → 스와이프로 밀어내기!</b><br>⏳ REC 꺼진 땐 손대지 않기 <small>(REC 중 연속 탭 3번도 OK)</small>',
+    goal: '30초 버티기 · 분노 100% 미만',
+    line: '30초 버티기! 놓치면 악플 폭발 → 분노 100%면 실패',
+    banner: '🎬 유튜버 먹튀단! 🔴 REC 켜질 때만 밀어내 반격!',
+    dur: 30, need: 0, tapNeed: 3, failFrac: 0.09, bonusFrac: 0.03, buff: 1.6, buffT: 10, buffName: '떡상 스타',
     okBanner: '📸 떡상! 악명 유튜버 격퇴 — 10초 매출 ×1.6 + 보너스 순수익',
   },
-  /* 4월 — 🏪 옆집 프랜차이즈 기습 오픈: 전단지 떼어내기 */
+  /* 4월 — 🏪 옆집 프랜차이즈 기습 오픈: 전단지 정리 + 단골 주문 4잔 동시 달성 */
   franchise: {
     icon: '🏪', name: '옆집 프랜차이즈 기습 오픈', short: '프랜차이즈', cls: 'franchise', kind: 'mid',
-    act: '전단지 떼어내기', how: '전단지를 길게 누르거나 끌어서 떼기 <small>(탭 5번도 OK)</small>',
-    line: '34초 안에 전단지 7장 떼어내기! (길게 누르기 · 드래그 · 탭 5번 보조)',
-    banner: '🏪 옆집 프랜차이즈 기습 오픈! 주문 쳐내며 매장에 붙은 전단지 7장을 떼어내라!',
-    dur: 34, need: 7, tapNeed: 5, holdT: 0.55, failFrac: 0.09, bonusFrac: 0.04, buff: 1.25, buffT: 10, buffName: '단골 수호자',
-    okBanner: '🛡️ 전단지 싹 정리! 단골 방어 — 10초 매출 ×1.25 + 보너스 순수익',
+    act: '전단지 떼기 + 주문 4잔',
+    how: '📄 <b>전단지는 꾹 누르거나 밀어서 떼기!</b><br>☕ <b>동시에 주문 4잔 서빙하면 승리!</b> <small>(연속 탭 5번도 OK)</small>',
+    goal: '전단지 5장 + 주문 4잔',
+    line: '34초 · 전단지 5장 떼기 + 단골 주문 4잔!',
+    banner: '🏪 프랜차이즈 기습 오픈! 전단지 떼기 + 주문 4잔!',
+    dur: 34, need: 5, orderNeed: 4, tapNeed: 5, holdT: 0.55, spawnEvery: 2.6, failFrac: 0.09, bonusFrac: 0.04, buff: 1.25, buffT: 10, buffName: '단골 수호자',
+    okBanner: '🛡️ 전단지 싹 정리 + 단골 4잔 사수 — 10초 매출 ×1.25 + 보너스 순수익',
   },
-  /* 6월 — 🧹 구청 위생 점검단: 얼룩 문지르기 */
+  /* 6월 — 🧹 구청 위생 점검단: 32초 위생 점수 유지 (얼룩 닦기 + 더러운 테이블 3초 방치 금지) */
   hygiene: {
     icon: '🧹', name: '구청 위생 점검단', short: '위생 점검단', cls: 'hygiene', kind: 'mid',
-    act: '얼룩 문지르기', how: '얼룩 위를 문질러 닦기 <small>(드래그 · 탭 5번 보조)</small>',
-    line: '34초 안에 얼룩 4곳을 문질러 싹 닦기! (드래그 · 탭 보조)',
-    banner: '🧹 구청 위생 점검단 등장! 주문 쳐내며 매장 얼룩 4곳을 문질러 싹 닦아라!',
-    dur: 34, need: 4, tapNeed: 5, scrub: 100, failFrac: 0.10, bonusFrac: 0.03, buff: 1.5, buffT: 10, buffName: '위생 우수 업소',
+    act: '얼룩 닦기 + 테이블 치우기',
+    how: '🧽 <b>얼룩은 문질러서 닦기</b> <small>(탭 5번도 OK)</small><br>🍽️ <b>더러운 테이블은 3초 안에 치우기!</b>',
+    goal: '32초 유지 · 위생 점수 0% 초과',
+    line: '32초 버티기! 테이블 3초 방치하면 삐빅! 위생 -20%',
+    banner: '🧹 위생 점검단! 얼룩 닦기 + 테이블 3초 안에 치우기!',
+    dur: 32, need: 0, tapNeed: 5, scrub: 100, failFrac: 0.10, bonusFrac: 0.03, buff: 1.5, buffT: 10, buffName: '위생 우수 업소',
     okBanner: '🏅 위생 우수 업소! 10초 매출 ×1.5 + 보너스 순수익',
   },
-  /* 8월 — 📋 근로감독관: 근로계약서·주휴수당·연장수당·급여명세서 서류 체크 */
+  /* 8월 — 📋 근로감독관: 정상 ✓ / 누락·오류 ✗ 진짜·가짜 서류 구분 */
   labor: {
     icon: '📋', name: '근로감독관', short: '근로감독관', cls: 'labor', kind: 'mid',
-    act: '서류 체크 (✓)', how: '서류 카드를 스와이프해 ✓ 긋기 <small>(탭 3번도 OK)</small>',
-    line: '36초 안에 근로계약서·주휴수당·연장수당·급여명세서 6장에 ✓! (스와이프 · 탭 3번 보조)',
-    banner: '📋 근로감독관 등장! 주문 쳐내며 근로계약서·주휴수당·연장수당·급여명세서 6장에 ✓를 그어라!',
-    dur: 36, need: 6, tapNeed: 3, failFrac: 0.11, bonusFrac: 0.035, buff: 1.4, buffT: 10, buffName: '노무 청정 구역',
-    okBanner: '✅ 서류 완벽 제출! 노무 청정 구역 — 10초 매출 ×1.4 + 보너스 순수익',
+    act: '정상 ✓ / 오류 ✗ 구분',
+    how: '✅ <b>정상 서류 → 오른쪽으로 밀기 (✓ 제출)</b><br>❌ <b>누락·오류 → 왼쪽으로 밀기 (✗ 보완)</b> <small>아래 버튼 탭도 OK</small>',
+    goal: '정확 6장 · 오판 3회 미만',
+    line: '36초 · 정확히 6장! 오판 3번이면 시정명령',
+    banner: '📋 근로감독관! 정상은 ✓ · 누락·오류는 ✗ — 6장 분류!',
+    dur: 36, need: 6, maxWrong: 3, failFrac: 0.11, bonusFrac: 0.035, buff: 1.4, buffT: 10, buffName: '노무 청정 구역',
+    okBanner: '✅ 서류 완벽 분류! 노무 청정 구역 — 10초 매출 ×1.4 + 보너스 순수익',
   },
-  /* 10월 — 🏢 건물주 재계약: 독소조항 X긋기 (내 상가 매입권 보유 시 🍂 단체주문 대란으로 대체) */
+  /* 10월 — 🏢 건물주 재계약: 독소조항 20종 + 정상 조항 10종 구분 (내 상가 매입권 보유 시 🍂 단체주문 대란으로 대체) */
   lease: {
     icon: '🏢', name: '건물주 재계약', short: '건물주 재계약', cls: 'lease', kind: 'mid',
-    act: '독소조항 X긋기', how: '계약서 조항을 스와이프해 X 긋기 <small>(탭 4번도 OK)</small>',
-    line: '38초 안에 독소조항 6개에 X! (조항마다 10초 — 넘기면 서명!)',
-    banner: '🏢 건물주 재계약! 주문 쳐내며 독소조항 6개에 X를 그어 무효로 만들어라! (10초 넘기면 서명!)',
-    dur: 38, need: 6, tapNeed: 4, clauseT: 10, failFrac: 0.11, bonusFrac: 0.045, buff: 1.3, buffT: 12, buffName: '재계약 사수',
+    act: '독소 ✗ / 정상 ✓ 구분',
+    how: '❌ <b>독소조항 → 왼쪽으로 밀어 X</b> <small>(7초 넘기면 서명!)</small><br>✅ <b>정상 조항 → 오른쪽으로 밀어 통과</b> <small>버튼 탭도 OK</small>',
+    goal: '독소 5개 차단 · 오판 3회 미만',
+    line: '38초 · 독소조항 5개 차단! 정상 조항을 X로 지우면 오판',
+    banner: '🏢 건물주 재계약! 독소조항은 X · 정상 조항은 ✓ — 5개 차단!',
+    dur: 38, need: 5, clauseT: 7, maxWrong: 3, failFrac: 0.11, bonusFrac: 0.045, buff: 1.3, buffT: 12, buffName: '재계약 사수',
     okBanner: '🏢 재계약 사수! 12초 매출 ×1.3 + 보너스 순수익',
   },
   /* 10월 대체 — 🍂 가을 단체주문 대란 (내 상가 매입권 보유 시) */
   booked: {
     icon: '🍂', name: '가을 단체주문 대란', short: '단체주문 대란', cls: 'booked', kind: 'mid',
-    act: '단체주문 쳐내기', how: '쏟아지는 주문을 순서대로 쳐내기',
-    line: '36초 안에 단체 주문 9개 쳐내기! (주문 순서 타격)',
+    act: '단체주문 쳐내기',
+    how: '☕ <b>주문표 순서대로 주문 9잔 서빙!</b>',
+    goal: '주문 9잔',
+    line: '36초 · 단체 주문 9개 쳐내기!',
     banner: '🍂 내 상가 사장님! 건물주 없이 가을 단체주문 대란 — 36초 안에 주문 9개를 쳐내라!',
     dur: 36, need: 9, failFrac: 0.10, bonusFrac: 0.05, buff: 1.3, buffT: 14, buffName: '내 상가 사장님',
     okBanner: '🍂 가을 단체주문 완판! 14초 매출 ×1.3 + 보너스 순수익',
   },
-  /* 12월 최종보스 — 🧾 국세청 세무조사: 현금영수증·세금계산서·매입증빙 맞추기 (무조건 등장!) */
+  /* 12월 최종보스 — 🧾 국세청 세무조사: 정상/허위 증빙 분류 + 연말 주문 4잔 (무조건 등장!) */
   tax: {
     icon: '🧾', name: '국세청 세무조사', short: '국세청 세무조사', cls: 'tax', kind: 'final',
-    act: '증빙 서류 맞추기', how: '요청에 맞는 서류 카드를 위로 스와이프! <small>(탭도 OK)</small>',
-    line: '55초 안에 현금영수증 · 세금계산서 · 매입증빙 10건 맞추기! (스와이프 · 탭 보조)',
-    banner: '🧾 국세청 세무조사 시작! 주문 쳐내며 현금영수증·세금계산서·매입증빙 10건을 맞춰 제출하라!',
-    dur: 55, need: 10, failFrac: 0.15, bonusFrac: 0.06, buff: 1.5, buffT: 15, buffName: '세금 방어 성공',
+    act: '증빙 ✓/✗ + 주문 4잔',
+    how: '✅ <b>정상 증빙 → 오른쪽으로 밀기 (✓ 제출)</b><br>❌ <b>허위·누락 → 왼쪽으로 밀기 (✗ 보정)</b> + ☕ 주문 4잔 <small>버튼 탭도 OK</small>',
+    goal: '증빙 8건 + 주문 4잔 · 오판 3회 미만',
+    line: '45초 · 증빙 8건 분류 + 연말 주문 4잔! 오판 3번이면 추징금',
+    banner: '🧾 국세청 세무조사! 정상 ✓ · 허위 ✗ + 연말 주문 4잔!',
+    dur: 45, need: 8, orderNeed: 4, maxWrong: 3, failFrac: 0.15, bonusFrac: 0.06, buff: 1.5, buffT: 15, buffName: '세금 방어 성공',
     okBanner: '🧾 세무조사 통과! 세금 방어 성공 — 15초 매출 ×1.5 + 보너스 순수익',
   },
 };
@@ -2754,33 +2768,50 @@ const LEASE_TAUNTS = [
   '옆집은 이미 다 올렸던데요?',
   '오늘 안에 결정하세요!',
 ];
-/* ---- v5.1 8월 근로감독관 서류 4종 ---- */
-const LABOR_DOCS = [
-  { key: 'contract', icon: '📄', name: '근로계약서' },
-  { key: 'weekly', icon: '🗓️', name: '주휴수당' },
-  { key: 'overtime', icon: '⏰', name: '연장수당' },
-  { key: 'payslip', icon: '🧾', name: '급여명세서' },
+/* ---- v5.2 10월 보스 — 정상(공정) 조항 10종 (독소조항 20종과 섞여서 등장!) ---- */
+const LEASE_FAIR_CLAUSES = [
+  '법정 인상률(연 5% 이내) 준수',
+  '누수·구조 수리비는 건물주 부담',
+  '권리금 회수 기회 법정 보장',
+  '관리비 항목별 명세서 공개',
+  '계약 갱신은 3개월 전 서면 협의',
+  '보증금은 계약 종료 시 30일 내 반환',
+  '영업·휴업 시간은 임차인 자율',
+  '권리금 회수 시 건물주 방해 금지',
+  '화재·전기 안전점검은 건물주가 실시',
+  '임대차 계약 기간 2년 이상 보장',
 ];
-/* ---- v5.1 12월 최종보스 국세청 세무조사 — 증빙 서류 3종 + 요청 12종 ---- */
-const TAX_DOCS = [
-  { key: 'cash', icon: '🧾', name: '현금영수증' },
-  { key: 'invoice', icon: '📄', name: '세금계산서' },
-  { key: 'purchase', icon: '📦', name: '매입증빙' },
+/* ---- v5.2 8월 근로감독관 — 정상(ok:true) / 누락·오류(ok:false) 서류 12종 ---- */
+const LABOR_CARDS = [
+  { icon: '📄', title: '근로계약서', state: '서명 완료', ok: true },
+  { icon: '🗓️', title: '주휴수당', state: '정상 지급', ok: true },
+  { icon: '🧾', title: '급여명세서', state: '교부 완료', ok: true },
+  { icon: '⏰', title: '연장수당', state: '1.5배 가산 지급', ok: true },
+  { icon: '🏖️', title: '연차수당', state: '정상 지급', ok: true },
+  { icon: '📆', title: '최저임금', state: '기준 이상 지급', ok: true },
+  { icon: '📄', title: '근로계약서', state: '시급 누락', ok: false },
+  { icon: '⏰', title: '연장수당', state: '0원 표기', ok: false },
+  { icon: '🗓️', title: '주휴수당', state: '미지급', ok: false },
+  { icon: '🧾', title: '급여명세서', state: '교부 누락', ok: false },
+  { icon: '📆', title: '최저임금', state: '미달 지급', ok: false },
+  { icon: '🏖️', title: '연차수당', state: '미지급', ok: false },
 ];
-const TAX_DEMANDS = [
-  { key: 'cash', text: '손님이 현금 12,000원 결제하고 영수증을 달래요' },
-  { key: 'cash', text: '지갑을 두고 간 손님 — 현금 결제 확인 요청!' },
-  { key: 'cash', text: '현금 5만 원권 결제 — 소득공제 영수증 발급!' },
-  { key: 'cash', text: '테이크아웃 현금 결제 8,000원 — 영수증 요청' },
-  { key: 'invoice', text: '거래처 원두 대금 200만 원 — 청구서 발행!' },
-  { key: 'invoice', text: '우유 납품사에 150만 원 세금 포함 청구!' },
-  { key: 'invoice', text: '컵 포장재 도매상 거래 — 부가세 포함 계산서!' },
-  { key: 'invoice', text: '홈카페 원두 30박스 도매 판매 — 계산서 발급!' },
-  { key: 'purchase', text: '포장용 컵·빨대 40만 원에 샀어요 — 증빙 확인!' },
-  { key: 'purchase', text: '크루아상 생지 구입 영수증 60만 원!' },
-  { key: 'purchase', text: '우유·시럽 도매 구매 대금 — 매입 자료 제출!' },
-  { key: 'purchase', text: '원두 로스터리에서 산 원두 80만 원 — 거래 자료!' },
+/* ---- v5.2 12월 최종보스 국세청 — 정상(ok:true) / 허위·누락(ok:false) 증빙 12종 ---- */
+const TAX_EVIDENCE = [
+  { icon: '🧾', title: '현금영수증', state: '금액 일치', ok: true },
+  { icon: '📄', title: '매입 세금계산서', state: '사업자 일치', ok: true },
+  { icon: '💳', title: '카드 매출 전표', state: '정상 집계', ok: true },
+  { icon: '👥', title: '직원 급여 이체', state: '명세서 일치', ok: true },
+  { icon: '🏠', title: '임대료 납부 영수증', state: '정상', ok: true },
+  { icon: '📦', title: '포장재 매입 영수증', state: '정상', ok: true },
+  { icon: '🕳️', title: '매출 누락', state: '현금 미신고', ok: false },
+  { icon: '🚫', title: '가짜 세금계산서', state: '금액 불일치', ok: false },
+  { icon: '🍽️', title: '개인 식비', state: '사업비 처리', ok: false },
+  { icon: '🛍️', title: '법인카드 개인 쇼핑', state: '사적 사용', ok: false },
+  { icon: '🔁', title: '영수증 중복 처리', state: '이중 경비', ok: false },
+  { icon: '👻', title: '거래처 없는 매입', state: '가공 증빙', ok: false },
 ];
+
 
 /* ---- v5.1 🍢 미스테리 진상 (5월부터): 카페에 없는 뜬금없는 메뉴로 위장! ---- */
 const MYSTERY_MENUS = [
@@ -5814,14 +5845,21 @@ function leaveVillain(v) {
 }
 
 /* =====================================================================
-   v5.1 — 6보스 재배치 (3·4·6·8·10·12월) · 주문 병행 멀티태스킹 보스
-   공통 흐름:
-     ① startBoss → phase 'warn' (게임 전체 정지 · 본편 타이머/손님 인내심/스폰 모두 멈춤)
-        + WARNING 룰 카드(이름·크기 강조·1줄 조작법) + [🔥 보스전 시작!]
+   v5.2 — 6보스 기믹 대개편 (타이밍 · 진짜/가짜 판단 · 주문 병행)
+   공통 흐름 (v5.1 유지):
+     ① startBoss → phase 'warn' (게임 전체 정지 · WARNING 룰 카드 새 규칙 + [🔥 보스전 시작!])
      ② Game.startBossBattle() → phase 'active' — 본편 2:30 타이머는 계속 정지,
-        별도 보스 타이머(중간 34~38초 / 최종 55초)로 주문·손님과 병행 공방
+        별도 보스 타이머로 진행. 주문·손님·스폰은 계속 돌아간다!
      ③ 성공/실패 → phase 'done' → 본편 타이머 재개
-   조작: 드래그/스와이프가 주, 짧은 탭은 보조. 보스 판정은 '더러운 테이블 터치'를 절대 가로채지 않는다.
+   v5.2 6보스:
+     · 3월 foodie    — 30초 버티기 + 🔴 REC 켜질 때만 스와이프(탭 3번 보조) 반격 · 분노 게이지 100% 미만
+     · 4월 franchise — 전단지 정리(계속 새로 붙음 · 동시 최대 3장) + 단골 주문 4잔 동시 달성
+     · 6월 hygiene   — 32초 위생 점수 유지 (얼룩 닦기 + 더러운 테이블 3초 이상 방치 금지)
+     · 8월 labor     — 정상 ✓ / 누락·오류 ✗ 서류 6장 정확 분류 (오판 3회면 실패)
+     · 10월 lease    — 독소조항 20종 + 정상 조항 10종 혼합 → 독소 X 5개 이상 차단 (오판 3회면 실패)
+     · 12월 tax      — 정상/허위 증빙 8건 정확 분류 + 연말 주문 4잔 (오판 3회면 실패)
+   조작: 스와이프/드래그가 주, 짧은 탭(아래 버튼)은 보조.
+   보스 판정은 '더러운 테이블 터치'를 절대 가로채지 않는다.
    ===================================================================== */
 const BOSS_SPOTS = {
   hygiene: { u: 3.5, v: 4.2 }, foodie: { u: 3.6, v: 4.0 }, franchise: { u: 3.6, v: 3.8 },
@@ -5842,35 +5880,44 @@ function spawnBossVillain(kind) {
   return v;
 }
 
-/* ---------- v5.1 보스 태스크 레이아웃 (R.H 기준 적응형 · 390×844 / 360×740 모두) ---------- */
-function bossH() { return (typeof R !== 'undefined' && R.H) ? R.H : 539; }
-function bossTopBand() { return Math.max(150, Math.round(bossH() * 0.335)); }
+/* ---------- v5.2 보스 레이아웃 — 실제 캔버스 높이(390 기준 좌표계)에 맞춘다 (390×844 / 360×740 모두) ---------- */
+function bossH() {
+  try {
+    if (typeof R !== 'undefined' && R.cv && R.scale) {
+      const h = R.cv.clientHeight / R.scale;
+      if (h > 320) return Math.round(h);
+    }
+  } catch (e) { /* 캔버스 없음 → R.H 폴백 */ }
+  return (typeof R !== 'undefined' && R.H) ? Math.round(R.H) : 539;
+}
+/* 보스전 타이머 HUD 스트립: 주문표 레일(0~97) · 위기 바(97~143) 아래, 게임판 위쪽 여백(158~204)에 고정 */
+function bossHudRect() { return { x: 8, y: 158, w: 374, h: 46 }; }
+/* 판단형 카드(서류·조항·증빙) 중심 y — HUD 아래·버튼 위 */
+function bossCardY() { return Math.max(262, Math.round(bossH() * 0.5)); }
+/* 아래 ✓/✗ 버튼 (스와이프 보조) */
+function bossBtnY() { return Math.round(bossH() - 76); }
+function bossBtnRects() {
+  const y = bossBtnY();
+  return { left: { x: 12, y, w: 176, h: 46 }, right: { x: 202, y, w: 176, h: 46 } };
+}
 function bossBottomBandY() { return Math.round(bossH() - 62); }
 function bossFlyerSlots() {
   const H = bossH();
+  const y1 = Math.max(252, Math.round(H * 0.47));
   return [
-    { x: 66, y: Math.round(H * 0.45), rot: -0.1 },
-    { x: 330, y: Math.round(H * 0.42), rot: 0.12 },
-    { x: 196, y: Math.round(H - 74), rot: -0.04 },
+    { x: 70, y: y1, rot: -0.1 },
+    { x: 320, y: y1, rot: 0.12 },
+    { x: 196, y: Math.max(y1 + 96, Math.round(H - 98)), rot: -0.04 },
   ];
 }
 function bossStainSlots() {
   const H = bossH();
+  const y1 = Math.max(244, Math.round(H * 0.48));
   return [
-    { x: 80, y: Math.round(H * 0.455) },
-    { x: 336, y: Math.round(H * 0.47) },
-    { x: 112, y: Math.round(H - 108) },
-    { x: 306, y: Math.round(H - 100) },
-  ];
-}
-function bossLaborCards() {
-  /* v5.1 — 위기 바(위기 칩 줄) 아래에서 시작하도록 y0 고정 (390·360 모두 안전) */
-  const y0 = 154;
-  return [
-    { x: 114, y: y0, w: 148, h: 48 },
-    { x: 276, y: y0, w: 148, h: 48 },
-    { x: 114, y: y0 + 54, w: 148, h: 48 },
-    { x: 276, y: y0 + 54, w: 148, h: 48 },
+    { x: 82, y: y1 },
+    { x: 318, y: y1 + 6 },
+    { x: 104, y: Math.max(y1 + 96, Math.round(H - 112)) },
+    { x: 292, y: Math.max(y1 + 96, Math.round(H - 104)) },
   ];
 }
 
@@ -5887,12 +5934,14 @@ function startBoss(sub) {
   const b = {
     seq: G.bossSeq, sub, kind: sub, def, phase: 'warn', t: 0, dur: def.dur, need: def.need || 0, prog: 0,
     vid: null, result: null, reason: null, items: [], gesture: null, itemSeq: 0, tapAcc: 0,
-    spawned: 0, spawnT: 0, tauntT: 0, tauntN: 0, taps: 0,
-    clauseList: [], clauseIdx: 0, clauseT: 0, crossed: 0, signed: 0,
-    round: 1, roundT: 0, pendingRound2: false,
-    demand: null, demandBag: [], demandLast: '', wrong: 0,
-    fx: 0, xFx: 0, pushFx: 0, pushDir: { x: 1, y: -1 }, okFx: 0, badFx: 0,
-    served: 0,
+    spawned: 0, spawnT: 0, taps: 0,
+    /* v5.2 — 보스별 상태 */
+    rage: 0, rec: false, recT: 0, recTotal: 0, gapT: 0, counterN: 0, whiffN: 0, missN: 0, downT: 0, whiffLock: 0,
+    peeled: 0, served: 0, orderNeed: def.orderNeed || 0,
+    trust: 100, penaltyN: 0, warnFlash: 0,
+    wrong: 0, okN: 0, card: null, deck: [], deckIdx: 0, lockT: 0,
+    crossed: 0, fairPassed: 0, clauseT: 0, clauseTMax: def.clauseT || 7, tauntT: 0, tauntN: 0,
+    okFx: 0, badFx: 0, xFx: 0, pushFx: 0, pushDir: { x: 1, y: -1 },
   };
   G.boss = b;
   G.bossWarnT = 1.8;
@@ -5911,13 +5960,13 @@ function startBoss(sub) {
   if (v) b.vid = v.id;
   /* 보스 출현 → 화면 정지 + 위협적인 WARNING 룰 카드 (UI 오버레이) */
   if (typeof Game !== 'undefined' && Game.onBossWarn) {
-    Game.onBossWarn({ sub, kind: def.kind, def: { icon: def.icon, name: def.name, short: def.short, act: def.act, how: def.how, line: def.line, dur: def.dur, need: def.need, kind: def.kind } });
+    Game.onBossWarn({ sub, kind: def.kind, def: { icon: def.icon, name: def.name, short: def.short, act: def.act, how: def.how, line: def.line, dur: def.dur, need: def.need, goal: def.goal, maxWrong: def.maxWrong || 0, kind: def.kind } });
   }
   addToastStage(def.banner);
   return b;
 }
 
-/* ---------- v5.1 [🔥 보스전 시작!] — 룰 카드를 닫고 별도 보스 타이머 시작 ---------- */
+/* ---------- v5.2 [🔥 보스전 시작!] — 룰 카드를 닫고 별도 보스 타이머 시작 ---------- */
 function startBossBattle() {
   if (!G || G.state !== 'playing') return false;
   const b = G.boss;
@@ -5925,33 +5974,29 @@ function startBossBattle() {
   b.phase = 'active'; b.t = 0;
   G.bossWarnT = 0;
   const def = b.def;
-  b.items = []; b.gesture = null; b.itemSeq = 0; b.tapAcc = 0; b.spawned = 0; b.spawnT = 0;
+  b.items = []; b.gesture = null; b.itemSeq = 0; b.tapAcc = 0; b.spawned = 0; b.spawnT = 0; b.lockT = 0; b.card = null;
+  b.prog = 0; b.okN = 0; b.wrong = 0; b.crossed = 0; b.fairPassed = 0; b.peeled = 0; b.served = 0;
+  for (let i = 0; i < activeTableCount(); i++) { if (G.tables[i]) G.tables[i].bossWarned = false; }
   if (b.sub === 'foodie') {
-    b.items = [{ id: 1, kind: 'camera', x: 195, y: 176, w: 132, h: 78, held: false }];
+    b.rage = 0; b.rec = false; b.recT = 0; b.gapT = 2.0; b.counterN = 0; b.whiffN = 0; b.missN = 0; b.downT = 0; b.whiffLock = 0;
+    b.items = [{ id: 1, kind: 'camera', x: 195, y: bossCardY() - 6, w: 168, h: 96, held: false }];
   } else if (b.sub === 'franchise') {
-    spawnFlyer(b); spawnFlyer(b); b.spawnT = 2.4;
+    b.spawnT = 2.6;
+    spawnFlyer(b); spawnFlyer(b);
   } else if (b.sub === 'hygiene') {
-    spawnStain(b); spawnStain(b); b.spawnT = 2.0;
+    b.trust = 100; b.penaltyN = 0; b.warnFlash = 0; b.spawnT = 1.6;
+    spawnStain(b); spawnStain(b);
   } else if (b.sub === 'labor') {
-    const cards = bossLaborCards();
-    b.items = LABOR_DOCS.map((d, i) => ({
-      id: i + 1, kind: 'doc', key: d.key, icon: d.icon, name: d.name,
-      x: cards[i].x, y: cards[i].y, w: cards[i].w, h: cards[i].h,
-      checked: false, taps: 0, round: 1, recheck: false, flash: 0,
-    }));
-    b.round = 1; b.pendingRound2 = false; b.roundT = 0;
+    b.deck = buildBossDeck(LABOR_CARDS); b.deckIdx = 0;
+    nextBossCard(b);
   } else if (b.sub === 'lease') {
-    const list = LEASE_CLAUSES.slice();
-    for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = list[i]; list[i] = list[j]; list[j] = t; }
-    b.clauseList = list; b.clauseIdx = 0; b.clauseT = 0; b.crossed = 0; b.signed = 0; b.taps = 0; b.tauntT = 0; b.tauntN = 0;
-    b.items = [{ id: 1, kind: 'clause', x: 195, y: 186, w: 304, h: 104, held: false }];
+    b.deck = buildBossDeck(leasePool()); b.deckIdx = 0; b.clauseT = 0; b.tauntT = 0; b.tauntN = 0;
+    nextBossCard(b);
     const v = b.vid != null ? villById(b.vid) : null;
     if (v) { v.say = LEASE_TAUNTS[0]; v.sayT = 2.6; }
   } else if (b.sub === 'tax') {
-    const trayY = bossBottomBandY();
-    b.items = TAX_DOCS.map((d, i) => ({ id: i + 1, kind: 'taxdoc', key: d.key, icon: d.icon, name: d.name, x: [68, 195, 322][i], y: trayY, w: 108, h: 64, flash: 0, ok: 0, held: false }));
-    b.demandBag = []; b.demandLast = '';
-    b.demand = nextTaxDemand(b);
+    b.deck = buildBossDeck(TAX_EVIDENCE); b.deckIdx = 0;
+    nextBossCard(b);
   } else if (b.sub === 'booked') {
     G.rushT = Math.max(G.rushT || 0, b.dur + 2);
     spawnCoinRain(14); spawnStarRain(10);
@@ -5961,8 +6006,42 @@ function startBossBattle() {
   return true;
 }
 
+/* ---------- v5.2 판단형(진짜/가짜) 덱 — 정상/오류를 번갈아 섞어 한쪽만 몰리지 않게 ---------- */
+function shuffleArr(a) {
+  const r = a.slice();
+  for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = r[i]; r[i] = r[j]; r[j] = t; }
+  return r;
+}
+function buildBossDeck(pool) {
+  const good = shuffleArr(pool.filter((x) => x.ok === true));
+  const bad = shuffleArr(pool.filter((x) => x.ok !== true));
+  const out = [];
+  let i = 0, j = 0, turn = Math.random() < 0.5 ? 0 : 1;
+  while (i < good.length || j < bad.length) {
+    if (turn === 0 && i < good.length) out.push(good[i++]);
+    else if (turn === 1 && j < bad.length) out.push(bad[j++]);
+    else if (i < good.length) out.push(good[i++]);
+    else out.push(bad[j++]);
+    turn = 1 - turn;
+  }
+  return out;
+}
+/* 10월 — 독소조항 20종(ok:false) + 정상 조항 10종(ok:true) */
+function leasePool() {
+  return LEASE_CLAUSES.map((text) => ({ text, ok: false })).concat(LEASE_FAIR_CLAUSES.map((text) => ({ text, ok: true })));
+}
+function nextBossCard(b) {
+  if (!b.deck || !b.deck.length) { b.card = null; return null; }
+  if (b.deckIdx >= b.deck.length) { b.deck = buildBossDeck(b.deck); b.deckIdx = 0; }
+  const src = b.deck[b.deckIdx % b.deck.length];
+  b.deckIdx += 1;
+  b.card = Object.assign({ id: ++b.itemSeq }, src);
+  b.lockT = 0; b.clauseT = 0; b.clauseTMax = b.def.clauseT || 7;
+  return b.card;
+}
+function currentClause(b) { return (b && b.card && b.sub === 'lease') ? (b.card.text || '') : ''; }
+
 function spawnFlyer(b) {
-  if (b.spawned >= b.need) return null;
   const slots = bossFlyerSlots();
   const free = [];
   for (let i = 0; i < slots.length; i++) if (!b.items.some((it) => Math.abs(it.x - slots[i].x) < 6 && Math.abs(it.y - slots[i].y) < 6)) free.push(i);
@@ -5974,7 +6053,6 @@ function spawnFlyer(b) {
   return it;
 }
 function spawnStain(b) {
-  if (b.spawned >= b.need) return null;
   const slots = bossStainSlots();
   const free = [];
   for (let i = 0; i < slots.length; i++) if (!b.items.some((it) => Math.abs(it.x - slots[i].x) < 6 && Math.abs(it.y - slots[i].y) < 6)) free.push(i);
@@ -5985,109 +6063,262 @@ function spawnStain(b) {
   Sound.sfx.waveSeat(2);
   return it;
 }
-function nextTaxDemand(b) {
-  if (!b.demandBag || !b.demandBag.length) {
-    b.demandBag = TAX_DEMANDS.map((_, i) => i);
-    for (let i = b.demandBag.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = b.demandBag[i]; b.demandBag[i] = b.demandBag[j]; b.demandBag[j] = t; }
-    if (b.demandBag.length > 1 && TAX_DEMANDS[b.demandBag[0]].key === b.demandLast) { const t = b.demandBag[0]; b.demandBag[0] = b.demandBag[1]; b.demandBag[1] = t; }
+
+/* ---------- v5.2 3월 · 🎬 악명 유튜버 먹튀단 — REC 타이밍 반격 ---------- */
+function foodieCounter(b) {
+  if (!b || b.phase !== 'active') return;
+  b.counterN = (b.counterN || 0) + 1;
+  b.rec = false; b.recT = 0; b.tapAcc = 0; b.downT = 0.7; b.whiffLock = 0;
+  b.rage = Math.max(0, (b.rage || 0) - 18);
+  const bonus = Math.round(G.goal * 0.006);
+  G.bonusNet = (G.bonusNet || 0) + bonus;
+  b.gapT = rand(2.5, 4.5);
+  G.hitstop = Math.max(G.hitstop || 0, 0.03);
+  G.shake = Math.max(G.shake, 6);
+  Sound.sfx.save(); Sound.sfx.coin();
+  const cy = bossCardY();
+  sparks(195, cy - 10, '#FFE878', 14);
+  G.rings.push({ x: 195, y: cy, r0: 24, r1: 120, color: '#FFD34D', t: 0, life: 0.34, w: 6 });
+  addFloatS(195, cy - 66, '⚡ 반격 성공! 시청자 분노 -18%', '#FFE878', 17, 1.2);
+  addToastStage('⚡ 반격 성공! 카메라 다운 — 시청자 분노 ' + Math.round(b.rage) + '% · 보너스 +' + fmtMan1(bonus));
+}
+function foodieMiss(b) {
+  if (!b || b.phase !== 'active') return;
+  b.missN = (b.missN || 0) + 1;
+  b.rage = Math.min(100, (b.rage || 0) + 25);
+  b.rec = false; b.recT = 0; b.tapAcc = 0;
+  cashLoss(0.02, 'villain', 'villain_boss', true);
+  G.lossPulse = 0.35; G.shake = Math.max(G.shake, 9); G.redFlash = Math.max(G.redFlash, 0.35);
+  Sound.sfx.bad();
+  const cy = bossCardY();
+  sparks(195, cy - 10, '#FF5A6A', 12);
+  addFloatS(195, cy - 66, '💬 악플 폭발! 분노 +25% (-2%)', '#FF8A8A', 17, 1.3);
+  addToastStage('🔴 REC 놓침! 실시간 악플 폭발 — 분노 게이지 ' + Math.round(b.rage) + '%!');
+  b.gapT = rand(2.5, 4.5);
+  if (b.rage >= 100) bossFail('foodie', 'rage', b.vid != null ? villById(b.vid) : null);
+}
+function foodieWhiff(b) {
+  if (!b || b.phase !== 'active' || b.whiffLock > 0) return;
+  b.whiffN = (b.whiffN || 0) + 1;
+  b.whiffLock = 0.4;
+  b.rage = Math.min(100, (b.rage || 0) + 5);
+  cashLoss(0.01, 'villain', 'villain_boss', true);
+  G.lossPulse = 0.25; G.shake = Math.max(G.shake, 4);
+  Sound.sfx.buzz(); Sound.sfx.deny();
+  const cy = bossCardY();
+  addFloatS(195, cy - 66, '📷 헛손질! 카메라 역공 (-1% · 분노 +5%)', '#FF9E9E', 15, 1.1);
+  addToastStage('📷 REC 꺼진 때 밀면 카메라 역공! 🔴 REC 켜질 때만 스와이프!');
+  if (b.rage >= 100) bossFail('foodie', 'rage', b.vid != null ? villById(b.vid) : null);
+}
+function updateFoodie(b, dt, v) {
+  if (b.whiffLock > 0) b.whiffLock = Math.max(0, b.whiffLock - dt);
+  if (b.downT > 0) { b.downT = Math.max(0, b.downT - dt); return; }   // 반격 직후 카메라 다운(무적)
+  if (b.rec) {
+    b.recT -= dt;
+    if (b.recT <= 0) { foodieMiss(b); }
+  } else {
+    b.gapT -= dt;
+    if (b.gapT <= 0) {
+      b.rec = true; b.recT = rand(2.2, 2.6); b.recTotal = b.recT; b.tapAcc = 0;
+      Sound.sfx.warn();
+      addFloatS(195, bossCardY() - 66, '🔴 REC ON! 지금 밀어내라!', '#FF4A5A', 18, 1.0);
+      addToastStage('🔴 REC 켜졌다! 지금 스와이프(또는 탭 3번)로 밀어내 반격!');
+    }
   }
-  const d = TAX_DEMANDS[b.demandBag.shift()];
-  b.demandLast = d.key;
-  return d;
 }
 
-/* ---------- 보스 태스크 진행 액션 ---------- */
-function foodiePush(b, dx, dy) {
-  if (!b || b.phase !== 'active') return;
-  const len = Math.hypot(dx, dy) || 1;
-  b.pushDir = { x: dx / len, y: dy / len };
-  b.pushFx = 0.32;
-  G.hitstop = Math.max(G.hitstop || 0, 0.035);
-  G.shake = Math.max(G.shake, 5);
-  Sound.sfx.pop(G.combo);
-  sparks(195 + b.pushDir.x * 44, 176 + b.pushDir.y * 26, '#FFE878', 10);
-  G.rings.push({ x: 195, y: 180, r0: 20, r1: 94, color: '#FFD34D', t: 0, life: 0.32, w: 5 });
-  b.prog = Math.min(b.need, b.prog + 1);
-  addFloatS(195, 140, '📷 앵글 밀려남! ' + b.prog + '/' + b.need, '#FFE878', 16, 1.15);
-  if (b.prog >= b.need) bossSuccess('foodie', b.vid != null ? villById(b.vid) : null);
+/* ---------- v5.2 4월 · 🏪 옆집 프랜차이즈 — 전단지 정리 + 단골 주문 4잔 ---------- */
+function franchiseCheck(b) {
+  if (!b || b.phase !== 'active') return false;
+  if ((b.peeled || 0) >= b.need && (b.served || 0) >= (b.orderNeed || 4)) {
+    bossSuccess('franchise', b.vid != null ? villById(b.vid) : null);
+    return true;
+  }
+  return false;
 }
 function peelFlyer(b, it) {
   const i = b.items.indexOf(it); if (i < 0) return;
   b.items.splice(i, 1);
-  b.prog = Math.min(b.need, b.prog + 1);
+  b.peeled = (b.peeled || 0) + 1;
+  const before = Math.min(b.need, b.peeled - 1);
+  b.prog = Math.min(b.need, b.peeled);
   Sound.sfx.restore(); sparks(it.x, it.y, '#FFE878', 12); sparks(it.x, it.y, '#FF8A5A', 6);
   G.rings.push({ x: it.x, y: it.y, r0: 12, r1: 58, color: '#FFD34D', t: 0, life: 0.34, w: 5 });
-  addFloatS(it.x, it.y - 36, '🗞️ 전단지 뗐다! ' + b.prog + '/' + b.need, '#FFE878', 15, 1.15);
-  if (b.prog >= b.need) bossSuccess('franchise', b.vid != null ? villById(b.vid) : null);
+  addFloatS(it.x, it.y - 36, '🗞️ 전단지 뗐다! ' + Math.min(b.need, b.peeled) + '/' + b.need, '#FFE878', 15, 1.15);
+  if (before < b.need && b.peeled >= b.need) {
+    addToastStage((b.served >= (b.orderNeed || 4)) ? '🗞️ 전단지 정리 완료!' : '🗞️ 전단지 정리 완료! 이제 ☕ 단골 주문 ' + (b.served || 0) + '/' + (b.orderNeed || 4) + '도 채우세요!');
+  }
+  franchiseCheck(b);
+}
+function updateFranchise(b, dt, v) {
+  for (const it of b.items) {
+    if (it.held && !it.dragging) {
+      it.holdT = (it.holdT || 0) + dt;
+      if (it.holdT >= (b.def.holdT || 0.55)) { peelFlyer(b, it); if (!G.boss || G.boss.phase !== 'active') return; break; }
+    }
+  }
+  b.spawnT -= dt;
+  /* v5.2 — 전단지는 일정 간격으로 계속 새로 붙는다 (동시 최대 3장) */
+  if (G.boss && G.boss.phase === 'active' && b.items.length < 3 && (b.spawnT <= 0 || b.items.length === 0)) { spawnFlyer(b); b.spawnT = b.def.spawnEvery || 2.6; }
+}
+
+/* ---------- v5.2 6월 · 🧹 구청 위생 점검단 — 위생 점수 유지 ---------- */
+function hygienePenalty(b, ti) {
+  const t = G.tables[ti];
+  b.penaltyN = (b.penaltyN || 0) + 1;
+  b.trust = Math.max(0, (b.trust == null ? 100 : b.trust) - 20);
+  b.warnFlash = 0.5;
+  G.shake = Math.max(G.shake, 9); G.redFlash = Math.max(G.redFlash, 0.35);
+  Sound.sfx.warn(); Sound.sfx.buzz();
+  const [sx, sy] = R.iso(WORLD.tables[ti].u, WORLD.tables[ti].v);
+  addFloatS(sx, sy - 48, '삐빅! 테이블 3초 방치 -20점', '#FF8A8A', 16, 1.3);
+  addToastStage('삐빅! 🧹 점검관 경고 — 더러운 테이블 3초 방치! 위생 점수 ' + Math.round(b.trust) + '%');
+  if (b.trust <= 0) { bossFail('hygiene', 'trust', b.vid != null ? villById(b.vid) : null); return true; }
+  return false;
 }
 function cleanStain(b, it) {
   const i = b.items.indexOf(it); if (i < 0) return;
   b.items.splice(i, 1);
-  b.prog = Math.min(b.need, b.prog + 1);
+  b.trust = Math.min(100, (b.trust == null ? 100 : b.trust) + 3);
+  b.prog = (b.prog || 0) + 1;
   Sound.sfx.clean(); sparks(it.x, it.y, '#9BE8FF', 12); sparks(it.x, it.y, '#FFFFFF', 6);
   G.rings.push({ x: it.x, y: it.y, r0: 12, r1: 56, color: '#8FF0C0', t: 0, life: 0.34, w: 5 });
-  addFloatS(it.x, it.y - 36, '✨ 얼룩 싹! ' + b.prog + '/' + b.need, '#B6F7D8', 15, 1.15);
-  if (b.prog >= b.need) bossSuccess('hygiene', b.vid != null ? villById(b.vid) : null);
+  addFloatS(it.x, it.y - 36, '🧽 얼룩 싹! 위생 +3점', '#B6F7D8', 15, 1.1);
 }
-function checkDoc(b, it) {
-  if (!it || it.checked) return;
-  it.checked = true; it.flash = 0.4; it.taps = 0;
-  b.prog = Math.min(b.need, b.prog + 1);
-  Sound.sfx.save(); sparks(it.x, it.y, '#8FE06A', 12);
-  addFloatS(it.x, it.y - 30, '✓ ' + it.name + ' OK! ' + b.prog + '/' + b.need, '#B6F07A', 14, 1.2);
-  if (b.prog >= b.need) { bossSuccess('labor', b.vid != null ? villById(b.vid) : null); return; }
-  if (b.items.every((d) => d.checked)) { b.pendingRound2 = true; b.roundT = 0.9; }
+function updateHygiene(b, dt, v) {
+  b.spawnT -= dt;
+  /* 얼룩은 수시로 다시 생긴다 */
+  if (b.items.length < 2 && (b.spawnT <= 0 || b.items.length === 0)) { spawnStain(b); b.spawnT = 1.9; }
+  for (const it of b.items) {
+    if (it.held) { it.scrubSnd = (it.scrubSnd || 0) - dt; if (it.scrubSnd <= 0) { Sound.sfx.clean(); it.scrubSnd = 0.3; } }
+  }
+  /* 일반 테이블이 더러운 채 3초 이상 방치되면 삐빅! 경고 + 위생 점수 -20 */
+  for (let i = 0; i < activeTableCount(); i++) {
+    const t = G.tables[i];
+    if (!t) continue;
+    if (t.state === 'dirty') {
+      if (t.dirtyT >= 3 && !t.bossWarned) {
+        t.bossWarned = true;
+        if (hygienePenalty(b, i)) return;
+      }
+    } else if (t.bossWarned) t.bossWarned = false;
+  }
 }
-function startLaborRound2(b) {
-  b.pendingRound2 = false; b.round = 2;
-  const idx = [0, 1, 2, 3];
-  for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = idx[i]; idx[i] = idx[j]; idx[j] = t; }
-  for (const k of idx.slice(0, 2)) { const it = b.items[k]; if (!it) continue; it.checked = false; it.taps = 0; it.round = 2; it.recheck = true; it.flash = 0.3; }
-  Sound.sfx.warn();
-  addBanner('📋 1차 서류 완료! 추가 확인 서류 2장 — ✓ 체크 계속!', 'gold', 2.2);
-  addToastStage('📋 1차 서류 4장 완료! 추가 확인 2장에 ✓ 체크하세요!');
+
+/* ---------- v5.2 판단형(8월 근로감독관 · 10월 건물주 · 12월 국세청) 공용 분류 ---------- */
+function taxClearCheck(b) {
+  if (!b || b.phase !== 'active') return false;
+  if ((b.okN || 0) >= b.need && (b.served || 0) >= (b.orderNeed || 4)) {
+    bossSuccess('tax', b.vid != null ? villById(b.vid) : null);
+    return true;
+  }
+  return false;
 }
-function currentClause(b) { return (b.clauseList && b.clauseList.length) ? b.clauseList[b.clauseIdx % b.clauseList.length] : ''; }
-function crossClause(b, dx, dy) {
-  if (!b || b.phase !== 'active') return;
-  b.crossed = Math.min(b.need, b.crossed + 1); b.prog = b.crossed;
-  b.xFx = 0.36; b.clauseIdx += 1; b.clauseT = 0; b.taps = 0;
-  Sound.sfx.save(); Sound.sfx.tap();
-  G.shake = Math.max(G.shake, 4);
-  sparks(195, 186, '#FFE878', 12);
-  addFloatS(195, 152, '❌ 독소조항 무효! ' + b.crossed + '/' + b.need, '#FFE878', 16, 1.2);
-  if (b.crossed >= b.need) bossSuccess('lease', b.vid != null ? villById(b.vid) : null);
-}
-function clauseSigned(b) {
-  const txt = currentClause(b);
-  b.signed += 1; b.clauseIdx += 1; b.clauseT = 0; b.taps = 0;
-  cashLoss(0.03, 'villain', 'villain_boss', true);
-  G.lossPulse = 0.35; G.shake = Math.max(G.shake, 9); G.redFlash = Math.max(G.redFlash, 0.3);
-  Sound.sfx.bad();
-  addBanner('✍️ 독소조항 서명됨! "' + txt + '" (-3%)', 'alert', 2.0);
-  addToastStage('✍️ 10초를 넘겨 독소조항에 서명! -3% · 다음 조항으로!');
-  addFloatS(195, 152, '✍️ 서명됨! -3%', '#FF8A8A', 17, 1.4);
-}
-function submitTaxDoc(b, itemId) {
-  if (!b || b.phase !== 'active' || !b.demand) return;
-  const it = b.items.find((x) => x.id === itemId); if (!it) return;
-  if (it.key === b.demand.key) {
-    it.flash = 0.35; it.ok = 0.35;
-    const correctName = it.name;
-    b.prog = Math.min(b.need, b.prog + 1);
-    Sound.sfx.save(); Sound.sfx.coin();
-    sparks(it.x, it.y - 30, '#8FE06A', 12);
-    addFloatS(it.x, it.y - 46, '✅ ' + correctName + ' 제출! ' + b.prog + '/' + b.need, '#B6F07A', 14, 1.2);
-    if (b.prog >= b.need) { bossSuccess('tax', b.vid != null ? villById(b.vid) : null); return; }
-    b.demand = nextTaxDemand(b);
-  } else {
-    b.wrong += 1; it.flash = 0.35; b.badFx = 0.3;
+function bossJudge(b, guessOk) {
+  if (!b || b.phase !== 'active' || !b.card || b.lockT > 0) return false;
+  const c = b.card;
+  const v = b.vid != null ? villById(b.vid) : null;
+  const correct = (!!guessOk === !!c.ok);
+  const cy = bossCardY();
+  const maxW = b.def.maxWrong || 3;
+  if (b.sub === 'labor') {
+    if (correct) {
+      b.okN = (b.okN || 0) + 1; b.prog = b.okN; b.okFx = 0.3; b.lockT = 0.2; b.card = null;
+      Sound.sfx.save(); sparks(195, cy - 30, '#8FE06A', 12);
+      addFloatS(195, cy - 66, '✓ 정확! ' + (c.ok ? '정상 서류 ✓ 제출' : '누락·오류 ✗ 보완') + ' ' + b.okN + '/' + b.need, '#B6F07A', 15, 1.15);
+      if (b.okN >= b.need) { bossSuccess('labor', v); return true; }
+      nextBossCard(b); return true;
+    }
+    b.wrong = (b.wrong || 0) + 1; b.badFx = 0.32; b.lockT = 0.2; b.card = null;
+    cashLoss(0.012, 'villain', 'villain_boss', true);
+    G.lossPulse = 0.3; G.shake = Math.max(G.shake, 7); G.redFlash = Math.max(G.redFlash, 0.3);
+    Sound.sfx.wrongOrder(); Sound.sfx.buzz();
+    addFloatS(195, cy - 66, '❌ 오판! ' + (c.ok ? '정상 서류를 거부' : '오류 서류를 제출') + ' (' + b.wrong + '/' + maxW + ')', '#FF8A8A', 15.5, 1.25);
+    addToastStage('삐빅! ' + c.icon + ' ' + c.title + ' · ' + c.state + ' — 오판 ' + b.wrong + '/' + maxW + '!');
+    if (b.wrong >= maxW) { bossFail('labor', 'misjudge', v); return true; }
+    nextBossCard(b); return true;
+  }
+  if (b.sub === 'lease') {
+    if (c.ok) {   // 정상(공정) 조항
+      if (guessOk) {
+        b.fairPassed = (b.fairPassed || 0) + 1; b.okFx = 0.26; b.lockT = 0.18; b.card = null;
+        Sound.sfx.tap();
+        addFloatS(195, cy - 66, '✓ 정상 조항 통과!', '#B6F07A', 15, 1.0);
+        nextBossCard(b); return true;
+      }
+      b.wrong = (b.wrong || 0) + 1; b.badFx = 0.32; b.lockT = 0.2; b.card = null;
+      cashLoss(0.015, 'villain', 'villain_boss', true);
+      G.lossPulse = 0.3; G.shake = Math.max(G.shake, 7); G.redFlash = Math.max(G.redFlash, 0.3);
+      Sound.sfx.wrongOrder(); Sound.sfx.buzz();
+      addFloatS(195, cy - 66, '❌ 정상 조항 거부! 오판 ' + b.wrong + '/' + maxW, '#FF8A8A', 16, 1.3);
+      addToastStage('삐빅! 정상 조항을 X로 지웠다 — "' + c.text + '" · 오판 ' + b.wrong + '/' + maxW);
+      if (b.wrong >= maxW) { bossFail('lease', 'misjudge', v); return true; }
+      nextBossCard(b); return true;
+    }
+    if (!guessOk) {   // 독소조항 X → 무효!
+      b.crossed = (b.crossed || 0) + 1; b.prog = b.crossed; b.xFx = 0.36; b.lockT = 0.18; b.card = null;
+      Sound.sfx.save(); Sound.sfx.tap(); G.shake = Math.max(G.shake, 4);
+      sparks(195, cy - 24, '#FFE878', 12);
+      addFloatS(195, cy - 66, '❌ 독소조항 무효! ' + b.crossed + '/' + b.need, '#FFE878', 16, 1.2);
+      if (b.crossed >= b.need) { bossSuccess('lease', v); return true; }
+      nextBossCard(b); return true;
+    }
+    b.wrong = (b.wrong || 0) + 1; b.badFx = 0.32; b.lockT = 0.2; b.card = null;
+    cashLoss(0.02, 'villain', 'villain_boss', true);
+    G.lossPulse = 0.3; G.shake = Math.max(G.shake, 7); G.redFlash = Math.max(G.redFlash, 0.3);
+    Sound.sfx.wrongOrder(); Sound.sfx.buzz();
+    addFloatS(195, cy - 66, '❌ 독소조항을 통과?! 오판 ' + b.wrong + '/' + maxW, '#FF8A8A', 16, 1.3);
+    addToastStage('삐빅! 독소조항을 ✓ 통과시켰다 — "' + c.text + '" · 오판 ' + b.wrong + '/' + maxW);
+    if (b.wrong >= maxW) { bossFail('lease', 'misjudge', v); return true; }
+    nextBossCard(b); return true;
+  }
+  if (b.sub === 'tax') {
+    if (correct) {
+      b.okN = (b.okN || 0) + 1; b.prog = b.okN; b.okFx = 0.3; b.lockT = 0.2; b.card = null;
+      Sound.sfx.save(); Sound.sfx.coin(); sparks(195, cy - 30, '#8FE06A', 12);
+      addFloatS(195, cy - 66, '✅ ' + (c.ok ? '정상 증빙' : '허위·누락 보정') + ' ' + b.okN + '/' + b.need, '#B6F07A', 15, 1.15);
+      if (taxClearCheck(b)) return true;
+      nextBossCard(b); return true;
+    }
+    b.wrong = (b.wrong || 0) + 1; b.badFx = 0.32; b.lockT = 0.2; b.card = null;
     cashLoss(0.015, 'villain', 'villain_boss', true);
     G.lossPulse = 0.3; G.shake = Math.max(G.shake, 7); G.redFlash = Math.max(G.redFlash, 0.3);
     Sound.sfx.wrongOrder(); Sound.sfx.buzz();
-    const want = (TAX_DOCS.find((d) => d.key === b.demand.key) || {}).name || '';
-    addToastStage('삐빅! 이건 ' + it.name + '이에요 — 지금 요청은 [' + want + ']!');
-    addFloatS(it.x, it.y - 46, '❌ 오분류 -1.5%', '#FF8A8A', 15, 1.15);
+    addFloatS(195, cy - 66, '❌ 오판! ' + (c.ok ? '정상 증빙을 보정' : '허위 증빙을 제출') + ' (' + b.wrong + '/' + maxW + ')', '#FF8A8A', 15.5, 1.25);
+    addToastStage('삐빅! ' + c.icon + ' ' + c.title + ' · ' + c.state + ' — 오판 ' + b.wrong + '/' + maxW + '!');
+    if (b.wrong >= maxW) { bossFail('tax', 'misjudge', v); return true; }
+    nextBossCard(b); return true;
+  }
+  return false;
+}
+
+function updateLease(b, dt, v) {
+  b.tauntT = (b.tauntT || 0) + dt;
+  if (b.tauntT >= 4) {
+    b.tauntT -= 4;
+    if (v) { v.say = LEASE_TAUNTS[(b.tauntN = (b.tauntN || 0) + 1) % LEASE_TAUNTS.length]; v.sayT = 2.2; }
+  }
+  if (b.lockT > 0) return;
+  b.clauseT = (b.clauseT || 0) + dt;
+  if (b.clauseT >= (b.clauseTMax || 7)) {
+    const c = b.card;
+    const cy = bossCardY();
+    if (!c) { nextBossCard(b); return; }
+    if (c.ok) {   // 정상 조항은 시간이 지나면 자동 통과 (무해)
+      b.fairPassed = (b.fairPassed || 0) + 1; b.card = null;
+      addFloatS(195, cy - 66, '✓ 정상 조항 자동 통과', '#B6F07A', 14.5, 1.0);
+      nextBossCard(b); return;
+    }
+    // 독소조항을 7초 안에 X 긋지 못하면 강제 서명 = 오판
+    b.wrong = (b.wrong || 0) + 1; b.badFx = 0.34; b.card = null; b.lockT = 0.25;
+    cashLoss(0.03, 'villain', 'villain_boss', true);
+    G.lossPulse = 0.35; G.shake = Math.max(G.shake, 9); G.redFlash = Math.max(G.redFlash, 0.3);
+    Sound.sfx.bad();
+    addBanner('✍️ 독소조항 강제 서명! "' + c.text + '" (-3%)', 'alert', 2.0);
+    addFloatS(195, cy - 66, '✍️ 강제 서명! 오판 ' + b.wrong + '/' + (b.def.maxWrong || 3), '#FF8A8A', 16, 1.35);
+    addToastStage('✍️ 7초를 넘겨 독소조항에 강제 서명! -3% · 오판 ' + b.wrong + '/' + (b.def.maxWrong || 3));
+    if (b.wrong >= (b.def.maxWrong || 3)) { bossFail('lease', 'misjudge', v); return; }
+    nextBossCard(b);
   }
 }
 
@@ -6105,26 +6336,41 @@ function startIllness() {
   sparks(ox, oy - 40, '#8AD0FF', 8);
   return G.illness;
 }
-/* v5.1 — 🍂 가을 단체주문 대란: 주문 1건 완료될 때마다 진행 (+1) */
+/* v5.2 — 주문 1건 완료될 때마다: 🍂 단체주문 대란(+1) · 🏪 단골 주문 · 🧾 연말 주문 */
 function bossOnOrderServed() {
   const b = G.boss;
   if (!b || b.phase !== 'active') return;
   if (b.sub === 'booked') {
     b.served = (b.served || 0) + 1;
     b.prog = Math.min(b.need, b.prog + 1);
-    addFloatS(195, 152, '🍂 단체주문 ' + b.prog + '/' + b.need + '!', '#FFE878', 15.5, 1.05);
+    addFloatS(195, 212, '🍂 단체주문 ' + b.prog + '/' + b.need + '!', '#FFE878', 15.5, 1.05);
     if (b.prog >= b.need) bossSuccess('booked', b.vid != null ? villById(b.vid) : null);
+  } else if (b.sub === 'franchise' || b.sub === 'tax') {
+    b.served = (b.served || 0) + 1;
+    b.served = Math.min(b.served, (b.orderNeed || 4) + 4);   // 표시용 상한 없음(초과분 유지)
+    const needO = b.orderNeed || 4;
+    addFloatS(195, 212, (b.sub === 'franchise' ? '☕ 단골 주문 ' : '🧾 연말 주문 ') + Math.min(needO, b.served) + '/' + needO + '!', '#FFE878', 15.5, 1.05);
+    if (b.sub === 'franchise') {
+      if (b.served === needO && (b.peeled || 0) < b.need) addToastStage('☕ 단골 주문 ' + needO + '잔 완료! 이제 🗞️ 전단지 ' + Math.min(b.need, b.peeled || 0) + '/' + b.need + '도 떼어내세요!');
+      franchiseCheck(b);
+    } else {
+      if (b.served === needO && (b.okN || 0) < b.need) addToastStage('🧾 연말 주문 ' + needO + '잔 완료! 이제 증빙 ' + (b.okN || 0) + '/' + b.need + '도 분류하세요!');
+      taxClearCheck(b);
+    }
   }
 }
 function bossSuccess(sub, v) {
   const b = G.boss;
   if (!b || b.phase !== 'active') return;
   b.phase = 'done'; b.result = 'success';
-  b.items = []; b.gesture = null;
+  b.items = []; b.gesture = null; b.card = null;
   const def = b.def;
   G.bossSuccessCount = (G.bossSuccessCount || 0) + 1;
   G.stats.bossWins = (G.stats.bossWins || 0) + 1;
-  const bonus = Math.round(G.goal * (def.bonusFrac || 0.03));
+  /* v5.2 — 6월 위생: 남은 위생 점수가 높을수록 추가 보너스 (80%↑ ×1.5 · 50%↑ ×1.25) */
+  let bonusMul = 1;
+  if (sub === 'hygiene') { const tr = b.trust == null ? 100 : b.trust; bonusMul = tr >= 80 ? 1.5 : tr >= 50 ? 1.25 : 1; b.bonusMul = bonusMul; }
+  const bonus = Math.round(G.goal * (def.bonusFrac || 0.03) * bonusMul);
   G.bonusNet = (G.bonusNet || 0) + bonus;
   if (sub === 'hygiene') { G.buffs.hygieneT = def.buffT || 10; G.stampKind = 'pass'; G.stampT = 1.4; }
   else if (sub === 'foodie') { G.buffs.foodieT = def.buffT || 10; spawnCoinRain(34); spawnStarRain(22); }
@@ -6140,7 +6386,7 @@ function bossSuccess(sub, v) {
   spawnConfetti();
   spawnStarRain(18, ['#FFE878', '#FFF6C8', '#FFC83D']);
   addBanner(def.okBanner + ' +' + fmtMan1(bonus), 'gold', 3.0);
-  addToastStage(def.okBanner + ' · 보너스 순수익 +' + fmtMan1(bonus));
+  addToastStage(def.okBanner + ' · 보너스 순수익 +' + fmtMan1(bonus) + (bonusMul > 1 ? ' (위생 점수 ' + Math.round(b.trust) + '% ×' + bonusMul + ')' : ''));
   addFloatS(195, 250, def.icon + ' ' + def.buffName + '! +' + fmtMan1(bonus) + ' 보너스 순수익', '#FFE878', 20, 1.9);
   G.rings.push({ x: 195, y: 300, r0: 16, r1: 280, color: '#FFD34D', t: 0, life: 0.6, w: 10 });
   if (v && v.state !== 'leaving') leaveVillain(v);
@@ -6149,7 +6395,7 @@ function bossFail(sub, reason, v) {
   const b = G.boss;
   if (!b || b.phase !== 'active') return;
   b.phase = 'done'; b.result = 'fail'; b.reason = reason;
-  b.items = []; b.gesture = null;
+  b.items = []; b.gesture = null; b.card = null;
   const def = b.def;
   G.bossFailCount = (G.bossFailCount || 0) + 1;
   G.stats.bossLosses = (G.stats.bossLosses || 0) + 1;
@@ -6159,13 +6405,13 @@ function bossFail(sub, reason, v) {
   G.shake = Math.max(G.shake, 14);
   Sound.sfx.bossFail();
   let msg = '';
-  if (sub === 'hygiene') { badReview('clean_hygiene', TUNE.badReviewLoss, 195, 220); G.stampKind = 'fine'; G.stampT = 1.2; msg = '🚨 위생 지적! 과태료 -' + fmtMan1(Math.round(G.goal * frac)); }
-  else if (sub === 'foodie') { for (let i = 0; i < 3; i++) badReview('random_rage', TUNE.badReviewLoss, 195, 220 + i * 10); msg = '💀 먹튀단 폭로! 악플 폭탄 · 매출 -' + Math.round(frac * 100) + '%'; }
-  else if (sub === 'franchise') { let n = 0; for (const c of G.customers) { if (c.state === 'waiting' && n < 2) { walkout(c); n++; } } msg = '🏪 프랜차이즈에 단골 이탈! 손님 2명 이탈 · 매출 -' + Math.round(frac * 100) + '%'; }
-  else if (sub === 'labor') { badReview('villain_boss', TUNE.badReviewLoss, 195, 220); msg = '📋 근로감독 시정명령! 과태료 -' + fmtMan1(Math.round(G.goal * frac)); }
-  else if (sub === 'lease') { badReview('villain_boss', TUNE.badReviewLoss, 195, 220); msg = '🏢 독소조항 강제 서명! 월세 인상 -' + Math.round(frac * 100) + '%'; }
+  if (sub === 'hygiene') { badReview('clean_hygiene', TUNE.badReviewLoss, 195, 220); G.stampKind = 'fine'; G.stampT = 1.2; msg = (reason === 'trust' ? '🚨 위생 점수 0! 위생 지적! 과태료 -' : '🚨 위생 지적! 과태료 -') + fmtMan1(Math.round(G.goal * frac)); }
+  else if (sub === 'foodie') { for (let i = 0; i < 3; i++) badReview('random_rage', TUNE.badReviewLoss, 195, 220 + i * 10); msg = '💀 악플 분노 100%! 먹튀단 폭로! 악플 폭탄 · 매출 -' + Math.round(frac * 100) + '%'; }
+  else if (sub === 'franchise') { let n = 0; for (const c of G.customers) { if (c.state === 'waiting' && n < 2) { walkout(c); n++; } } msg = (reason === 'order' ? '🏪 단골 주문 부족! ' : '🏪 전단지 정리 실패! ') + '프랜차이즈에 단골 이탈! 손님 2명 이탈 · 매출 -' + Math.round(frac * 100) + '%'; }
+  else if (sub === 'labor') { badReview('villain_boss', TUNE.badReviewLoss, 195, 220); msg = (reason === 'misjudge' ? '📋 오판 3회! ' : '📋 서류 미완! ') + '근로감독 시정명령! 과태료 -' + fmtMan1(Math.round(G.goal * frac)); }
+  else if (sub === 'lease') { badReview('villain_boss', TUNE.badReviewLoss, 195, 220); msg = (reason === 'misjudge' ? '🏢 오판 3회! ' : '🏢 시간 초과! ') + '독소조항 강제 서명! 월세 인상 -' + Math.round(frac * 100) + '%'; }
   else if (sub === 'booked') { let n = 0; for (const c of G.customers) { if (c.state === 'waiting' && n < 3) { walkout(c); n++; } } badReview('wait_service', TUNE.badReviewLoss, 195, 220); msg = '🍂 가을 단체주문 미달! 손님 이탈 · 매출 -' + Math.round(frac * 100) + '%'; }
-  else if (sub === 'tax') { for (let i = 0; i < 2; i++) badReview('tax_bill', TUNE.badReviewLoss, 195, 220 + i * 10); msg = '🧾 세무조사 추징금! 매출 -' + Math.round(frac * 100) + '%'; }
+  else if (sub === 'tax') { for (let i = 0; i < 2; i++) badReview('tax_bill', TUNE.badReviewLoss, 195, 220 + i * 10); msg = (reason === 'misjudge' ? '🧾 오판 3회! ' : reason === 'order' ? '🧾 연말 주문 미달! ' : '🧾 증빙 미완! ') + '세무조사 추징금! 매출 -' + Math.round(frac * 100) + '%'; }
   G.bossLast = { sub, result: 'fail', name: def.name, bonus: 0, loss: Math.round(G.goal * frac), reason };
   addBanner(msg, 'alert', 2.8);
   addToastStage(msg);
@@ -6173,7 +6419,7 @@ function bossFail(sub, reason, v) {
   if (v && v.state !== 'leaving') leaveVillain(v);
 }
 
-/* ---------- v5.1 보스 태스크 터치 판정 (스와이프/드래그 · 탭 보조) ---------- */
+/* ---------- v5.2 보스 태스크 터치 판정 (스와이프/드래그 주 · 짧은 탭/버튼 보조) ---------- */
 function tableTapHitAt(x, y) {
   for (let i = 0; i < activeTableCount(); i++) {
     if (G.tables[i].state !== 'dirty') continue;
@@ -6182,25 +6428,39 @@ function tableTapHitAt(x, y) {
   }
   return -1;
 }
+function bossButtonHit(b, x, y) {
+  if (!b || (b.sub !== 'labor' && b.sub !== 'lease' && b.sub !== 'tax')) return null;
+  const r = bossBtnRects();
+  for (const side of ['left', 'right']) {
+    const q = r[side];
+    if (x >= q.x && x <= q.x + q.w && y >= q.y && y <= q.y + q.h) return side;
+  }
+  return null;
+}
+function bossCardAt(b, x, y) {
+  if (!b || !b.card) return false;
+  const cy = bossCardY();
+  const hw = (b.sub === 'lease') ? 166 : 150, hh = (b.sub === 'lease') ? 54 : 46;
+  return Math.abs(x - 195) <= hw && Math.abs(y - cy) <= hh;
+}
 function bossHitItem(x, y) {
   const b = G && G.boss;
   if (!b || b.phase !== 'active') return null;
-  if (b.sub === 'foodie' || b.sub === 'lease') {
+  if (b.sub === 'foodie') {
     const it = b.items[0]; if (!it) return null;
-    const pad = b.sub === 'foodie' ? 8 : 0;
-    return (Math.abs(x - it.x) < it.w / 2 + pad && Math.abs(y - it.y) < it.h / 2 + pad) ? { item: it, idx: 0 } : null;
+    /* 카메라 주변(카드보다 살짝 넓게)에서만 스와이프 인식 — 화면 가장자리 손님/진상 탭은 방해하지 않는다 */
+    return (Math.abs(x - it.x) <= it.w / 2 + 30 && Math.abs(y - it.y) <= it.h / 2 + 28) ? { item: it, idx: 0 } : null;
   }
   if (b.sub === 'booked') return null;
+  if (b.sub === 'labor' || b.sub === 'lease' || b.sub === 'tax') {
+    return bossCardAt(b, x, y) ? { item: b.card, idx: 0 } : null;
+  }
   for (let i = 0; i < b.items.length; i++) {
     const it = b.items[i];
     if (b.sub === 'hygiene') {
       if (Math.hypot(x - it.x, y - it.y) <= it.r + 12) return { item: it, idx: i };
     } else if (b.sub === 'franchise') {
       if (Math.abs(x - (it.x + (it.dragX || 0))) < it.w / 2 + 6 && Math.abs(y - (it.y + (it.dragY || 0))) < it.h / 2 + 6) return { item: it, idx: i };
-    } else if (b.sub === 'labor') {
-      if (!it.checked && Math.abs(x - it.x) < it.w / 2 && Math.abs(y - it.y) < it.h / 2) return { item: it, idx: i };
-    } else if (b.sub === 'tax') {
-      if (Math.abs(x - it.x) < it.w / 2 + 4 && Math.abs(y - it.y) < it.h / 2 + 4) return { item: it, idx: i };
     }
   }
   return null;
@@ -6215,12 +6475,14 @@ function bossHitTest(x, y) {
 function bossPointerDown(x, y) {
   const b = G && G.boss;
   if (!G || G.state !== 'playing' || !b || b.phase !== 'active') return false;
-  const hit = bossHitTest(x, y);
+  if (tableTapHitAt(x, y) >= 0) return false;
+  if (bossButtonHit(b, x, y)) return true;   // 아래 ✓/✗ 버튼 — pointerup의 bossPointerTap 에서 분류
+  const hit = bossHitItem(x, y);
   if (!hit) return false;
   const it = hit.item;
-  it.held = true;
+  if (it) it.held = true;
   if (b.sub === 'franchise') { it.holdT = 0; it.dragging = false; it.dragX = 0; it.dragY = 0; it.pull = 0; }
-  b.gesture = { id: it.id, sub: b.sub, x0: x, y0: y, x, y, moved: 0, used: false };
+  b.gesture = { id: it ? it.id : 0, sub: b.sub, x0: x, y0: y, x, y, moved: 0, used: false };
   return true;
 }
 function bossPointerMove(x, y, dx, dy) {
@@ -6233,7 +6495,12 @@ function bossPointerMove(x, y, dx, dy) {
   switch (b.sub) {
     case 'foodie': {
       if (gs.used) return false;
-      if (Math.hypot(x - gs.x0, y - gs.y0) >= 54) { gs.used = true; foodiePush(b, x - gs.x0, y - gs.y0); return true; }
+      if (Math.hypot(x - gs.x0, y - gs.y0) >= 52) {
+        gs.used = true;
+        if (b.downT > 0) return true;                       // 카메라 다운(반격 직후) — 헛손질 아님
+        if (b.rec) foodieCounter(b); else foodieWhiff(b);
+        return true;
+      }
       break;
     }
     case 'franchise': {
@@ -6255,19 +6522,14 @@ function bossPointerMove(x, y, dx, dy) {
       }
       break;
     }
-    case 'labor': {
-      if (!it || it.checked) break;
-      if (Math.abs(x - gs.x0) >= 36 && Math.abs(x - gs.x0) >= Math.abs(y - gs.y0) * 0.7) checkDoc(b, it);
-      break;
-    }
-    case 'lease': {
-      if (gs.used) return false;
-      if (Math.hypot(x - gs.x0, y - gs.y0) >= 56) { gs.used = true; crossClause(b, x - gs.x0, y - gs.y0); return true; }
-      break;
-    }
-    case 'tax': {
-      if (gs.used) return false;
-      if (gs.moved >= 22) { gs.used = true; submitTaxDoc(b, gs.id); return true; }
+    case 'labor': case 'lease': case 'tax': {
+      if (gs.used || b.lockT > 0) break;
+      const ddx = x - gs.x0, ddy = y - gs.y0;
+      if (Math.abs(ddx) >= 38 && Math.abs(ddx) >= Math.abs(ddy) * 0.7) {
+        gs.used = true;
+        bossJudge(b, ddx > 0);       // 오른쪽 = ✓ 제출/통과 · 왼쪽 = ✗ 보완/무효
+        return true;
+      }
       break;
     }
   }
@@ -6285,16 +6547,26 @@ function bossPointerUp(x, y) {
 function bossPointerTap(x, y) {
   const b = G && G.boss;
   if (!G || G.state !== 'playing' || !b || b.phase !== 'active') return false;
+  if (tableTapHitAt(x, y) >= 0) return false;
+  if (b.sub === 'foodie') {
+    if (b.downT > 0) return true;
+    const it = b.items[0];
+    const cy = it ? it.y : bossCardY();
+    if (b.rec) {
+      b.tapAcc = (b.tapAcc || 0) + 1;
+      const needT = b.def.tapNeed || 3;
+      if (b.tapAcc >= needT) { b.tapAcc = 0; foodieCounter(b); }
+      else { Sound.sfx.tap(); addFloatS(195, cy - 66, '🔴 REC 반격 ' + b.tapAcc + '/' + needT, '#FFE878', 13, 0.8); sparks(x, y, '#FFE878', 4); }
+    } else {
+      addFloatS(195, cy - 66, '⏳ 아직 REC 꺼짐! 🔴 켜질 때만!', '#C9C0B0', 13, 0.8);
+    }
+    return true;
+  }
+  const btn = bossButtonHit(b, x, y);
+  if (btn) { bossJudge(b, btn === 'right'); return true; }
   const hit = bossHitTest(x, y);
   if (!hit) return false;
   const it = hit.item;
-  if (b.sub === 'foodie') {
-    b.tapAcc = (b.tapAcc || 0) + 1;
-    const needT = b.def.tapNeed || 4;
-    if (b.tapAcc >= needT) { b.tapAcc = 0; foodiePush(b, 1, -1); }
-    else { Sound.sfx.tap(); addFloatS(it.x, it.y - 44, '📷 밀어내기 ' + b.tapAcc + '/' + needT, '#FFE878', 13, 0.8); sparks(x, y, '#FFE878', 4); }
-    return true;
-  }
   if (b.sub === 'franchise') {
     it.pull = Math.min(1, (it.pull || 0) + 1 / (b.def.tapNeed || 5));
     Sound.sfx.tap();
@@ -6309,22 +6581,10 @@ function bossPointerTap(x, y) {
     if (it.hp <= 0) cleanStain(b, it);
     return true;
   }
-  if (b.sub === 'labor') {
-    if (it.checked) return true;
-    it.taps = (it.taps || 0) + 1;
-    const needT = b.def.tapNeed || 3;
-    if (it.taps >= needT) checkDoc(b, it);
-    else { Sound.sfx.tap(); addFloatS(it.x, it.y - 28, '✓ ' + it.taps + '/' + needT, '#B6F07A', 12.5, 0.7); }
+  if (b.sub === 'labor' || b.sub === 'lease' || b.sub === 'tax') {
+    addFloatS(195, bossCardY() - 66, '👆 좌우 스와이프 또는 아래 ✓/✗ 버튼!', '#FFE878', 13, 0.9);
     return true;
   }
-  if (b.sub === 'lease') {
-    b.taps = (b.taps || 0) + 1;
-    const needT = b.def.tapNeed || 4;
-    if (b.taps >= needT) { b.taps = 0; crossClause(b, 1, 1); }
-    else { Sound.sfx.tap(); addFloatS(195, 144, '❌ X긋기 ' + b.taps + '/' + needT, '#FFE878', 13, 0.7); }
-    return true;
-  }
-  if (b.sub === 'tax') { submitTaxDoc(b, it.id); return true; }
   return false;
 }
 
@@ -6340,46 +6600,28 @@ function updateBoss(dt) {
   }
   const b = G.boss;
   if (!b || b.phase !== 'active') return;
-  const def = b.def;
   b.t += dt;
   const rem = Math.max(0, b.dur - b.t);
   const v = b.vid != null ? villById(b.vid) : null;
-  if (b.pushFx > 0) b.pushFx = Math.max(0, b.pushFx - dt);
-  if (b.xFx > 0) b.xFx = Math.max(0, b.xFx - dt);
-  if (b.okFx > 0) b.okFx = Math.max(0, b.okFx - dt);
-  if (b.badFx > 0) b.badFx = Math.max(0, b.badFx - dt);
+  for (const k of ['okFx', 'badFx', 'xFx', 'warnFlash', 'pushFx']) if (b[k] > 0) b[k] = Math.max(0, b[k] - dt);
+  if (b.lockT > 0) b.lockT = Math.max(0, b.lockT - dt);
   for (const it of b.items) {
     if (it.flash > 0) it.flash = Math.max(0, it.flash - dt);
     if (it.ok > 0) it.ok = Math.max(0, it.ok - dt);
   }
-  if (b.sub === 'franchise') {
-    /* 길게 누르기(0.55초) — 가만히 누르고 있으면 전단지가 떨어져 나간다 */
-    for (const it of b.items) {
-      if (it.held && !it.dragging) {
-        it.holdT = (it.holdT || 0) + dt;
-        if (it.holdT >= (def.holdT || 0.55)) { peelFlyer(b, it); if (G.boss && G.boss.phase !== 'active') return; break; }
-      }
-    }
-    b.spawnT -= dt;
-    if (G.boss && G.boss.phase === 'active' && b.spawned < b.need && b.items.length < 3 && (b.spawnT <= 0 || b.items.length === 0)) { spawnFlyer(b); b.spawnT = 2.4; }
-  } else if (b.sub === 'hygiene') {
-    b.spawnT -= dt;
-    if (b.spawned < b.need && b.items.length < 2 && (b.spawnT <= 0 || b.items.length === 0)) { spawnStain(b); b.spawnT = 2.0; }
-    for (const it of b.items) {
-      if (it.held) { it.scrubSnd = (it.scrubSnd || 0) - dt; if (it.scrubSnd <= 0) { Sound.sfx.clean(); it.scrubSnd = 0.3; } }
-    }
-  } else if (b.sub === 'labor') {
-    if (b.pendingRound2) { b.roundT -= dt; if (b.roundT <= 0) startLaborRound2(b); }
-  } else if (b.sub === 'lease') {
-    b.clauseT += dt;
-    b.tauntT = (b.tauntT || 0) + dt;
-    if (b.tauntT >= 4) {
-      b.tauntT -= 4;
-      if (v) { v.say = LEASE_TAUNTS[(b.tauntN = (b.tauntN || 0) + 1) % LEASE_TAUNTS.length]; v.sayT = 2.2; }
-    }
-    if (b.clauseT >= (def.clauseT || 10)) { clauseSigned(b); if (!G.boss || G.boss.phase !== 'active') return; }
+  if (b.sub === 'foodie') updateFoodie(b, dt, v);
+  else if (b.sub === 'franchise') updateFranchise(b, dt, v);
+  else if (b.sub === 'hygiene') updateHygiene(b, dt, v);
+  else if (b.sub === 'lease') updateLease(b, dt, v);
+  if (!G.boss || G.boss.phase !== 'active') return;     // 서브 업데이트에서 승패가 확정됐다
+  if (rem <= 0) {
+    if (b.sub === 'foodie') { if ((b.rage || 0) >= 100) bossFail('foodie', 'rage', v); else bossSuccess('foodie', v); }
+    else if (b.sub === 'hygiene') { if ((b.trust == null ? 100 : b.trust) <= 0) bossFail('hygiene', 'trust', v); else bossSuccess('hygiene', v); }
+    else if (b.sub === 'franchise') bossFail('franchise', (b.served || 0) < (b.orderNeed || 4) ? 'order' : 'flyer', v);
+    else if (b.sub === 'tax') bossFail('tax', (b.served || 0) < (b.orderNeed || 4) ? 'order' : 'evidence', v);
+    else if (b.sub === 'lease') bossFail('lease', (b.wrong || 0) >= (b.def.maxWrong || 3) ? 'misjudge' : 'time', v);
+    else bossFail(b.sub, 'time', v);
   }
-  if (rem <= 0) { bossFail(b.sub, 'time', v); return; }
 }
 
 /* ---------- v4.1 구청 단속반 (연속 놓침 → 1차 과태료 · 2차 영업정지 -50%) ---------- */
@@ -6509,6 +6751,17 @@ const CRISIS_KINDS = [
   { kind: 'council', icon: '🚔', name: '단속', cls: 'council' },
   { kind: 'kid', icon: '🏃', name: '꼬마', cls: 'kid' },
 ];
+/* v5.2 — 위기 바 보스 칩 문구: 보스별 핵심 상태(분노/전단지·주문/위생/정확·오판/독소/증빙) */
+function bossChipText(b) {
+  if (!b) return '';
+  if (b.sub === 'foodie') return (b.rec ? '🔴REC!' : 'REC대기') + ' 분노 ' + Math.round(b.rage || 0) + '%';
+  if (b.sub === 'franchise') return '전단지 ' + Math.min(b.need, b.peeled || 0) + '/' + b.need + '·주문 ' + Math.min(b.orderNeed || 4, b.served || 0) + '/' + (b.orderNeed || 4);
+  if (b.sub === 'hygiene') return '위생 ' + Math.round(b.trust == null ? 100 : b.trust) + '%';
+  if (b.sub === 'labor') return '정확 ' + (b.okN || 0) + '/' + b.need + '·오판 ' + (b.wrong || 0) + '/' + (b.def.maxWrong || 3);
+  if (b.sub === 'lease') return '독소 ' + (b.crossed || 0) + '/' + b.need + '·오판 ' + (b.wrong || 0) + '/' + (b.def.maxWrong || 3);
+  if (b.sub === 'tax') return '증빙 ' + (b.okN || 0) + '/' + b.need + '·주문 ' + Math.min(b.orderNeed || 4, b.served || 0) + '/' + (b.orderNeed || 4);
+  return (b.prog || 0) + '/' + b.need;
+}
 function crisisRemain(v) {
   if (v.kind === 'eatrun' || v.kind === 'livestream') return v.ttl;
   return v.limit - v.age;
@@ -6521,11 +6774,11 @@ function crisisList() {
     out.push({ kind: 'tutdemo', icon: '😤', name: '진상 예시', cls: 'tutdemo', n: 1, hp: 0, hpMax: 0, demo: true,
       text: '😤 진상 1/1 톡! (예시)' });
   }
-  /* v5.1 — 보스 미션 칩(진행도 · 별도 보스 타이머) · 사장님 투병 칩 */
+  /* v5.1 — 보스 미션 칩(핵심 상태 · 별도 보스 타이머) · 사장님 투병 칩 */
   if (G.boss && G.boss.phase === 'active') {
     const b = G.boss, def = b.def, rem = Math.max(0, Math.ceil(b.dur - b.t));
     out.push({ kind: 'boss', icon: def.icon, name: def.name, cls: 'boss', n: 1, hp: 0, hpMax: 0, cheer: true,
-      text: def.icon + ' ' + def.short + ' ' + (b.prog || 0) + '/' + b.need + ' · ' + rem + 's' });
+      text: def.icon + ' ' + def.short + ' ' + bossChipText(b) + ' · ' + rem + 's' });
   }
   if (illnessActive()) {
     out.push({ kind: 'illness', icon: G.illness.icon, name: G.illness.name, cls: 'illness', n: 1, hp: 0, hpMax: 0,
@@ -7502,9 +7755,17 @@ const Game = {
       unitValue: Math.round(unitValue()), wrongPenaltyAmt: Math.round(unitValue() * TUNE.wrongPenalty),
       /* v5.0 — 보스 · 투병 · 누적 레벨 · 드림 아이템 상태 */
       cumLevel: G.level, cumXp: G.xp, maxLevel: MAX_LEVEL,
-      boss: G.boss ? { seq: G.boss.seq, sub: G.boss.sub, kind: G.boss.kind, phase: G.boss.phase, t: +G.boss.t.toFixed(2), dur: G.boss.dur, rem: +Math.max(0, G.boss.dur - G.boss.t).toFixed(2), prog: G.boss.prog || 0, need: G.boss.need || 0, served: G.boss.served || 0, result: G.boss.result, reason: G.boss.reason || null, vid: G.boss.vid, name: G.boss.def.name, icon: G.boss.def.icon, line: G.boss.def.line, warnT: +(G.bossWarnT || 0).toFixed(2),
-        spawned: G.boss.spawned || 0, tapAcc: G.boss.tapAcc || 0, taps: G.boss.taps || 0, wrong: G.boss.wrong || 0, crossed: G.boss.crossed || 0, signed: G.boss.signed || 0, round: G.boss.round || 1, pendingRound2: !!G.boss.pendingRound2, clauseT: +(G.boss.clauseT || 0).toFixed(2), clauseDur: G.boss.def.clauseT || 0, clause: G.boss.sub === 'lease' ? ((G.boss.clauseList && G.boss.clauseList.length) ? G.boss.clauseList[G.boss.clauseIdx % G.boss.clauseList.length] : '') : '',
-        clausePool: G.boss.sub === 'lease' ? (G.boss.clauseList ? G.boss.clauseList.length : 0) : 0,
+      boss: G.boss ? { seq: G.boss.seq, sub: G.boss.sub, kind: G.boss.kind, phase: G.boss.phase, t: +G.boss.t.toFixed(2), dur: G.boss.dur, rem: +Math.max(0, G.boss.dur - G.boss.t).toFixed(2), prog: G.boss.prog || 0, need: G.boss.need || 0, served: G.boss.served || 0, orderNeed: G.boss.orderNeed || 0, result: G.boss.result, reason: G.boss.reason || null, vid: G.boss.vid, name: G.boss.def.name, icon: G.boss.def.icon, line: G.boss.def.line, warnT: +(G.bossWarnT || 0).toFixed(2),
+        spawned: G.boss.spawned || 0, tapAcc: G.boss.tapAcc || 0, taps: G.boss.taps || 0, wrong: G.boss.wrong || 0, crossed: G.boss.crossed || 0, signed: G.boss.signed || 0, round: G.boss.round || 1, pendingRound2: !!G.boss.pendingRound2, clauseT: +(G.boss.clauseT || 0).toFixed(2), clauseDur: G.boss.clauseTMax || 0, clause: G.boss.sub === 'lease' ? currentClause(G.boss) : '',
+        clausePool: G.boss.sub === 'lease' ? ((G.boss.deck ? G.boss.deck.length : 0)) : 0,
+        /* v5.2 — 보스별 핵심 상태 */
+        okN: G.boss.okN || 0, fairPassed: G.boss.fairPassed || 0, peeled: G.boss.peeled || 0,
+        trust: Math.round(G.boss.trust == null ? 100 : G.boss.trust), penaltyN: G.boss.penaltyN || 0,
+        rage: Math.round(G.boss.rage || 0), rec: !!G.boss.rec, recT: +(G.boss.recT || 0).toFixed(2), gapT: +(G.boss.gapT || 0).toFixed(2), recTotal: +(G.boss.recTotal || 0).toFixed(2),
+        counterN: G.boss.counterN || 0, whiffN: G.boss.whiffN || 0, missN: G.boss.missN || 0, downT: +(G.boss.downT || 0).toFixed(2), whiffLock: +(G.boss.whiffLock || 0).toFixed(2),
+        lockT: +(G.boss.lockT || 0).toFixed(2), maxWrong: G.boss.def.maxWrong || 0, bonusMul: G.boss.bonusMul || 1,
+        card: G.boss.card ? { id: G.boss.card.id, icon: G.boss.card.icon || '', title: G.boss.card.title || '', state: G.boss.card.state || '', text: G.boss.card.text || '', ok: !!G.boss.card.ok } : null,
+        deck: G.boss.deck ? { n: G.boss.deck.length, ok: G.boss.deck.filter((x) => x.ok === true).length, bad: G.boss.deck.filter((x) => x.ok !== true).length, idx: G.boss.deckIdx || 0 } : null,
         demand: G.boss.demand ? { key: G.boss.demand.key, text: G.boss.demand.text } : null,
         gesture: G.boss.gesture ? { id: G.boss.gesture.id, moved: +G.boss.gesture.moved.toFixed(1), used: !!G.boss.gesture.used } : null,
         items: (G.boss.items || []).map((it) => ({ id: it.id, kind: it.kind, x: Math.round(it.x), y: Math.round(it.y), w: it.w || 0, h: it.h || 0, r: it.r || 0, key: it.key || '', name: it.name || '', hp: it.hp != null ? +it.hp.toFixed(1) : undefined, pull: it.pull != null ? +it.pull.toFixed(2) : undefined, holdT: it.holdT != null ? +it.holdT.toFixed(2) : undefined, held: !!it.held, dragging: !!it.dragging, checked: !!it.checked, taps: it.taps || 0, recheck: !!it.recheck, dragX: it.dragX || 0, dragY: it.dragY || 0, flash: it.flash ? +it.flash.toFixed(2) : 0 })) } : null,
@@ -9066,19 +9327,9 @@ const R = {
     const b = g.boss;
     if (!b || b.phase !== 'active') return;   // v5.1 — WARNING 룰 카드/종료 후에는 스프라이트만
     const [x, y] = this.iso(v.u, v.v);
-    const def = b.def || { icon: '⚠️', short: '보스', line: '' };
-    const yTop = y - 126;
     const isFinalB = !!(b.def && b.def.kind === 'final');
-    drawBadge(ctx, def.icon + ' ' + def.short, x, yTop, isFinalB ? '#7A1010' : '#7A1414', '#FFE9A6', 13);
-    const rem = Math.max(0, b.dur - b.t);
-    const f = Math.max(0, Math.min(1, rem / b.dur));
-    /* 별도 보스 타이머 바 (중간보스 34~38초 / 최종보스 55초) — 15초 이하 붉은 맥동 */
-    ctx.fillStyle = 'rgba(20,12,6,.85)'; rr(ctx, x - 40, yTop + 8, 80, 8, 4); ctx.fill();
-    ctx.fillStyle = rem <= 15 ? (Math.floor(R.t * 6) % 2 ? '#FF3B4E' : '#FF8A8A') : f < 0.3 ? '#FF4757' : '#FFC83D';
-    rr(ctx, x - 39, yTop + 9, 78 * f, 6, 3); ctx.fill();
-    ctx.font = '11px Do Hyeon, Jua, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = rem <= 15 ? '#FFB0B0' : '#FFF3D0';
-    ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(20,10,6,.9)'; ctx.strokeText('⏱ ' + Math.ceil(rem) + '초', x, yTop + 26); ctx.fillText('⏱ ' + Math.ceil(rem) + '초', x, yTop + 26);
-    if (v.state === 'active' && v.sayT > 0 && v.say) drawTalkBubble(ctx, v.say, x, y - 150, isFinalB ? '#FF5A4A' : '#FF6A5A', 12.5, Math.sin(R.t * 17 + v.id) * 1.6);
+    /* v5.2 — 타이머·이름 배지는 상단 HUD 스트립(drawBossHud)이 담당. 여기서는 협박 말풍선만 */
+    if (v.state === 'active' && v.sayT > 0 && v.say) drawTalkBubble(ctx, v.say, x, bossCardY() + 86, isFinalB ? '#FF5A4A' : '#FF6A5A', 12.5, Math.sin(R.t * 17 + v.id) * 1.6);
   },
   drawVillainOverlay(ctx, v, g) {
     if (v.state === 'leaving') return;
@@ -9553,10 +9804,11 @@ const R = {
     }
   },
 
-  /* ============ v5.1 보스 병행 멀티태스킹 태스크 레이어 (스와이프/드래그 · 탭 보조) ============ */
+  /* ============ v5.2 보스 병행 태스크 레이어 (타이밍 · 진짜/가짜 판단 · 주문 병행) ============ */
   drawBossTask(ctx, g) {
     const b = g.boss;
     if (!b || b.phase !== 'active') return;
+    this.drawBossHud(ctx, b);
     const sub = b.sub;
     if (sub === 'foodie') this.drawFoodieTask(ctx, b);
     else if (sub === 'franchise') this.drawFranchiseTask(ctx, b);
@@ -9565,20 +9817,6 @@ const R = {
     else if (sub === 'lease') this.drawLeaseTask(ctx, b);
     else if (sub === 'booked') this.drawBookedTask(ctx, b);
     else if (sub === 'tax') this.drawTaxTask(ctx, b);
-  },
-  bossTaskDots(ctx, b, y, col) {
-    const n = b.need;
-    const w = n * 16 + 22;
-    ctx.save();
-    ctx.fillStyle = 'rgba(20,10,6,.82)'; rr(ctx, 195 - w / 2, y - 10, w, 20, 10); ctx.fill();
-    ctx.strokeStyle = col || '#FFD34D'; ctx.lineWidth = 1.5; rr(ctx, 195 - w / 2, y - 10, w, 20, 10); ctx.stroke();
-    for (let i = 0; i < n; i++) {
-      const px = 195 - (n - 1) * 8 + i * 16;
-      ctx.fillStyle = i < (b.prog || 0) ? '#FFD34D' : 'rgba(255,255,255,.22)';
-      ctx.beginPath(); ctx.arc(px, y, 4.6, 0, 7); ctx.fill();
-      ctx.strokeStyle = 'rgba(20,10,6,.9)'; ctx.lineWidth = 1.3; ctx.stroke();
-    }
-    ctx.restore();
   },
   _wrapText(ctx, text, maxW, maxLines) {
     const s = String(text || '');
@@ -9605,46 +9843,168 @@ const R = {
     while (s.length > 2 && ctx.measureText(s + '…').width > maxW) s = s.slice(0, -1);
     return s + '…';
   },
-  /* 3월 🎬 악명 유튜버 먹튀단 — 카메라 앵글 밀어내기 (스와이프 · 탭 4번 보조) */
+
+  /* ---------- v5.2 보스전 타이머 HUD 스트립 — 이름·남은 시간·핵심 상태(게이지/조건)를 한눈에 ---------- */
+  drawBossHud(ctx, b) {
+    const r = bossHudRect();
+    const x = r.x, y = r.y, w = r.w, h = r.h;
+    const def = b.def;
+    const rem = Math.max(0, b.dur - b.t);
+    const f = Math.max(0, Math.min(1, rem / b.dur));
+    ctx.save();
+    ctx.fillStyle = 'rgba(18,10,8,.9)'; rr(ctx, x, y, w, h, 12); ctx.fill();
+    ctx.strokeStyle = '#FFD34D'; ctx.lineWidth = 1.8; rr(ctx, x, y, w, h, 12); ctx.stroke();
+    /* 남은 시간 바 (하단 4px) */
+    ctx.fillStyle = 'rgba(255,255,255,.14)'; rr(ctx, x + 10, y + h - 8, w - 20, 4, 2); ctx.fill();
+    ctx.fillStyle = rem <= 10 ? '#FF4757' : '#FFC83D';
+    rr(ctx, x + 10, y + h - 8, Math.max(3, (w - 20) * f), 4, 2); ctx.fill();
+    /* 이름 · 남은 시간 */
+    ctx.font = '11.5px Jua, Pretendard, sans-serif'; ctx.textBaseline = 'middle';
+    ctx.textAlign = 'left'; ctx.fillStyle = '#FFE9A6';
+    ctx.fillText(this._fitText(ctx, def.icon + ' ' + def.short, 240), x + 10, y + 11);
+    ctx.textAlign = 'right'; ctx.fillStyle = rem <= 10 ? '#FF9AA8' : '#FFF3D0';
+    ctx.fillText('⏱ ' + Math.ceil(rem) + '초', x + w - 10, y + 11);
+    /* 핵심 상태 줄 */
+    const sy = y + 29;
+    if (b.sub === 'foodie') {
+      const rg = Math.max(0, Math.min(100, b.rage || 0));
+      ctx.textAlign = 'left'; ctx.font = '10.5px Jua, Pretendard, sans-serif'; ctx.fillStyle = '#FFD9D0';
+      ctx.fillText('😡 분노', x + 10, sy);
+      const bx = x + 62, bw = 136;
+      ctx.fillStyle = 'rgba(255,255,255,.16)'; rr(ctx, bx, sy - 5, bw, 10, 5); ctx.fill();
+      ctx.fillStyle = rg >= 75 ? '#FF3B4E' : rg >= 50 ? '#FF8A1F' : '#FFC83D';
+      rr(ctx, bx, sy - 5, Math.max(2, bw * rg / 100), 10, 5); ctx.fill();
+      ctx.textAlign = 'left'; ctx.fillStyle = '#FFF3D0'; ctx.font = '10.5px Jua, Pretendard, sans-serif';
+      ctx.fillText(Math.round(rg) + '%', bx + bw + 6, sy);
+      const rx = x + 250, rw = w - 250 - 8, rh = 20;
+      if (b.rec && b.downT <= 0) {
+        const bl = Math.floor(R.t * 6) % 2;
+        ctx.fillStyle = bl ? '#FF2A3C' : '#A8121F'; rr(ctx, rx, sy - rh / 2, rw, rh, 10); ctx.fill();
+        ctx.strokeStyle = '#FFF'; ctx.lineWidth = 1.4; rr(ctx, rx, sy - rh / 2, rw, rh, 10); ctx.stroke();
+        ctx.fillStyle = '#FFF'; ctx.font = '11px Jua, Pretendard, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('🔴 REC! 밀어내라', rx + rw / 2, sy + 0.5);
+      } else if (b.downT > 0) {
+        ctx.fillStyle = 'rgba(255,211,77,.25)'; rr(ctx, rx, sy - rh / 2, rw, rh, 10); ctx.fill();
+        ctx.fillStyle = '#FFE878'; ctx.font = '11px Jua, Pretendard, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('📷 카메라 다운!', rx + rw / 2, sy + 0.5);
+      } else {
+        ctx.fillStyle = 'rgba(255,255,255,.12)'; rr(ctx, rx, sy - rh / 2, rw, rh, 10); ctx.fill();
+        ctx.fillStyle = '#C9C0B0'; ctx.font = '11px Jua, Pretendard, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('REC 대기', rx + rw / 2, sy + 0.5);
+      }
+    } else if (b.sub === 'franchise') {
+      this._hudChip(ctx, x + 10, sy, '🗞️ 전단지 ' + Math.min(b.need, b.peeled || 0) + '/' + b.need, (b.peeled || 0) >= b.need, 108);
+      this._hudChip(ctx, x + 122, sy, '☕ 주문 ' + Math.min(b.orderNeed || 4, b.served || 0) + '/' + (b.orderNeed || 4), (b.served || 0) >= (b.orderNeed || 4), 96);
+      ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#C9C0B0'; ctx.font = '10px Jua, Pretendard, sans-serif';
+      ctx.fillText('둘 다 채워야 승리!', x + w - 10, sy);
+    } else if (b.sub === 'hygiene') {
+      const tr = Math.max(0, Math.min(100, b.trust == null ? 100 : b.trust));
+      ctx.textAlign = 'left'; ctx.font = '10.5px Jua, Pretendard, sans-serif'; ctx.fillStyle = '#D9F5E6';
+      ctx.fillText('🧼 위생 점수', x + 10, sy);
+      const bx = x + 86, bw = 190;
+      ctx.fillStyle = 'rgba(255,255,255,.16)'; rr(ctx, bx, sy - 5, bw, 10, 5); ctx.fill();
+      ctx.fillStyle = tr >= 80 ? '#2FD07A' : tr >= 50 ? '#FFB020' : '#FF3B4E';
+      rr(ctx, bx, sy - 5, Math.max(2, bw * tr / 100), 10, 5); ctx.fill();
+      ctx.textAlign = 'left'; ctx.fillStyle = '#FFF3D0'; ctx.font = '10.5px Jua, Pretendard, sans-serif';
+      ctx.fillText(Math.round(tr) + '%', bx + bw + 6, sy);
+      ctx.textAlign = 'right'; ctx.fillStyle = tr >= 80 ? '#9BE8B8' : '#C9C0B0'; ctx.font = '10px Jua, Pretendard, sans-serif';
+      ctx.fillText(tr >= 80 ? '보너스 ×1.5!' : '80%↑ 추가 보너스', x + w - 10, sy);
+    } else if (b.sub === 'labor') {
+      this._hudChip(ctx, x + 10, sy, '✓ 정확 ' + (b.okN || 0) + '/' + b.need, (b.okN || 0) >= b.need, 98);
+      this._hudChip(ctx, x + 112, sy, '⚠ 오판 ' + (b.wrong || 0) + '/' + (b.def.maxWrong || 3), false, 92);
+      ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#C9C0B0'; ctx.font = '10px Jua, Pretendard, sans-serif';
+      ctx.fillText('오판 3회면 시정명령!', x + w - 10, sy);
+    } else if (b.sub === 'lease') {
+      this._hudChip(ctx, x + 10, sy, '❌ 독소 ' + (b.crossed || 0) + '/' + b.need, (b.crossed || 0) >= b.need, 94);
+      this._hudChip(ctx, x + 108, sy, '⚠ 오판 ' + (b.wrong || 0) + '/' + (b.def.maxWrong || 3), false, 92);
+      ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#C9C0B0'; ctx.font = '10px Jua, Pretendard, sans-serif';
+      ctx.fillText('7초 넘으면 강제 서명!', x + w - 10, sy);
+    } else if (b.sub === 'tax') {
+      this._hudChip(ctx, x + 10, sy, '🧾 증빙 ' + (b.okN || 0) + '/' + b.need, (b.okN || 0) >= b.need, 92);
+      this._hudChip(ctx, x + 106, sy, '☕ 주문 ' + Math.min(b.orderNeed || 4, b.served || 0) + '/' + (b.orderNeed || 4), (b.served || 0) >= (b.orderNeed || 4), 90);
+      this._hudChip(ctx, x + 200, sy, '⚠ 오판 ' + (b.wrong || 0) + '/' + (b.def.maxWrong || 3), false, 86);
+      ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#C9C0B0'; ctx.font = '10px Jua, Pretendard, sans-serif';
+      ctx.fillText('오판 3=추징금', x + w - 8, sy);
+    } else if (b.sub === 'booked') {
+      this._hudChip(ctx, x + 10, sy, '🍂 단체주문 ' + Math.min(b.need, b.prog || 0) + '/' + b.need, (b.prog || 0) >= b.need, 120);
+    }
+    ctx.restore();
+  },
+  _hudChip(ctx, x, midY, text, done, w) {
+    const h = 20;
+    ctx.font = '10.5px Jua, Pretendard, sans-serif';
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    const tw = ctx.measureText(text).width + 14;
+    const ww = w || tw;
+    ctx.fillStyle = done ? 'rgba(47,139,112,.88)' : 'rgba(255,255,255,.13)';
+    rr(ctx, x, midY - h / 2, ww, h, 10); ctx.fill();
+    ctx.fillStyle = done ? '#EFFFE6' : '#FFF3D0';
+    ctx.fillText(text, x + 7, midY + 0.5);
+  },
+
+  /* 3월 🎬 악명 유튜버 먹튀단 — 🔴 REC 타이밍 반격 (스와이프 · 탭 3번 보조) */
   drawFoodieTask(ctx, b) {
     const it = b.items[0]; if (!it) return;
-    const fx = b.pushFx > 0 ? b.pushFx / 0.32 : 0;
-    const dx = (b.pushDir ? b.pushDir.x : 1) * fx * 26, dy = (b.pushDir ? b.pushDir.y : -1) * fx * 18;
-    const x = it.x + dx, y = it.y + dy;
-    const w = it.w, h = it.h;
-    const pul = 0.5 + 0.5 * Math.sin(R.t * 6);
+    const cx = it.x, cy = it.y, w = it.w, h = it.h;
+    const recOn = !!b.rec && b.downT <= 0;
+    const down = b.downT > 0;
+    const zoom = recOn ? 1.13 : 1;
+    const pul = 0.5 + 0.5 * Math.sin(R.t * (recOn ? 16 : 5));
     ctx.save();
-    ctx.shadowColor = 'rgba(255,60,80,.85)'; ctx.shadowBlur = 14 + pul * 10;
-    ctx.fillStyle = 'rgba(18,10,14,.95)'; rr(ctx, x - w / 2, y - h / 2, w, h, 14); ctx.fill();
+    if (down) { ctx.translate(cx, cy); ctx.rotate(-0.16); ctx.translate(-cx, -cy); }
+    ctx.translate(cx, cy); ctx.scale(zoom, zoom); ctx.translate(-cx, -cy);
+    ctx.shadowColor = recOn ? 'rgba(255,40,60,' + (0.55 + 0.45 * pul) + ')' : 'rgba(0,0,0,.5)';
+    ctx.shadowBlur = recOn ? 20 + pul * 14 : 8;
+    ctx.fillStyle = recOn ? '#3C0A12' : 'rgba(18,10,14,.95)';
+    rr(ctx, cx - w / 2, cy - h / 2, w, h, 16); ctx.fill();
     ctx.shadowBlur = 0;
-    ctx.strokeStyle = '#FFD34D'; ctx.lineWidth = 3; rr(ctx, x - w / 2, y - h / 2, w, h, 14); ctx.stroke();
-    ctx.strokeStyle = PAL.ink; ctx.lineWidth = 1.6; rr(ctx, x - w / 2 - 3, y - h / 2 - 3, w + 6, h + 6, 16); ctx.stroke();
-    // 뷰파인더 모서리 프레임
-    ctx.strokeStyle = `rgba(255,255,255,${0.6 + 0.35 * pul})`; ctx.lineWidth = 2.6;
+    ctx.strokeStyle = recOn ? '#FF2A3C' : '#8A7A66'; ctx.lineWidth = recOn ? 3.6 : 2.4;
+    rr(ctx, cx - w / 2, cy - h / 2, w, h, 16); ctx.stroke();
+    ctx.strokeStyle = 'rgba(0,0,0,.85)'; ctx.lineWidth = 1.4;
+    rr(ctx, cx - w / 2 - 3, cy - h / 2 - 3, w + 6, h + 6, 18); ctx.stroke();
+    /* 뷰파인더 모서리 */
+    ctx.strokeStyle = recOn ? '#FFFFFF' : 'rgba(255,255,255,.4)'; ctx.lineWidth = 2.4;
     const m = 9, k = 12;
-    ctx.beginPath(); ctx.moveTo(x - w / 2 + m, y - h / 2 + m + k); ctx.lineTo(x - w / 2 + m, y - h / 2 + m); ctx.lineTo(x - w / 2 + m + k, y - h / 2 + m); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(x + w / 2 - m - k, y - h / 2 + m); ctx.lineTo(x + w / 2 - m, y - h / 2 + m); ctx.lineTo(x + w / 2 - m, y - h / 2 + m + k); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(x - w / 2 + m, y + h / 2 - m - k); ctx.lineTo(x - w / 2 + m, y + h / 2 - m); ctx.lineTo(x - w / 2 + m + k, y + h / 2 - m); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(x + w / 2 - m - k, y + h / 2 - m); ctx.lineTo(x + w / 2 - m, y + h / 2 - m); ctx.lineTo(x + w / 2 - m, y + h / 2 - m - k); ctx.stroke();
-    // REC · 렌즈
-    ctx.fillStyle = Math.floor(R.t * 2) % 2 ? '#FF3B4E' : '#7A1A22';
-    ctx.beginPath(); ctx.arc(x - w / 2 + 20, y - h / 2 + 15, 4.2, 0, 7); ctx.fill();
-    ctx.fillStyle = '#FFF3D0'; ctx.font = '10px Jua, Pretendard, sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-    ctx.fillText('REC · 먹튀 LIVE', x - w / 2 + 28, y - h / 2 + 15.5);
-    ctx.fillStyle = '#2B2530'; ctx.beginPath(); ctx.arc(x - 8, y - 2, 18, 0, 7); ctx.fill();
-    ctx.strokeStyle = '#FFD34D'; ctx.lineWidth = 2.6; ctx.beginPath(); ctx.arc(x - 8, y - 2, 18, 0, 7); ctx.stroke();
-    ctx.fillStyle = '#7CE0FF'; ctx.beginPath(); ctx.arc(x - 8, y - 2, 10, 0, 7); ctx.fill();
-    ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.beginPath(); ctx.arc(x - 12, y - 6, 3.4, 0, 7); ctx.fill();
-    // 밀어내기 화살표
-    ctx.font = '17px Jua, Pretendard, sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#FFE878';
-    ctx.fillText('➜', x + 40 + Math.sin(R.t * 9) * 4, y - 1);
-    // 카드 안쪽 하단에 1줄 조작 안내 (카드 밖 상단 안내는 위기 바에 가려지므로 안쪽으로)
-    ctx.font = '11.5px Jua, Pretendard, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#FFE878';
-    ctx.fillText('스와이프로 밀어내기 · 탭 ' + (b.tapAcc || 0) + '/' + (b.def.tapNeed || 4), x, y + 28);
+    const L = cx - w / 2 + m, Rr = cx + w / 2 - m, T = cy - h / 2 + m, B = cy + h / 2 - m;
+    ctx.beginPath(); ctx.moveTo(L, T + k); ctx.lineTo(L, T); ctx.lineTo(L + k, T); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(Rr - k, T); ctx.lineTo(Rr, T); ctx.lineTo(Rr, T + k); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(L, B - k); ctx.lineTo(L, B); ctx.lineTo(L + k, B); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(Rr, B - k); ctx.lineTo(Rr, B); ctx.lineTo(Rr - k, B); ctx.stroke();
+    /* REC 표시 */
+    const blink = Math.floor(R.t * (recOn ? 7 : 2)) % 2;
+    ctx.fillStyle = recOn ? (blink ? '#FF2A3C' : '#FF7A86') : '#5A4E44';
+    ctx.beginPath(); ctx.arc(cx - w / 2 + 21, cy - h / 2 + 17, 5.2, 0, 7); ctx.fill();
+    ctx.font = '11px Jua, Pretendard, sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = recOn ? '#FF6A78' : '#9A8E80';
+    ctx.fillText(recOn ? 'REC · LIVE' : 'REC OFF', cx - w / 2 + 30, cy - h / 2 + 17.5);
+    /* 렌즈 */
+    ctx.fillStyle = '#2B2530'; ctx.beginPath(); ctx.arc(cx - 26, cy + 6, 19, 0, 7); ctx.fill();
+    ctx.strokeStyle = recOn ? '#FF5A6A' : '#8A7A66'; ctx.lineWidth = 2.6; ctx.beginPath(); ctx.arc(cx - 26, cy + 6, 19, 0, 7); ctx.stroke();
+    ctx.fillStyle = recOn ? '#FFC0C6' : '#5A7A8A'; ctx.beginPath(); ctx.arc(cx - 26, cy + 6, 10, 0, 7); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.beginPath(); ctx.arc(cx - 30, cy + 2, 3.2, 0, 7); ctx.fill();
+    /* 오른쪽: REC / 대기 / 다운 */
+    ctx.textAlign = 'center';
+    if (recOn) {
+      ctx.font = '20px Do Hyeon, Jua, sans-serif'; ctx.fillStyle = blink ? '#FF3B4E' : '#FF8A96';
+      ctx.strokeStyle = 'rgba(20,6,8,.9)'; ctx.lineWidth = 4;
+      ctx.strokeText('🔴 REC!', cx + 32, cy - 8); ctx.fillText('🔴 REC!', cx + 32, cy - 8);
+      ctx.font = '11px Jua, Pretendard, sans-serif'; ctx.fillStyle = '#FFE878';
+      ctx.fillText('지금 스와이프! (탭 ' + (b.tapAcc || 0) + '/3)', cx + 32, cy + 14);
+    } else if (down) {
+      ctx.font = '17px Jua, Pretendard, sans-serif'; ctx.fillStyle = '#FFE878';
+      ctx.fillText('⚡ 반격 성공!', cx + 32, cy - 4);
+      ctx.font = '11px Jua, Pretendard, sans-serif'; ctx.fillStyle = '#FFD9A0';
+      ctx.fillText('카메라 다운…', cx + 32, cy + 15);
+    } else {
+      ctx.font = '14px Jua, Pretendard, sans-serif'; ctx.fillStyle = '#B8AC9C';
+      ctx.fillText('REC 대기…', cx + 32, cy - 4);
+      ctx.font = '11px Jua, Pretendard, sans-serif'; ctx.fillStyle = '#8A7F70';
+      ctx.fillText('켜지면 밀어내기!', cx + 32, cy + 15);
+    }
     ctx.restore();
-    this.bossTaskDots(ctx, b, y + h / 2 + 22, '#FFD34D');
   },
-  /* 4월 🏪 옆집 프랜차이즈 — 전단지 떼어내기 (길게 누르기 / 드래그 / 탭 5번 보조) */
+
+  /* 4월 🏪 옆집 프랜차이즈 — 전단지 떼기 (길게 누르기 / 드래그 / 탭 5번 보조) + 단골 주문 4잔 */
   drawFranchiseTask(ctx, b) {
     for (const it of b.items) {
       const x = it.x + (it.dragX || 0), y = it.y + (it.dragY || 0);
@@ -9671,13 +10031,13 @@ const R = {
       } else if (!held) {
         const pul = 0.5 + 0.5 * Math.sin(R.t * 5 + it.id);
         ctx.save(); ctx.font = '10.5px Jua, Pretendard, sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = `rgba(255,232,120,${0.75 + 0.25 * pul})`; ctx.strokeStyle = 'rgba(20,10,6,.92)'; ctx.lineWidth = 3;
-        ctx.strokeText('길게 누르기 / 끌기', x, y - h / 2 - 12); ctx.fillText('길게 누르기 / 끌기', x, y - h / 2 - 12);
+        ctx.strokeText('꾹 누르기 / 밀어서 떼기', x, y - h / 2 - 12); ctx.fillText('꾹 누르기 / 밀어서 떼기', x, y - h / 2 - 12);
         ctx.restore();
       }
     }
-    this.bossTaskDots(ctx, b, 138, '#FFD34D');
   },
-  /* 6월 🧹 구청 위생 점검단 — 얼룩 문지르기 (드래그 / 탭 5번 보조) */
+
+  /* 6월 🧹 구청 위생 점검단 — 얼룩 문지르기 (드래그 / 탭 5번 보조) + 테이블 3초 방치 경고 */
   drawHygieneTask(ctx, b) {
     for (const it of b.items) {
       const p = Math.max(0, Math.min(1, it.hp / (it.max || 100)));
@@ -9700,125 +10060,113 @@ const R = {
       ctx.fillStyle = '#FFF3D0'; ctx.strokeText(hint, it.x, it.y + r + 16); ctx.fillText(hint, it.x, it.y + r + 16);
       ctx.restore();
     }
-    this.bossTaskDots(ctx, b, 138, '#8FF0C0');
-  },
-  /* 8월 📋 근로감독관 — 근로계약서·주휴수당·연장수당·급여명세서 서류 체크 (스와이프 / 탭 3번 보조) */
-  drawLaborTask(ctx, b) {
-    for (const it of b.items) {
-      const x = it.x, y = it.y, w = it.w, h = it.h;
-      ctx.save();
-      ctx.fillStyle = 'rgba(20,10,6,.35)'; rr(ctx, x - w / 2 + 2, y - h / 2 + 4, w, h, 10); ctx.fill();
-      ctx.fillStyle = it.flash > 0 ? '#FFF6C8' : (it.checked ? '#E9F6EC' : '#FFFDF4');
-      rr(ctx, x - w / 2, y - h / 2, w, h, 10); ctx.fill();
-      ctx.strokeStyle = it.checked ? '#2F8B70' : (it.recheck ? '#FF8A1F' : '#3A312A'); ctx.lineWidth = it.recheck && !it.checked ? 2.6 : 2; ctx.stroke();
-      ctx.font = '16px Jua, Pretendard, sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#2A211B';
-      ctx.fillText(it.icon, x - w / 2 + 9, y + 1);
-      ctx.font = '13px Jua, Pretendard, sans-serif'; ctx.fillStyle = '#2A211B';
-      ctx.fillText(it.name, x - w / 2 + 34, y + 1);
-      const bx = x + w / 2 - 24, by = y;
-      ctx.fillStyle = it.checked ? '#2F8B70' : '#FFFDF6';
-      rr(ctx, bx - 12, by - 12, 24, 24, 6); ctx.fill();
-      ctx.strokeStyle = it.checked ? '#155C3B' : '#3A312A'; ctx.lineWidth = 2; ctx.stroke();
-      if (it.checked) {
-        ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(bx - 6, by); ctx.lineTo(bx - 1, by + 5); ctx.lineTo(bx + 7, by - 5); ctx.stroke();
-      } else if ((it.taps || 0) > 0) {
-        ctx.fillStyle = '#2F8B70'; ctx.font = '11px Jua, Pretendard, sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText((it.taps || 0) + '/' + (b.def.tapNeed || 3), bx, by - 22);
-      }
-      if (it.recheck && !it.checked) {
-        ctx.fillStyle = '#C25A00'; ctx.font = '10px Jua, Pretendard, sans-serif'; ctx.textAlign = 'right';
-        ctx.fillText('🔁 재확인', x + w / 2 - 8, y - h / 2 + 9);
-      }
-      ctx.restore();
+    if (b.warnFlash > 0) {
+      const a = Math.min(1, b.warnFlash / 0.5) * 0.5;
+      ctx.save(); ctx.strokeStyle = `rgba(255,59,78,${a})`; ctx.lineWidth = 8; rr(ctx, 4, bossHudRect().y + bossHudRect().h + 4, 382, this.H - bossHudRect().y - bossHudRect().h - 12, 16); ctx.stroke(); ctx.restore();
     }
   },
-  /* 10월 🏢 건물주 재계약 — 독소조항 X긋기 (스와이프 / 탭 4번 보조) */
-  drawLeaseTask(ctx, b) {
-    const it = b.items[0]; if (!it) return;
-    const x = it.x, y = it.y, w = it.w, h = it.h;
-    const clause = (typeof currentClause === 'function') ? currentClause(b) : '';
-    const cd = b.def.clauseT || 10;
-    const ct = Math.max(0, cd - (b.clauseT || 0));
-    const cf = Math.max(0, Math.min(1, ct / cd));
+
+  /* ---------- v5.2 판단형 공용 카드 + 아래 ✓/✗ 버튼 ---------- */
+  _bossBtns(ctx, b, leftLabel, rightLabel) {
+    const r = bossBtnRects();
+    const one = (q, label, border, bg) => {
+      ctx.fillStyle = 'rgba(20,10,6,.45)'; rr(ctx, q.x + 2, q.y + 3, q.w, q.h, 14); ctx.fill();
+      ctx.fillStyle = bg; rr(ctx, q.x, q.y, q.w, q.h, 14); ctx.fill();
+      ctx.strokeStyle = border; ctx.lineWidth = 2.6; rr(ctx, q.x, q.y, q.w, q.h, 14); ctx.stroke();
+      ctx.fillStyle = '#FFFDF4'; ctx.font = '15px Jua, Pretendard, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(label, q.x + q.w / 2, q.y + q.h / 2 + 1);
+    };
+    one(r.left, leftLabel, '#FF5A6A', 'rgba(170,28,44,.94)');
+    one(r.right, rightLabel, '#4BE08E', 'rgba(20,110,72,.94)');
+  },
+  _drawJudgeCard(ctx, b, opt) {
+    const x = 195, y = bossCardY();
+    const isLease = b.sub === 'lease';
+    const w = isLease ? 332 : 300, h = isLease ? 108 : 86;
     ctx.save();
-    ctx.fillStyle = 'rgba(20,10,6,.42)'; rr(ctx, x - w / 2 + 3, y - h / 2 + 5, w, h, 12); ctx.fill();
-    ctx.fillStyle = '#FFF9E8'; rr(ctx, x - w / 2, y - h / 2, w, h, 12); ctx.fill();
-    ctx.strokeStyle = '#3A312A'; ctx.lineWidth = 2.4; ctx.stroke();
-    ctx.strokeStyle = '#C9A06C'; ctx.lineWidth = 1.2; rr(ctx, x - w / 2 + 5, y - h / 2 + 5, w - 10, h - 10, 9); ctx.stroke();
-    ctx.font = '12.5px Jua, Pretendard, sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#8A2A1E';
-    ctx.fillText('📜 재계약 특약사항 · 독소조항', x - w / 2 + 14, y - h / 2 + 17);
-    ctx.fillStyle = '#B4760A'; ctx.textAlign = 'right';
-    ctx.fillText('X ' + (b.crossed || 0) + '/' + b.need, x + w / 2 - 14, y - h / 2 + 17);
-    ctx.fillStyle = '#2A1B12'; ctx.font = '14px Jua, Pretendard, sans-serif'; ctx.textAlign = 'center';
-    const lines = this._wrapText(ctx, clause, w - 34, 2);
-    for (let i = 0; i < lines.length; i++) ctx.fillText(lines[i], x, y - 11 + i * 19);
-    ctx.fillStyle = 'rgba(40,20,10,.18)'; rr(ctx, x - w / 2 + 14, y + h / 2 - 20, w - 28, 8, 4); ctx.fill();
-    ctx.fillStyle = cf < 0.35 ? (Math.floor(R.t * 6) % 2 ? '#FF3B4E' : '#FF8A8A') : '#FFB020';
-    rr(ctx, x - w / 2 + 14, y + h / 2 - 20, (w - 28) * cf, 8, 4); ctx.fill();
-    ctx.fillStyle = cf < 0.35 ? '#C42035' : '#6A5640'; ctx.font = '10.5px Jua, Pretendard, sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText('⏳ 서명까지 ' + ct.toFixed(1) + '초 · 스와이프로 X! (탭 ' + (b.taps || 0) + '/' + (b.def.tapNeed || 4) + ')', x, y + h / 2 - 29);
-    ctx.restore();
-    if (b.xFx > 0) {
-      const k = b.xFx / 0.36;
-      ctx.save(); ctx.globalAlpha = Math.min(1, k * 1.6);
-      ctx.translate(x, y); ctx.scale(1.25 - k * 0.25, 1.25 - k * 0.25);
-      ctx.strokeStyle = '#E62E45'; ctx.lineWidth = 10; ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.moveTo(-72, -30); ctx.lineTo(72, 30); ctx.moveTo(72, -30); ctx.lineTo(-72, 30); ctx.stroke();
-      ctx.restore();
+    ctx.fillStyle = 'rgba(20,10,6,.42)'; rr(ctx, x - w / 2 + 3, y - h / 2 + 5, w, h, 14); ctx.fill();
+    ctx.fillStyle = '#FFFBF0'; rr(ctx, x - w / 2, y - h / 2, w, h, 14); ctx.fill();
+    ctx.strokeStyle = '#3A312A'; ctx.lineWidth = 2.4; rr(ctx, x - w / 2, y - h / 2, w, h, 14); ctx.stroke();
+    ctx.strokeStyle = '#C9A06C'; ctx.lineWidth = 1.2; rr(ctx, x - w / 2 + 5, y - h / 2 + 5, w - 10, h - 10, 10); ctx.stroke();
+    /* 헤더 */
+    ctx.font = '12px Jua, Pretendard, sans-serif'; ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.fillStyle = '#8A2A1E';
+    ctx.fillText(opt.header, x - w / 2 + 14, y - h / 2 + 17);
+    ctx.textAlign = 'right'; ctx.fillStyle = '#B4760A';
+    ctx.fillText(opt.chip || '', x + w / 2 - 14, y - h / 2 + 17);
+    /* 본문 */
+    if (isLease) {
+      ctx.textAlign = 'center'; ctx.fillStyle = '#2A1B12'; ctx.font = '14.5px Jua, Pretendard, sans-serif';
+      const lines = this._wrapText(ctx, opt.text || '', w - 36, 2);
+      const y0 = y - 8 - (lines.length - 1) * 9;
+      for (let i = 0; i < lines.length; i++) ctx.fillText(lines[i], x, y0 + i * 21);
+      const cd = opt.timer ? opt.timer.max : 7, ct = Math.max(0, cd - (opt.timer ? opt.timer.t : 0));
+      const cf = Math.max(0, Math.min(1, ct / cd));
+      ctx.fillStyle = 'rgba(40,20,10,.16)'; rr(ctx, x - w / 2 + 16, y + h / 2 - 24, w - 32, 7, 3.5); ctx.fill();
+      ctx.fillStyle = cf < 0.35 ? (Math.floor(R.t * 6) % 2 ? '#FF3B4E' : '#FF8A8A') : '#FFB020';
+      rr(ctx, x - w / 2 + 16, y + h / 2 - 24, (w - 32) * cf, 7, 3.5); ctx.fill();
+      ctx.fillStyle = cf < 0.35 ? '#C42035' : '#6A5640'; ctx.font = '10.5px Jua, Pretendard, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('⏳ ' + ct.toFixed(1) + '초 남음' + (cf < 0.35 ? ' — 7초 넘기면 서명!' : ''), x, y + h / 2 - 12);
+    } else {
+      ctx.textAlign = 'left';
+      ctx.font = '18px Jua, Pretendard, sans-serif'; ctx.fillStyle = '#2A211B';
+      ctx.fillText((opt.icon || '') + ' ' + (opt.title || ''), x - w / 2 + 18, y - 8);
+      ctx.font = '15px Jua, Pretendard, sans-serif'; ctx.fillStyle = '#5A4A3A';
+      ctx.fillText('· ' + (opt.state || ''), x - w / 2 + 44, y + 17);
     }
+    /* 결과 플래시 */
+    if (b.okFx > 0) { ctx.fillStyle = 'rgba(47,208,122,' + (0.32 * Math.min(1, b.okFx / 0.3)) + ')'; rr(ctx, x - w / 2, y - h / 2, w, h, 14); ctx.fill(); }
+    if (b.badFx > 0) { ctx.fillStyle = 'rgba(255,59,78,' + (0.32 * Math.min(1, b.badFx / 0.32)) + ')'; rr(ctx, x - w / 2, y - h / 2, w, h, 14); ctx.fill(); }
+    ctx.restore();
+    /* 좌우 스와이프 화살표 */
+    ctx.save();
+    ctx.font = '15px Jua, Pretendard, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.strokeStyle = 'rgba(20,10,6,.9)'; ctx.lineWidth = 3.5; ctx.fillStyle = 'rgba(255,232,120,.92)';
+    const bob = Math.sin(R.t * 6) * 3;
+    ctx.strokeText('◀', 15 - bob, y); ctx.fillText('◀', 15 - bob, y);
+    ctx.strokeText('▶', 375 + bob, y); ctx.fillText('▶', 375 + bob, y);
+    ctx.restore();
+    this._bossBtns(ctx, b, opt.leftLabel, opt.rightLabel);
+  },
+
+  /* 8월 📋 근로감독관 — 정상 ✓ / 누락·오류 ✗ 6장 분류 */
+  drawLaborTask(ctx, b) {
+    const c = b.card;
+    this._drawJudgeCard(ctx, b, {
+      header: '📋 근로감독관 제출 서류', chip: '정확 ' + (b.okN || 0) + '/' + b.need,
+      icon: c ? c.icon : '', title: c ? c.title : '', state: c ? c.state : '',
+      leftLabel: '✕ 보완 (오류)', rightLabel: '✓ 제출 (정상)',
+    });
+  },
+  /* 10월 🏢 건물주 재계약 — 독소조항 20종 + 정상 조항 10종 혼합, 7초 안에 X (스와이프/버튼) */
+  drawLeaseTask(ctx, b) {
+    this._drawJudgeCard(ctx, b, {
+      header: '📜 재계약 특약사항', chip: '차단 ' + (b.crossed || 0) + '/' + b.need,
+      text: b.card ? b.card.text : '',
+      timer: { t: b.clauseT || 0, max: b.clauseTMax || 7 },
+      leftLabel: '✕ X 긋기 (무효)', rightLabel: '✓ 통과 (승인)',
+    });
   },
   /* 10월 대체 🍂 가을 단체주문 대란 — 주문 쳐내기 진행 리본 */
   drawBookedTask(ctx, b) {
     const rem = Math.max(0, Math.ceil(b.dur - b.t));
+    const y0 = bossHudRect().y + bossHudRect().h + 8;
     ctx.save();
-    ctx.fillStyle = 'rgba(20,10,6,.86)'; rr(ctx, 195 - 132, 126, 264, 42, 14); ctx.fill();
-    ctx.strokeStyle = '#FFD34D'; ctx.lineWidth = 2.4; rr(ctx, 195 - 132, 126, 264, 42, 14); ctx.stroke();
-    ctx.fillStyle = '#FFE9A6'; ctx.font = '15px Jua, Pretendard, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText('🍂 가을 단체주문 대란 — 주문 ' + (b.served || 0) + '/' + b.need + ' · ' + rem + '초', 195, 141);
-    ctx.font = '11.5px Jua, Pretendard, sans-serif'; ctx.fillStyle = '#FFF3D0';
-    ctx.fillText('주문표 순서대로 빠짐없이 쳐내기!', 195, 158);
+    ctx.fillStyle = 'rgba(20,10,6,.86)'; rr(ctx, 195 - 132, y0, 264, 40, 14); ctx.fill();
+    ctx.strokeStyle = '#FFD34D'; ctx.lineWidth = 2.4; rr(ctx, 195 - 132, y0, 264, 40, 14); ctx.stroke();
+    ctx.fillStyle = '#FFE9A6'; ctx.font = '14.5px Jua, Pretendard, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('🍂 단체주문 ' + (b.served || 0) + '/' + b.need + ' · ' + rem + '초', 195, y0 + 13);
+    ctx.font = '11px Jua, Pretendard, sans-serif'; ctx.fillStyle = '#FFF3D0';
+    ctx.fillText('주문표 순서대로 빠짐없이 쳐내기!', 195, y0 + 29);
     ctx.restore();
   },
-  /* 12월 최종보스 🧾 국세청 세무조사 — 현금영수증 · 세금계산서 · 매입증빙 맞추기 (스와이프 업 · 탭 보조) */
+  /* 12월 최종보스 🧾 국세청 세무조사 — 정상 ✓ / 허위·누락 ✗ 8건 + 연말 주문 4잔 */
   drawTaxTask(ctx, b) {
-    const dem = b.demand;
-    if (dem) {
-      const want = (typeof TAX_DOCS !== 'undefined') ? (TAX_DOCS.find((d) => d.key === dem.key) || {}) : {};
-      ctx.save();
-      ctx.fillStyle = 'rgba(24,10,8,.9)'; rr(ctx, 195 - 162, 130, 324, 50, 12); ctx.fill();
-      ctx.strokeStyle = '#FF6A5A'; ctx.lineWidth = 2.2; rr(ctx, 195 - 162, 130, 324, 50, 12); ctx.stroke();
-      ctx.font = '11px Jua, Pretendard, sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#FF9E9E';
-      ctx.fillText('🧾 세무조사관 요청 (' + (b.prog || 0) + '/' + b.need + ')', 195 - 150, 142);
-      ctx.fillStyle = '#FFF3D0'; ctx.font = '12.5px Jua, Pretendard, sans-serif';
-      ctx.fillText(this._fitText(ctx, dem.text, 306), 195 - 150, 161);
-      ctx.fillStyle = '#FFD34D'; ctx.font = '11.5px Jua, Pretendard, sans-serif'; ctx.textAlign = 'right';
-      ctx.fillText('➜ ' + (want.icon || '') + ' ' + (want.name || '') + '?', 195 + 152, 142);
-      ctx.restore();
-    }
-    for (const it of b.items) {
-      const x = it.x, y = it.y, w = it.w, h = it.h;
-      const good = it.flash > 0 && b.demand && it.key === b.demand.key;
-      const bad = it.flash > 0 && !good;
-      ctx.save();
-      ctx.fillStyle = 'rgba(20,10,6,.4)'; rr(ctx, x - w / 2 + 2, y - h / 2 + 4, w, h, 12); ctx.fill();
-      ctx.fillStyle = good ? '#FFF1C4' : bad ? '#FFE0E0' : '#FFF9EC';
-      rr(ctx, x - w / 2, y - h / 2, w, h, 12); ctx.fill();
-      ctx.strokeStyle = good ? '#FFB020' : bad ? '#FF4757' : '#3A312A'; ctx.lineWidth = 2.4; ctx.stroke();
-      ctx.font = '22px Jua, Pretendard, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(it.icon, x, y - 10);
-      ctx.fillStyle = '#2A1B12'; ctx.font = '12.5px Jua, Pretendard, sans-serif';
-      ctx.fillText(it.name, x, y + 16);
-      ctx.restore();
-    }
-    ctx.save(); ctx.font = '11px Jua, Pretendard, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.strokeStyle = 'rgba(20,10,6,.92)'; ctx.lineWidth = 3; ctx.fillStyle = '#FFE9A6';
-    const hy = Math.round(bossBottomBandY() - 44);
-    ctx.strokeText('▲ 맞는 서류를 위로 스와이프! (탭도 OK)', 195, hy); ctx.fillText('▲ 맞는 서류를 위로 스와이프! (탭도 OK)', 195, hy);
-    ctx.restore();
-    if (b.badFx > 0) {
-      ctx.save(); ctx.globalAlpha = Math.min(1, b.badFx / 0.3); ctx.fillStyle = 'rgba(255,60,70,.14)'; ctx.fillRect(0, 0, 390, this.H); ctx.restore();
-    }
+    const c = b.card;
+    this._drawJudgeCard(ctx, b, {
+      header: '🧾 국세청 제출 증빙', chip: '증빙 ' + (b.okN || 0) + '/' + b.need,
+      icon: c ? c.icon : '', title: c ? c.title : '', state: c ? c.state : '',
+      leftLabel: '✕ 보정·제외', rightLabel: '✓ 제출',
+    });
   },
   /* ---------- 메뉴 아이콘 (v4.1: menu-icons.js 단일 원본 위임) ---------- */
   drawMenu(ctx, id, x, y, s) {
@@ -10446,10 +10794,10 @@ const UI = {
         <div class="bc-ico">${d.icon || '⚠️'}</div>
         <div class="bc-size">${isFinal ? '👑 최종보스 · 일반 손님의 1.9배!' : '⛰️ 거대 보스 · 일반 손님의 1.7배!'}</div>
         <div class="bc-name">${d.name || ''}</div>
-        <div class="bc-act">🎯 오늘의 미션 · ${d.act || ''}</div>
-        <div class="bc-how">👆 주문을 쳐내며 ${d.how || d.line || ''}</div>
+        <div class="bc-act">🎯 ${d.act || ''}</div>
+        <div class="bc-how">${d.how || d.line || ''}</div>
         <div class="bc-line">📌 ${d.line || ''}</div>
-        <div class="bc-info"><span>⏱ 보스 타이머 <b>${d.dur}초</b></span><span>🔥 목표 <b>${d.need}</b></span></div>
+        <div class="bc-info"><span>⏱ <b>${d.dur}초</b></span><span>🏆 <b>${d.goal || d.need}</b></span></div>
         <div class="bc-note">보스전 동안 본편 타이머는 <b>멈춰요!</b> 주문·손님은 계속 오니<br>주문 쳐내기 + 보스 손동작을 동시에!</div>
         <button class="btn red big bc-start" data-act="bossStart">🔥 보스전 시작!</button>
       </div>
@@ -12028,7 +12376,9 @@ window.__SB = {
   bossPointerMove(x, y, dx, dy) { return Game.bossPointerMove(x, y, dx, dy); },
   bossPointerUp(x, y) { Game.bossPointerUp(x, y); return true; },
   bossPointerTap(x, y) { return Game.bossPointerTap(x, y); },
-  bossTargets() { const b = G && G.boss; if (!b) return []; return (b.items || []).map((it) => ({ id: it.id, kind: it.kind, x: Math.round(it.x), y: Math.round(it.y), w: it.w || 0, h: it.h || 0, r: it.r || 0, key: it.key || '', name: it.name || '', hp: it.hp, pull: it.pull, holdT: it.holdT, held: !!it.held, dragging: !!it.dragging, checked: !!it.checked, taps: it.taps || 0, recheck: !!it.recheck, dragX: it.dragX || 0, dragY: it.dragY || 0 })); },
+  bossTargets() { const b = G && G.boss; if (!b) return []; const out = (b.items || []).map((it) => ({ id: it.id, kind: it.kind, x: Math.round(it.x), y: Math.round(it.y), w: it.w || 0, h: it.h || 0, r: it.r || 0, key: it.key || '', name: it.name || '', hp: it.hp, pull: it.pull, holdT: it.holdT, held: !!it.held, dragging: !!it.dragging, checked: !!it.checked, taps: it.taps || 0, recheck: !!it.recheck, dragX: it.dragX || 0, dragY: it.dragY || 0 })); if (b.card && (b.sub === 'labor' || b.sub === 'lease' || b.sub === 'tax')) { const hw = b.sub === 'lease' ? 166 : 150, hh = b.sub === 'lease' ? 54 : 46; out.push({ id: b.card.id, kind: 'card', x: 195, y: bossCardY(), w: hw * 2, h: hh * 2, r: 0, key: '', name: (b.card.title || '') + ' · ' + (b.card.state || b.card.text || ''), checked: false }); } return out; },
+  /* v5.2 테스트/디버그 훅 — 보스 HUD·카드·버튼 레이아웃 */
+  bossLayout() { return { h: bossH(), hud: bossHudRect(), cardY: bossCardY(), btn: bossBtnRects(), cards: { labor: LABOR_CARDS.length, laborOk: LABOR_CARDS.filter((c) => c.ok).length, lease: LEASE_CLAUSES.length, leaseFair: LEASE_FAIR_CLAUSES.length, tax: TAX_EVIDENCE.length, taxOk: TAX_EVIDENCE.filter((c) => c.ok).length } }; },
   nightInfo() { const ov = document.getElementById('overlay'); const c = ov ? ov.querySelector('.night-card') : null; if (!c) return null; const img = ov.querySelector('.night-art'); return { cls: ov.className, text: c.textContent.replace(/\s+/g, ' ').trim(), stage: (ov.querySelector('.nc-stage') || {}).textContent || '', line: ((ov.querySelector('.nc-line') || {}).textContent || '').replace(/[“”"]/g, ''), hasGo: !!ov.querySelector('[data-act="nightGo"]'), hasImg: !!img, imgSrc: img ? img.getAttribute('src').slice(0, 30) : '', imgW: img ? Math.round(img.getBoundingClientRect().width) : 0, imgH: img ? Math.round(img.getBoundingClientRect().height) : 0, imgOk: img ? (img.complete && img.naturalWidth > 0) : false, svgGone: !ov.querySelector('.night-svg') && !ov.querySelector('.nc-emoji'), nightN: NIGHT_LINES.length }; },
   scoreCardInfo() { const ov = document.getElementById('overlay'); const c = ov ? ov.querySelector('.score-card') : null; return c ? { cls: ov.className, text: c.textContent.replace(/\s+/g, ' ').trim(), stamp: (ov.querySelector('.sc-stamp-txt') || {}).textContent || '', score: (ov.querySelector('.sc-score-n') || {}).textContent || '', nick: (ov.querySelector('.sc-nick') || {}).textContent || '' } : null; },
   copyLast() { return UI._lastCopy || ''; },
