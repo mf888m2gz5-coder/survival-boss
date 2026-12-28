@@ -2019,13 +2019,67 @@ button:active { transform: translateY(2px); }
 .rec-callout .rc-line .shop-ico-svg { display: inline-block; width: 19px; height: 19px; vertical-align: -4px; margin: 0 1px; }
 .rec-callout .rc-line .shop-ico-svg svg { width: 100%; height: 100%; display: block; }
 
+/* =====================================================================
+   v5.7 — ① 실패 화면 상단 진전·손실·팁 3줄 ② 하단 고정 [다시 도전] 바
+   ③ 1월 초보자 HUD 다이어트 ④ 20콤보+ 전설 콤보 단계 연출 ⑤ 추천 다음 목표 박스
+   ===================================================================== */
+.fail-ov { display: flex; flex-direction: column; align-items: center; flex: 1 0 auto; }
+.fail-insight { width: 100%; display: flex; flex-direction: column; gap: 4px;
+  background: linear-gradient(180deg, #22303A, #141C24); border: 2px solid #6FA8E8; border-radius: 14px;
+  padding: 8px 10px; box-shadow: 0 3px 0 #0E2338; animation: failIn .4s cubic-bezier(.2,1.5,.4,1) .05s backwards; }
+.fail-insight .fi-item { display: flex; align-items: flex-start; gap: 6px; font-family: var(--f-read);
+  font-size: 12.5px; line-height: 1.3; color: #EAF3FF; word-break: keep-all; }
+.fail-insight .fi-ico { flex: none; width: 18px; text-align: center; font-size: 13px; line-height: 1.3; }
+.fail-insight .fi-txt { flex: 1; min-width: 0; }
+.fail-insight .fi-item.keep .fi-txt b { color: #B6F07A; font-family: var(--f-title); font-weight: 400; font-size: 14px; }
+.fail-insight .fi-item.loss b { color: #FFB08A; font-family: var(--f-title); font-weight: 400; }
+.fail-insight .fil-amt { color: #FF8A8A; font-family: var(--f-num); font-size: 13px; }
+.fail-insight .fi-item.tip .fi-txt { color: #FFF1C8; font-weight: 600; }
+
+/* 하단 고정 [다시 도전] 바 — 스크롤 전/후 항상 화면 아래에 보인다 */
+.fail-sticky-bar { position: sticky; bottom: calc(env(safe-area-inset-bottom, 0px) + 4px); z-index: 5; flex: none;
+  width: 100%; max-width: 344px; margin: 8px auto 0; padding: 7px 8px calc(7px + env(safe-area-inset-bottom, 0px) * 0);
+  display: flex; gap: 6px; background: linear-gradient(180deg, rgba(24,14,8,.94), rgba(12,7,4,.98));
+  border: 2px solid #5B3B22; border-radius: 16px; box-shadow: 0 -4px 16px rgba(0,0,0,.55); }
+.fail-sticky-bar .btn { white-space: nowrap; }
+.fail-sticky-bar .fail-retry-btn { flex: 1.7; font-size: 18px; padding: 13px 10px; }
+.fail-sticky-bar .fail-title-btn { flex: 1; font-size: 14px; padding: 12px 8px; }
+.fail-wrap { padding-bottom: 2px; }
+
+/* 추천 다음 목표(지금 살 수 없을 때 · 해금 전) 박스 */
+.rec-callout.next { background: linear-gradient(180deg, #FFF7DC, #FFE9B5); border-color: #E0A030; box-shadow: 0 4px 0 #A87A2A; color: #4A3208; }
+.rec-callout.next .rc-line { color: #4A3208; }
+.rec-callout.next .rc-line b { color: #7A3E00; }
+.rec-callout.next .rc-why { color: #6A5220; }
+.rec-callout.next .rc-sub { font-size: 11px; font-weight: 700; color: #7A5A18; margin-top: 3px; word-break: keep-all; }
+.fail-shop-cta.next { background: #F2F4F7; border-color: #9AA8BA; box-shadow: 0 4px 0 #5E6C80; }
+.fail-shop-cta.next .fsc-title { color: #34425A; }
+.fail-shop-cta.next .fsc-sub { color: #55647A; }
+.up-suggest .us-need { color: #8A5A10; font-weight: 700; }
+
+/* 1월 초보자 HUD 다이어트 — 값이 없는 부가 요소는 감추고, 값이 생기면 즉시 노출 */
+.diet-hide { display: none !important; }
+
+/* 20콤보+ 전설 콤보 단계별 잔상 (25·30·40·50·60…) */
+.combo-pop.legend25 .cp-main { font-size: 60px; color: #FFE87A; }
+.combo-pop.legend30 .cp-main { font-size: 64px; color: #FFD14D; text-shadow: 6px 0 0 rgba(255,190,60,.6), 12px 0 0 rgba(255,120,60,.45), 18px 0 0 rgba(255,90,180,.32), 0 6px 0 #6B2E00, 0 0 40px rgba(255,150,220,.95); }
+.combo-pop.legend40 .cp-main { font-size: 68px; color: #FFC93D; text-shadow: 7px 0 0 rgba(255,225,77,.7), 14px 0 0 rgba(255,140,74,.55), 21px 0 0 rgba(255,106,213,.42), 28px 0 0 rgba(120,200,255,.35), 0 6px 0 #6B2E00, 0 0 46px rgba(255,210,90,1); }
+.combo-pop.legend50 .cp-main { font-size: 72px; color: #FFF27A; text-shadow: 8px 0 0 rgba(255,225,77,.8), 16px 0 0 rgba(255,140,74,.65), 24px 0 0 rgba(255,106,213,.5), 32px 0 0 rgba(120,200,255,.45), 0 7px 0 #6B2E00, 0 0 54px rgba(255,230,120,1); }
+@media (max-height: 760px) {
+  .fail-insight { padding: 6px 8px; gap: 3px; }
+  .fail-insight .fi-item { font-size: 11.5px; }
+  .fail-sticky-bar { margin-top: 6px; padding: 5px 7px calc(5px + env(safe-area-inset-bottom, 0px) * 0); }
+  .fail-sticky-bar .fail-retry-btn { padding: 10px 8px; font-size: 16px; }
+  .fail-sticky-bar .fail-title-btn { padding: 9px 6px; font-size: 13px; }
+}
+
 </style>
 </head>
 <body>
 <div id="app">
   <header id="hud">
     <div class="hud-top">
-      <div class="cash-title"><span class="bolt">⚡</span>매출 <span id="cashPct">30%</span></div>
+      <div class="cash-title"><span class="bolt">⚡</span>운영자금 <span id="cashPct">30%</span></div>
       <div class="hud-right">
         <span id="timer" class="timer">2:30</span>
         <span id="weather" class="weather">☀️</span>
@@ -2037,7 +2091,7 @@ button:active { transform: translateY(2px); }
       <div id="cashBar" class="cashbar">
         <div id="cashFill" class="cashfill"><span class="cf-flash"></span></div>
         <div class="cash-ticks"></div>
-        <div id="cashLabel" class="cash-label">90만 / 300만</div>
+        <div id="cashLabel" class="cash-label">운영자금 90만 / 300만</div>
       </div>
       <div id="cashFx" class="cash-fx" aria-hidden="true"></div>
     </div>
@@ -3061,29 +3115,120 @@ function isWeakClear(res) {
 }
 /* ---- v5.4 스테이지 종료(실패 / 아쉬운 클리어) 맞춤형 아이템·설비 추천 1줄 ----
    보스 실패 → 🪧 양해 안내판 · 질병/8월 → 🍵 쌍화탕 · 고지서 → 🧾 세무사 상담권
-   진상 피해 → 📯 호루라기 · 직원 과부하 → 🍙 알바 간식 · 손님 이탈 → 🎟️ VIP 쿠폰북 · 기본 → ☕ 에스프레소 머신 / 🪧 입간판 */
+   진상 피해 → 📯 호루라기 · 직원 과부하 → 🍙 알바 간식 · 손님 이탈 → 🎟️ VIP 쿠폰북 · 기본 → ☕ 에스프레소 머신 / 🪧 입간판
+   v5.7 — 해금 월(unlock)과 지갑 잔액을 모두 검사해 '지금 당장 해금됐고 살 수 있는' 아이템만 우선 추천.
+          살 수 있는 게 없으면 거짓 안내 대신 '순수익 XX만 원이 모이면 …' / 'N월 해금' 다음 목표 안내를 돌려준다. */
+const REC_WHY = {
+  sign: '보스 중 손님 인내심이 바닥났어요 — 20초간 인내심 감소 ×0.2!',
+  ssanghwa: '몸살·허리 삐끗 투병엔 즉시 회복 — 쌍화탕/비타민!',
+  tax_voucher: '고지서·부가세에 깎인 돈을 80% 막아 줘요!',
+  whistle: '진상·먹튀를 즉시 내보내고 12초 경찰 순찰까지!',
+  staff_snack: '직원이 많을 땐 15초 업무 속도 ×2로 병목을 풀어요!',
+  vip: '손님이 기다리다 떠나요 — 손님 인내심을 +15% 늘려 줘요!',
+  icebox: '12초 손님 인내심 +15% · 매출 +15% — 언제든 즉시 쓸 수 있어요!',
+  machine: '음료·디저트 판매가를 +10%씩 올려 주는 기본 설비!',
+  aboard: '가성비 1순위 — 시작 운영자금 +2%p, 단계마다 간판이 화려해져요!',
+};
+function recommendChainFor(res, wallet) {
+  const goal = res.goal || 1;
+  const ct = res.causeTotals || {};
+  const bossFailed = !!(res.boss && res.boss.result === 'fail');
+  const hires = (res.hiresPart || 0) + (res.hiresFull || 0);
+  if (!res.cleared && bossFailed) return ['sign', 'icebox', 'aboard'];
+  if ((res.illnessN || 0) > 0 || res.stageIdx === 7) return ['ssanghwa', 'icebox', 'aboard'];
+  if ((res.bills || 0) >= goal * 0.03 || (ct.tax_bill || 0) >= goal * 0.03) return ['tax_voucher', 'icebox', 'aboard'];
+  if ((res.villain || 0) >= goal * 0.04 || (ct.villain_boss || 0) >= goal * 0.04) return ['whistle', 'icebox', 'aboard'];
+  if (hires >= 3) return ['staff_snack', 'icebox', 'aboard'];
+  if ((ct.wait_service || 0) >= goal * 0.02 || (res.other || 0) >= goal * 0.03) return ['vip', 'icebox', 'aboard'];
+  return wallet >= 2500000 ? ['machine', 'aboard'] : ['aboard', 'icebox'];
+}
 function recommendFor(res) {
+  if (!res) return null;
+  const wallet = (typeof SHOP_STATE !== 'undefined' && SHOP_STATE.wallet) || 0;
+  const chain = recommendChainFor(res, wallet);
+  const rows = [];
+  for (const id of chain) {
+    const it = SHOP_ITEM_BY_ID[id];
+    if (!it || rows.some((r) => r.id === id)) continue;
+    const lv = SHOP_STATE[id] || 0;
+    const maxed = !!it.costs && lv >= it.max;
+    const cost = it.costs ? (maxed ? null : it.costs[lv]) : it.cost;
+    const unlocked = shopItemUnlocked(it);
+    const unlockMonth = it.unlock || 0;
+    const um = STAGES[unlockMonth];
+    rows.push({
+      id, name: it.name, icon: it.icon, iconHtml: (typeof shopIconHtml === 'function') ? shopIconHtml(id, it.icon) : it.icon,
+      cat: it.cat || 'perm', tab: it.cat === 'use' ? 'use' : it.cat === 'dream' ? 'dream' : 'perm',
+      cost, why: REC_WHY[id] || it.desc, unlocked, unlockMonth, unlockLabel: shopUnlockLabel(it), unlockMonthName: um ? um.month : '',
+      maxed, wallet,
+    });
+  }
+  const pack = (r, state, need) => Object.assign(r, { state, affordable: state === 'buy', need: Math.max(0, Math.round(need || 0)), needMan: Math.max(1, Math.ceil(Math.max(0, need || 0) / 10000)) });
+  /* 1) 지금 당장 해금 + 지갑으로 구매 가능한 후보만 우선 추천 */
+  const buy = rows.find((r) => r.unlocked && !r.maxed && r.cost != null && wallet >= r.cost);
+  if (buy) return pack(buy, 'buy', 0);
+  /* 2) 해금은 됐는데 지갑이 모자란 후보 → '순수익 XX만 원이 모이면 …' 정직한 다음 목표 */
+  const save = rows.find((r) => r.unlocked && !r.maxed && r.cost != null);
+  if (save) return pack(save, 'save', save.cost - wallet);
+  /* 3) 전부 아직 해금 전이거나 최대 단계 → 해금 조건 안내 */
+  const locked = rows.find((r) => !r.unlocked);
+  if (locked) return pack(locked, 'locked', locked.cost != null ? locked.cost - wallet : 0);
+  const maxedOne = rows.find((r) => r.maxed);
+  if (maxedOne) return pack(maxedOne, 'maxed', 0);
+  return null;
+}
+
+/* ---- v5.7 실패 화면 '유지되는 진전 · 가장 큰 손실 · 다음 도전 한 줄 팁' 3줄 인사이트 ---- */
+function josaEul(word) {
+  const s = String(word || '').trim();
+  const ch = s[s.length - 1];
+  if (!ch) return '을';
+  const c = ch.charCodeAt(0);
+  if (c < 0xAC00 || c > 0xD7A3) return '을';
+  return ((c - 0xAC00) % 28) ? '을' : '를';
+}
+function failInsightFor(res) {
   if (!res) return null;
   const goal = res.goal || 1;
   const ct = res.causeTotals || {};
-  const wallet = (typeof SHOP_STATE !== 'undefined' && SHOP_STATE.wallet) || 0;
-  const mk = (id, why) => {
-    const it = SHOP_ITEM_BY_ID[id];
-    if (!it) return null;
-    const lv = SHOP_STATE[id] || 0;
-    const cost = it.costs ? (lv >= it.max ? null : it.costs[lv]) : it.cost;
-    return { id, name: it.name, icon: it.icon, iconHtml: (typeof shopIconHtml === 'function') ? shopIconHtml(id, it.icon) : it.icon, cat: it.cat || 'perm', tab: it.cat === 'use' ? 'use' : it.cat === 'dream' ? 'dream' : 'perm', cost, why, unlocked: shopItemUnlocked(it) };
-  };
-  const bossFailed = !!(res.boss && res.boss.result === 'fail');
-  if (!res.cleared && bossFailed) return mk('sign', '보스 중 손님 인내심이 바닥났어요 — 20초간 인내심 감소 ×0.2!');
-  if ((res.illnessN || 0) > 0 || res.stageIdx === 7) return mk('ssanghwa', '몸살·허리 삐끗 투병엔 즉시 회복 — 쌍화탕/비타민!');
-  if ((res.bills || 0) >= goal * 0.03 || (ct.tax_bill || 0) >= goal * 0.03) return mk('tax_voucher', '고지서·부가세에 깎인 돈을 80% 막아 줘요!');
-  if ((res.villain || 0) >= goal * 0.04 || (ct.villain_boss || 0) >= goal * 0.04) return mk('whistle', '진상·먹튀를 즉시 내보내고 12초 경찰 순찰까지!');
+  const lv = res.level || 1;
   const hires = (res.hiresPart || 0) + (res.hiresFull || 0);
-  if (hires >= 3) return mk('staff_snack', '직원이 많을 땐 15초 업무 속도 ×2로 병목을 풀어요!');
-  if ((ct.wait_service || 0) >= goal * 0.02 || (res.other || 0) >= goal * 0.03) return mk('vip', '손님이 기다리다 떠나요 — 손님 인내심을 +15% 늘려 줘요!');
-  if (wallet >= 2500000) return mk('machine', '음료·디저트 판매가를 +10%씩 올려 주는 기본 설비!');
-  return mk('aboard', '가성비 1순위 — 시작 매출 +2%p, 단계마다 간판이 화려해져요!');
+  const bossFailed = !!(res.boss && res.boss.result === 'fail');
+  const buckets = [
+    { key: 'wrong',    label: '순서 실수',        amt: res.wrong || 0 },
+    { key: 'wait',     label: '손님 이탈',        amt: ct.wait_service || 0 },
+    { key: 'delivery', label: '배달 방치',        amt: ct.delivery || 0 },
+    { key: 'clean',    label: '테이블 방치·위생', amt: ct.clean_hygiene || 0 },
+    { key: 'villain',  label: '진상·먹튀',        amt: ct.villain_boss || 0 },
+    { key: 'tax',      label: '고지서·세금',      amt: ct.tax_bill || 0 },
+    { key: 'rage',     label: '악플',             amt: ct.random_rage || 0 },
+  ];
+  let top = null;
+  for (const b of buckets) if (b.amt > 0 && (!top || b.amt > top.amt)) top = b;
+  const shortfall = Math.max(0, Math.round(res.shortfall != null ? res.shortfall : goal - (res.cash || 0)));
+  const noLoss = !top;
+  const loss = noLoss ? { key: 'time', label: '시간 부족', amt: shortfall } : top;
+  const j0 = res.stageIdx === 0;
+  const FIRST_HIRE_TIP = '첫 채용 포인트(1P)로 알바를 뽑아 청소를 맡겨 보세요.';
+  let tip;
+  if (bossFailed) tip = '보스 룰 카드의 미니 데모를 다시 보고 시작해 보세요 — 보스전 동안 본편 타이머는 멈춰요.';
+  else if ((res.illnessN || 0) > 0) tip = '몸살·허리 삐끗엔 🍵 쌍화탕/비타민을 챙겨 두면 즉시 회복!';
+  else if (noLoss || loss.key === 'time') tip = (j0 && hires === 0) ? FIRST_HIRE_TIP : '주문표 1번부터 끊김 없이 서빙하면 2분 30초 안에 목표를 넘길 수 있어요.';
+  else if (loss.key === 'wrong') tip = '급할수록 1번 주문표와 똑같은 모양 버튼만 정확히 눌러 보세요.';
+  else if (loss.key === 'wait') tip = (j0 && hires === 0) ? FIRST_HIRE_TIP : '1번 주문표부터 끊김 없이 서빙해 순서 콤보(매출 +60%)를 이어 보세요.';
+  else if (loss.key === 'delivery') tip = '🛵 배달 티켓이 뜨면 홀 주문 사이에 끼어 바로 처리해 보세요.';
+  else if (loss.key === 'clean') tip = hires === 0 ? FIRST_HIRE_TIP : '더러운 테이블은 3초 안에 톡! 눌러 치우면 감점을 막아요.';
+  else if (loss.key === 'villain') tip = '진상이 뜨면 위기 바 칩을 바로 톡! 눌러 1~2번에 쫓아내세요.';
+  else if (loss.key === 'tax') tip = '우편배달부(고지서)를 미리 톡! 치면 피해를 20% 막아요.';
+  else if (loss.key === 'rage') tip = '악플 2연속은 보호막 — 콤보를 끊지 않고 서빙해 보세요.';
+  else tip = '주문표 1번부터 끊김 없이 서빙하면 목표를 넘길 수 있어요.';
+  return {
+    level: lv,
+    keep: '누적 Lv.' + lv + ' 달성!', keepSub: '다음 판에도 유지됩니다',
+    lossKey: loss.key, lossLabel: loss.label, lossAmt: Math.max(0, Math.round(loss.amt || 0)),
+    lossText: noLoss ? ('목표까지 ' + fmtMan(shortfall) + ' 부족') : (loss.label + ' -' + fmtMan(loss.amt)),
+    tip,
+  };
 }
 
 /* ---- v5.3 누적 매출 기준 등급 칭호 도장 5단계 (원 단위 누적 매출) ---- */
@@ -3181,7 +3326,7 @@ const PERM = [
   /* v5.3 — 기본 속도 → 매장 기동력: 사장님·전 직원(알바·정직원·특급) 이동+업무 속도(청소·배달·진상 제압)에 함께 적용 · Lv.1~10 매 단계 +5% (총 +50%) */
   { id: 'speed', name: '매장 기동력', icon: '🏃', max: 10, costs: PERM_COST, gains: [5, 5, 5, 5, 5, 5, 5, 5, 5, 5], desc: '사장님·전 직원 이동+업무 속도 (Lv.10 최대 +50%)' },
   /* v5.3 — 시작 매출 체감 상향: 단계별 +2~4%p (총 +31%p) · 입간판 A보드(+2%p×3)와 합산해 상한 65% */
-  { id: 'cash', name: '시작 매출', icon: '💰', max: 10, costs: PERM_COST, gains: [4, 4, 4, 4, 3, 3, 3, 2, 2, 2], desc: '시작 매출 +%p (기본 30% + 입간판 · 상한 65%)' },
+  { id: 'cash', name: '시작 운영자금', icon: '💰', max: 10, costs: PERM_COST, gains: [4, 4, 4, 4, 3, 3, 3, 2, 2, 2], desc: '시작 운영자금 +%p (기본 30% + 입간판 · 상한 65%)' },
   { id: 'hire', name: '채용 충전률', icon: '📈', max: 10, costs: PERM_COST, gains: [15, 15, 15, 15, 10, 10, 10, 5, 5, 5], desc: '채용 게이지 충전 +%p (단계별 누적)' },
   /* v5.3 — 95% 상한 초과분은 레어(시그니처 디저트 · 사장님 각성) 확률 보너스로 전환 */
   { id: 'drop', name: '아이템 드롭률', icon: '🎁', max: 10, costs: PERM_COST, gains: [14, 14, 14, 14, 14, 7, 7, 7, 7, 7], desc: '아이템 등장 확률 +%p · 95% 초과분 → 레어 확률↑' },
@@ -3264,7 +3409,7 @@ const SETTLE = {
 const SHOP_PERM = [
   { id: 'aboard',  cat: 'perm', name: '입간판 A보드', icon: '🪧', max: 3, costs: [350000, 800000, 1700000],
     tierNames: ['손글씨 보드', 'LED 보드', '옥외 간판'], rate: 0.02, unit: '%p', unlock: 0,
-    desc: '시작 매출 +2%p (영구 중첩) — 단계마다 간판이 화려해져요!' },
+    desc: '시작 운영자금 +2%p (영구 중첩) — 단계마다 간판이 화려해져요!' },
   { id: 'machine', cat: 'perm', name: '에스프레소 머신', icon: '☕', max: 5, costs: [2500000, 7000000, 15000000, 28000000, 48000000],
     tierNames: ['반자동', '2그룹', '3그룹', '로스터리급', '하이엔드'], rate: 0.10, unit: '%', unlock: 1,
     desc: '음료·디저트 판매가 +10% (영구 중첩)' },
@@ -3322,7 +3467,7 @@ function shopUnlockLabel(it) { const st = STAGES[it.unlock || 0]; return st ? st
 /* 영구 설비 현재 효과 → 다음 단계 효과 문구 */
 function shopEffectTxt(it, lv) {
   if (it.id === 'pos') return '실수 감점 -' + Math.round(it.rate * lv * 100) + '%';
-  if (it.id === 'aboard') return '시작 매출 +' + (it.rate * lv * 100).toFixed(0) + '%p';
+  if (it.id === 'aboard') return '시작 운영자금 +' + (it.rate * lv * 100).toFixed(0) + '%p';
   if (it.id === 'vip') return '인내심 +' + Math.round(it.rate * lv * 100) + '%';
   return '매출 +' + Math.round(it.rate * lv * 100) + '%';
 }
@@ -3381,7 +3526,7 @@ const INTRO_SUMMARY = {
 const LV_UNLOCK = {
   2: { icon: '🔓', text: 'Lv.2 해금 · 속도·효율 강화' },
   3: { icon: '🔓', text: 'Lv.3 해금 · 진상·고지서 방어' },
-  4: { icon: '🔓', text: 'Lv.4 해금 · 매출·피크타임 폭발' },
+  4: { icon: '🔓', text: 'Lv.4 해금 · 운영자금·피크타임 폭발' },
   5: { icon: '👑', text: 'Lv.5 돌파 · 전설의 사장님' },
 };
 function lvUnlockInfo(lv) {
@@ -3834,6 +3979,24 @@ try {
   }
 } catch (e) { /* 구버전/iOS 외 브라우저 */ }
 
+/* v5.7 — 20콤보+ 전설 콤보 효과음 계단: 20~24 아르페지오 → 25~29 한 키 상승+스파클 차임 → 30~39 옥타브 확장+팡파르
+   → 40~49 초고속 상승 아르페지오+더블 차임 → 50+ 최강 전설 팡파르(매 10콤보마다 레이어 변주). 음역 상한 3136Hz 유지 */
+function comboLegendTier(n) {
+  const c = Math.max(0, n || 20);
+  if (c >= 50) return 50 + Math.floor((c - 50) / 10) * 10;
+  if (c >= 40) return 40;
+  if (c >= 30) return 30;
+  if (c >= 25) return 25;
+  return 20;
+}
+const COMBO_LEGEND_NOTES = {
+  20: [523, 659, 784, 1047, 1319, 1568, 2093, 2637],
+  25: [587, 740, 880, 1175, 1480, 1760, 2349, 2960],
+  30: [262, 330, 392, 523, 659, 784, 1047, 1319, 1568, 2093, 2637],
+  40: [523, 587, 659, 784, 880, 1047, 1175, 1319, 1568, 1760, 2093, 2637],
+  50: [523, 659, 784, 1047, 1319, 1568, 2093, 2637, 3136],
+};
+
 const Sound = (() => {
   const MASTER_VOL = 0.9;   // 전체 볼륨 (폰 스피커에서도 또렷하게)
   const BGM_VOL = 0.62;     // BGM 은은하게
@@ -3841,7 +4004,7 @@ const Sound = (() => {
   let ctx = null, master = null, bgmBus = null, sfxBus = null;
   let muted = false, unlocked = false;
   let mode = 'off', stepIdx = 0, nextNoteT = 0, schedTimer = null;
-  const stats = { osc: 0, noise: 0, silent: 0, unlockCalls: 0, combo: 0, comboLast: '' };
+  const stats = { osc: 0, noise: 0, silent: 0, unlockCalls: 0, combo: 0, comboLast: '', comboTier: 0, payLast: 0, popLast: 0 };
   const MODES = {
     title:  { bpm: 96,  lead: [72, 0, 76, 0, 79, 0, 76, 0, 74, 0, 77, 0, 79, 0, 0, 0], bass: [48, 0, 0, 0, 55, 0, 0, 0, 50, 0, 0, 0, 55, 0, 0, 0], vol: 0.55, hat: 0 },
     calm:   { bpm: 108, lead: [72, 76, 79, 76, 74, 77, 81, 77, 72, 76, 79, 84, 81, 79, 76, 0], bass: [48, 0, 55, 0, 48, 0, 55, 0, 45, 0, 52, 0, 45, 0, 52, 0], vol: 0.6, hat: 0 },
@@ -3976,10 +4139,16 @@ const Sound = (() => {
   const sfx = {
     tap() { tone({ freq: 980, freq2: 660, type: 'triangle', dur: 0.085, vol: 0.42 }); noise({ freq: 3200, dur: 0.04, vol: 0.16 }); },
     save() { tone({ freq: 520, freq2: 1180, type: 'sawtooth', dur: 0.16, vol: 0.26 }); tone({ freq: 1040, freq2: 1560, type: 'triangle', dur: 0.2, vol: 0.32, delay: 0.05 }); noise({ freq: 2400, freq2: 500, dur: 0.16, vol: 0.24 }); },
+    /* v5.7 — 일반 서빙 결제음: 20콤보+ 는 고정 피치에 막히지 않게 5콤보마다 미세 변주 (최대 2637Hz 상한 유지) */
     pay(combo) {
-      const p = Math.pow(2, Math.min(combo || 0, 12) / 12);
-      tone({ freq: 880 * p, type: 'triangle', dur: 0.12, vol: 0.4 });
-      tone({ freq: 1318 * p, type: 'triangle', dur: 0.16, vol: 0.34, delay: 0.06 });
+      const c = Math.max(0, combo || 0);
+      const p = Math.pow(2, Math.min(c, 12) / 12);
+      const v = c >= 20 ? [0, 2, -2, 3, -3][Math.floor((c - 20) / 5) % 5] : 0;
+      const q = p * Math.pow(2, v / 12);
+      const f1 = Math.min(2637, 880 * q), f2 = Math.min(2637, 1318 * q);
+      stats.payLast = Math.round(f1);
+      tone({ freq: f1, type: 'triangle', dur: 0.12, vol: 0.4 });
+      tone({ freq: f2, type: 'triangle', dur: 0.16, vol: 0.34, delay: 0.06 });
     },
     coin() { tone({ freq: 1568, freq2: 2093, type: 'square', dur: 0.07, vol: 0.16 }); },
     /* v4.7 — 지갑 적립 황금 팝: 반짝이는 코인 아르페지오 */
@@ -4041,23 +4210,48 @@ const Sound = (() => {
       tone({ freq: 98, freq2: 49, type: 'sine', dur: 0.38, vol: 0.36 });
       [1568, 1976, 2349, 2637].forEach((f, i) => tone({ freq: f, type: 'sine', dur: 0.12, vol: 0.18, delay: 0.52 + i * 0.05 }));
     },
-    comboLegend() {
-      stats.combo += 1; stats.comboLast = 'legend20';
-      tone({ freq: 131, freq2: 55, type: 'sine', dur: 0.5, vol: 0.5 });
-      [523, 659, 784, 1047, 1319, 1568, 2093, 2637].forEach((f, i) => tone({ freq: f, type: 'triangle', dur: 0.24, vol: 0.34, delay: i * 0.035 }));
-      [262, 523, 784, 1047].forEach((f, i) => tone({ freq: f, type: 'square', dur: 0.18, vol: 0.16, delay: i * 0.035 }));
-      for (let i = 0; i < 10; i++) tone({ freq: i % 2 ? 2637 : 3136, type: 'sine', dur: 0.07, vol: 0.16 * (1 - i / 14), delay: 0.4 + i * 0.045 });   // 반짝이 트릴
-      noise({ freq: 7600, freq2: 400, dur: 0.6, vol: 0.3 });
-      [1319, 1568, 2093, 2637, 3136].forEach((f, i) => tone({ freq: f, type: 'triangle', dur: 0.26, vol: 0.3, delay: 0.86 + i * 0.05 }));
+    /* v5.7 — 20콤보+ 전설 콤보: 20~24 아르페지오 · 25~29 한 키 상승+스파클 차임 · 30~39 옥타브 확장+팡파르 ·
+       40~49 초고속 상승 아르페지오+더블 차임 · 50+ 최강 전설 팡파르(매 10콤보마다 레이어 변주) */
+    comboLegend(n) {
+      const c = Math.max(20, n || 20);
+      const tier = comboLegendTier(c);
+      stats.combo += 1; stats.comboLast = 'legend' + tier; stats.comboTier = tier;
+      const F = COMBO_LEGEND_NOTES[tier] || COMBO_LEGEND_NOTES[20];
+      const step = tier === 40 ? 0.022 : tier >= 50 ? 0.028 : 0.035;
+      const extra = tier >= 50 ? Math.min(3, Math.floor((tier - 50) / 10)) : 0;
+      tone({ freq: tier >= 30 ? 98 : 131, freq2: tier >= 30 ? 49 : 55, type: 'sine', dur: 0.5, vol: 0.5 });
+      F.forEach((f, i) => tone({ freq: f, type: 'triangle', dur: tier === 40 ? 0.2 : 0.24, vol: 0.34, delay: i * step }));
+      const brass = tier >= 50 ? [196, 262, 392, 523, 784, 1047, 1568] : tier >= 30 ? [196, 262, 392, 523, 784, 1047] : [262, 523, 784, 1047];
+      brass.forEach((f, i) => tone({ freq: f, type: 'square', dur: 0.18, vol: 0.15, delay: i * step }));
+      if (tier >= 30) {   // 옥타브 확장 반주
+        [131, 165, 196, 262, 330, 392, 523, 659].forEach((f, i) => tone({ freq: f, type: 'triangle', dur: 0.2, vol: 0.2, delay: i * step + 0.01 }));
+      }
+      if (tier >= 25) {   // 스파클 차임 (25+)
+        const ch = tier >= 40 ? [2349, 2637, 3136, 2349, 2637, 3136] : [2349, 2637, 3136];
+        ch.forEach((f, i) => tone({ freq: f, type: 'sine', dur: 0.1, vol: 0.18, delay: 0.36 + i * 0.05 }));
+      }
+      if (tier >= 40) {   // 더블 차임 (40+)
+        [1568, 2093, 2637].forEach((f, i) => {
+          tone({ freq: f, type: 'triangle', dur: 0.12, vol: 0.2, delay: 0.3 + i * 0.06 });
+          tone({ freq: f, type: 'sine', dur: 0.12, vol: 0.16, delay: 0.36 + i * 0.06 });
+        });
+      }
+      for (let i = 0; i < (tier >= 50 ? 14 : 10); i++) tone({ freq: i % 2 ? 2637 : 3136, type: 'sine', dur: 0.07, vol: 0.16 * (1 - i / 16), delay: 0.4 + i * (tier === 40 ? 0.03 : tier >= 50 ? 0.034 : 0.045) });
+      noise({ freq: tier >= 50 ? 8000 : 7600, freq2: 400, dur: 0.6 + extra * 0.05, vol: 0.3 });
+      const tail = tier >= 50 ? [1047, 1319, 1568, 2093, 2637, 3136] : [1319, 1568, 2093, 2637, 3136];
+      tail.forEach((f, i) => tone({ freq: f, type: 'triangle', dur: 0.26, vol: 0.3, delay: 0.86 + i * 0.05 }));
+      for (let k = 0; k < extra; k++) {   // 50+ 매 10콤보마다 팡파르 한 겹 더
+        [784, 1047, 1319, 1568].forEach((f, i) => tone({ freq: f, type: 'square', dur: 0.16, vol: 0.12, delay: 1.18 + k * 0.12 + i * 0.04 }));
+      }
     },
     comboSmall() { stats.combo += 1; stats.comboLast = 'small3'; tone({ freq: 880, freq2: 1320, type: 'triangle', dur: 0.12, vol: 0.34 }); tone({ freq: 1320, type: 'triangle', dur: 0.16, vol: 0.26, delay: 0.05 }); noise({ freq: 3800, freq2: 1400, dur: 0.1, vol: 0.14 }); },
     comboMid() { return sfx.comboSweet(); },
     comboBig() { stats.combo += 1; stats.comboLast = 'big8'; [659, 880, 1047, 1319, 1760].forEach((f, i) => tone({ freq: f, type: 'triangle', dur: 0.2, vol: 0.34, delay: i * 0.04 })); noise({ freq: 6000, freq2: 500, dur: 0.4, vol: 0.26 }); tone({ freq: 110, freq2: 55, type: 'sine', dur: 0.3, vol: 0.32 }); },
-    comboHuge(n) { const v = n || 10; if (v >= 20) return sfx.comboLegend(); if (v >= 15) return sfx.comboFever(); return sfx.comboArp(); },
+    comboHuge(n) { const v = n || 10; if (v >= 20) return sfx.comboLegend(v); if (v >= 15) return sfx.comboFever(); return sfx.comboArp(); },
     /* v4.0 웨이브 입장 탁! 탁! / 슝-팡! / 웨이브 퍼펙트 팡파르 / 진상 교란·복구 */
     waveSeat(k) { const p = 1 + Math.min(3, (k || 1) - 1) * 0.09; tone({ freq: 680 * p, freq2: 520 * p, type: 'triangle', dur: 0.07, vol: 0.34 }); noise({ freq: 2600, freq2: 900, dur: 0.045, vol: 0.14 }); },
     launch() { noise({ freq: 900, freq2: 3600, dur: 0.11, vol: 0.2, ftype: 'bandpass', q: 0.9 }); tone({ freq: 620, freq2: 1240, type: 'triangle', dur: 0.1, vol: 0.26 }); },
-    pop(combo) { const p = Math.pow(2, Math.min(combo || 0, 16) / 24); tone({ freq: 1180 * p, freq2: 1760 * p, type: 'triangle', dur: 0.12, vol: 0.36 }); tone({ freq: 1760 * p, type: 'triangle', dur: 0.14, vol: 0.24, delay: 0.035 }); noise({ freq: 5200, freq2: 1200, dur: 0.13, vol: 0.2 }); },
+    pop(combo) { const c = Math.max(0, combo || 0); const p = Math.pow(2, Math.min(c, 16) / 24); const v = c >= 20 ? [0, 2, -2, 3, -3][Math.floor((c - 20) / 5) % 5] : 0; const q = p * Math.pow(2, v / 12); const f1 = Math.min(2637, 1180 * q), f2 = Math.min(2637, 1760 * q); stats.popLast = Math.round(f1); tone({ freq: f1, freq2: f2, type: 'triangle', dur: 0.12, vol: 0.36 }); tone({ freq: f2, type: 'triangle', dur: 0.14, vol: 0.24, delay: 0.035 }); noise({ freq: 5200, freq2: 1200, dur: 0.13, vol: 0.2 }); },
     perfect() { [784, 988, 1175, 1568, 1976].forEach((f, i) => tone({ freq: f, type: 'triangle', dur: 0.2, vol: 0.32, delay: i * 0.055 })); noise({ freq: 6400, freq2: 900, dur: 0.32, vol: 0.2 }); tone({ freq: 1568, type: 'sine', dur: 0.3, vol: 0.18, delay: 0.24 }); },
     scrambleOn() { tone({ freq: 520, freq2: 360, type: 'square', dur: 0.1, vol: 0.2 }); tone({ freq: 420, freq2: 300, type: 'square', dur: 0.12, vol: 0.2, delay: 0.1 }); noise({ freq: 1400, freq2: 500, dur: 0.16, vol: 0.16 }); },
     restore() { [660, 880, 1320].forEach((f, i) => tone({ freq: f, type: 'triangle', dur: 0.12, vol: 0.3, delay: i * 0.045 })); noise({ freq: 5200, freq2: 1800, dur: 0.12, vol: 0.14 }); },
@@ -4587,7 +4781,7 @@ function comboMilestone(kind, n) {
     spawnCoinRain(26); spawnStarRain(34, ['#FFE14D', '#FFC83D', '#FFF3B0', '#FFB020']); spawnGoldFireworks(20);
     sparks(ox, oy - 30, '#FFE14D', 18);
     G.shake = Math.max(G.shake, 15);
-    Sound.sfx.comboLegend();
+    Sound.sfx.comboLegend(n);
   } else if (n >= 15) {
     // 15콤보 · '미쳤다!!' — 골드 플래시 + 강한 충격파 + 신스 스웰·팡파르
     G.hitstop = Math.max(G.hitstop, 0.07);
@@ -4701,7 +4895,7 @@ function badReview(cause, frac, x, y) {
   G.shake = Math.max(G.shake, 8);
   addFloatS(x, y - 52, '💔 악플 ★1 -' + fmtMan1(amt), '#FF6A78', 14, 1.2);
   Sound.sfx.bad();
-  addBanner('★1 악플! 매출 하락', 'alert', 2.2);
+  addBanner('★1 악플! 운영자금 하락', 'alert', 2.2);
 }
 
 function niceSaveFx(x, y, bonusCash) {
@@ -4836,7 +5030,15 @@ function leaveAfterEating(c) {
     t.cust = null;
     // v4.0: 웨이브 템포를 위해 손님이 테이블을 더럽히는 건 확률제 — 단, 더러운 테이블엔 새 손님이 못 앉는다
     const ch = (G.st.dirt == null ? 0.4 : G.st.dirt) * (c.group ? 1.35 : c.regular ? 0.55 : 1);
-    if (Math.random() < ch) { t.state = 'dirty'; t.dirtyT = 0; t.dirtyAcc = 0; }
+    /* v5.7 — 튜토리얼 '청소 한 바퀴' 단계에서는 첫 손님이 나간 자리가 반드시 더러워진다 */
+    const tutDirt = !!(G.tut && G.tut.active && (G.tut.step === 2 || G.tut.step === 3) && G.tut.cleanTid < 0);
+    if (tutDirt || Math.random() < ch) {
+      t.state = 'dirty'; t.dirtyT = 0; t.dirtyAcc = 0;
+      if (tutDirt) {
+        G.tut.cleanTid = c.table;
+        addToastStage('🧽 손님이 나가고 테이블이 더러워졌어요 — ✨ 청소 톡! 눌러 치워 보세요');
+      }
+    }
   }
   c.path = T.v > 3.5 ? [{ u: WORLD.hub.u, v: WORLD.hub.v }, { u: WORLD.door.u, v: WORLD.door.v }] : [{ u: WORLD.door.u, v: WORLD.door.v }];
 }
@@ -5461,12 +5663,13 @@ function updateWave(dt) {
   else w.fadeK = 0;
 }
 
-/* ---------- 첫 플레이 5단계 인터랙티브 튜토리얼 (v5.1.1) ----------
+/* ---------- 첫 플레이 6단계 인터랙티브 튜토리얼 (v5.1.1 → v5.7 '청소 한 바퀴' 추가) ----------
    1단계 주문표 레일·위기 대응 바 안내(하이라이트 + 다음 ▶ / 예시 칩 톡)
    2단계 ①→② 순서 타격 서빙 실습 (두 손님 · 감점 없음)
-   3단계 진상 등장 → 위기 바 원터치 톡 실습
-   4단계 알바 채용 체험 (1P 지급 → [알바 1P] 톡)
-   5단계 🍪 서비스 쿠키 사용 체험 → '준비 완료! 1월 오픈!' → 본편 시작
+   3단계 청소 한 바퀴: 손님이 먹고 나감 → 더러운 테이블 → 톡! 청소 → 새 손님 착석
+   4단계 진상 등장 → 위기 바 원터치 톡 실습
+   5단계 알바 채용 체험 (1P 지급 → [알바 1P] 톡)
+   6단계 🍪 서비스 쿠키 사용 체험 → '준비 완료! 1월 오픈!' → 본편 시작
    튜토리얼 중엔 시간·폐업·진상 돌발·실수 감점이 발생하지 않는다. ---------- */
 function tutAddCustomer(table, menus) {
   const T = WORLD.tables[table];
@@ -5492,7 +5695,7 @@ function tutPlaceServePair() {
 }
 function startTutorial() {
   if (!G) return false;
-  G.tut = { active: true, step: 1, c2a: null, c2b: null, vid: null, itemGiven: false, itemN0: 0 };
+  G.tut = { active: true, step: 1, c2a: null, c2b: null, vid: null, itemGiven: false, itemN0: 0, cleanTid: -1, t3phase: 0, t3at: 0, newCid: null };
   G.customers = []; G.villains = []; G.extActors = []; G.priority = []; G.kids = [];
   G.projectiles = [];
   G.wave.active = false; G.wave.nextAt = 9999;
@@ -5504,7 +5707,7 @@ function startTutorial() {
   G.influencer.active = false; G.suspendT = 0; G.stampT = 0; G.whiteFlash = 0; G.councilId = null;
   G.missedVillainStreak = 0; G.inspectorVisitCount = 0;
   G.hirePoints = 0; G.hireGauge = 0;
-  for (let i = 0; i < 3; i++) G.slots[i] = null;   // 튜토리얼 아이템은 5단계에서 지급
+  for (let i = 0; i < 3; i++) G.slots[i] = null;   // 튜토리얼 아이템은 6단계에서 지급
   tutPlaceServePair();   // 1단계부터 두 손님 주문을 레일에 띄워 '주문표 읽는 법'을 보여 준다
   addBanner('🎓 연습 영업 시작!', 'info', 1.8);
   return true;
@@ -5524,22 +5727,26 @@ function tutAdvance() {
   const t = G.tut;
   if (!t || !t.active) return;
   if (t.step === 2) {
-    /* ①→② 두 명 서빙 완료 → 3단계: 진상 등장 → 위기 바 원터치 실습 */
-    t.step = 3;
+    /* ①→② 두 명 서빙 완료 → 3단계: 청소 한 바퀴 (손님이 먹고 나감 → 더러운 테이블 → 톡! 청소 → 새 손님 착석) */
+    t.step = 3; t.t3phase = 0; t.t3at = G.simT; t.cleanTid = -1; t.newCid = null;
+    for (const c of G.customers) if (c.state === 'eating') c.eatT = Math.min(c.eatT, 0.35);   // 곧 일어나 나간다
+  } else if (t.step === 3) {
+    /* 청소 → 새 손님 착석까지 한 바퀴 완료 → 4단계: 진상 등장 → 위기 바 원터치 실습 */
+    t.step = 4;
     tutClearTables();
     const v = spawnVillain('trouble');
     v.state = 'active'; v.age = 0; v.u = v.spot.u; v.v = v.spot.v; v.limit = 999;
     t.vid = v.id;
     Sound.sfx.warn();
-  } else if (t.step === 3) {
-    /* 진상 제압 완료 → 4단계: 알바 채용 체험 (1P 지급) */
-    t.step = 4;
+  } else if (t.step === 4) {
+    /* 진상 제압 완료 → 5단계: 알바 채용 체험 (1P 지급) */
+    t.step = 5;
     G.villains = []; G.priority = [];
     G.hirePoints = 1; G.hireGauge = 0; G.hirePop = 0.5;
     Sound.sfx.coin();
-  } else if (t.step === 4) {
-    /* 알바 합류 완료 → 5단계: 🍪 서비스 쿠키 사용 체험 */
-    t.step = 5;
+  } else if (t.step === 5) {
+    /* 알바 합류 완료 → 6단계: 🍪 서비스 쿠키 사용 체험 */
+    t.step = 6;
     G.slots[0] = { id: 'service_drink', n: 1 }; t.itemGiven = true; t.itemN0 = 1;
     G.slotFlash = 0.6;
     Sound.sfx.dropItem();
@@ -5553,11 +5760,28 @@ function updateTutorial() {
     const doneA = !a || a.state !== 'waiting', doneB = !b || b.state !== 'waiting';
     if (doneA && doneB) tutAdvance();
   } else if (t.step === 3) {
+    /* v5.7 청소 한 바퀴: 0 더러워지길 기다림 → 1 더러운 테이블 톡! 청소 완료 → 2 새 손님 착석 확인 후 4단계 */
+    const tid = t.cleanTid;
+    if (t.t3phase === 0) {
+      if (tid >= 0 && G.tables[tid] && G.tables[tid].state === 'dirty') { t.t3phase = 1; t.t3at = G.simT; }
+    } else if (t.t3phase === 1) {
+      if (tid >= 0 && G.tables[tid] && G.tables[tid].state !== 'dirty' && G.stats.cleans > 0) {
+        t.t3phase = 2; t.t3at = G.simT;
+        const nc = tutAddCustomer(tid, ['aia']);
+        t.newCid = nc.id;
+        addBanner('✨ 청소 완료! 새 손님 착석!', 'gold', 2.0);
+        addToastStage('✨ 청소 완료! 새 손님이 앉았어요 — 주문표에 새 주문이 떴어요!');
+        Sound.sfx.coin();
+      }
+    } else if (t.t3phase === 2) {
+      if (G.simT - (t.t3at || 0) >= 1.1) tutAdvance();
+    }
+  } else if (t.step === 4) {
     const v = t.vid != null ? villById(t.vid) : null;
     if (!v || v.state !== 'active') tutAdvance();
-  } else if (t.step === 4) {
-    if (G.workers.length > 1) tutAdvance();   // 알바 합류 → 5단계
   } else if (t.step === 5) {
+    if (G.workers.length > 1) tutAdvance();   // 알바 합류 → 6단계
+  } else if (t.step === 6) {
     if (t.itemGiven && (!G.slots[0] || G.slots[0].id !== 'service_drink' || G.slots[0].n < t.itemN0)) tutFinish();
   }
 }
@@ -5582,6 +5806,12 @@ function tutFinish() {
   if (!t || !t.active) return;
   t.active = false;
   SAVE.set('tutDone', '1');
+  /* v5.7 — 바로 앞 단계 배너가 남아 '🎉 준비 완료! 1월 오픈!'이 밀리지 않게 배너 큐를 비우고 바로 띄운다 */
+  if (typeof UI !== 'undefined' && UI._bq) {
+    clearTimeout(UI._bT1); clearTimeout(UI._bT2);
+    UI._bq.length = 0; UI._bannerBusy = false;
+    if (UI.el && UI.el.ebanner) { UI.el.ebanner.className = 'ebanner'; UI.el.ebanner.textContent = ''; }
+  }
   addBanner('🎉 준비 완료! 1월 오픈!', 'gold', 2.4);
   Sound.sfx.clear();
   tutorialFireEnd();
@@ -6916,12 +7146,12 @@ function bossFail(sub, reason, v) {
   Sound.sfx.bossFail();
   let msg = '';
   if (sub === 'hygiene') { badReview('clean_hygiene', TUNE.badReviewLoss, 195, 220); G.stampKind = 'fine'; G.stampT = 1.2; msg = (reason === 'trust' ? '🚨 위생 점수 0! 위생 지적! 과태료 -' : '🚨 위생 지적! 과태료 -') + fmtMan1(Math.round(G.goal * frac)); }
-  else if (sub === 'foodie') { for (let i = 0; i < 3; i++) badReview('random_rage', TUNE.badReviewLoss, 195, 220 + i * 10); msg = '💀 악플 분노 100%! 먹튀단 폭로! 악플 폭탄 · 매출 -' + Math.round(frac * 100) + '%'; }
-  else if (sub === 'franchise') { let n = 0; for (const c of G.customers) { if (c.state === 'waiting' && n < 2) { walkout(c); n++; } } msg = (reason === 'order' ? '🏪 단골 주문 부족! ' : '🏪 전단지 정리 실패! ') + '프랜차이즈에 단골 이탈! 손님 2명 이탈 · 매출 -' + Math.round(frac * 100) + '%'; }
-  else if (sub === 'labor') { badReview('villain_boss', TUNE.badReviewLoss, 195, 220); msg = (reason === 'misjudge' ? '📋 틀림 3번! ' : '📋 서류 미완! ') + '근로감독 과태료! 매출 -' + fmtMan1(Math.round(G.goal * frac)); }
+  else if (sub === 'foodie') { for (let i = 0; i < 3; i++) badReview('random_rage', TUNE.badReviewLoss, 195, 220 + i * 10); msg = '💀 악플 분노 100%! 먹튀단 폭로! 악플 폭탄 · 운영자금 -' + Math.round(frac * 100) + '%'; }
+  else if (sub === 'franchise') { let n = 0; for (const c of G.customers) { if (c.state === 'waiting' && n < 2) { walkout(c); n++; } } msg = (reason === 'order' ? '🏪 단골 주문 부족! ' : '🏪 전단지 정리 실패! ') + '프랜차이즈에 단골 이탈! 손님 2명 이탈 · 운영자금 -' + Math.round(frac * 100) + '%'; }
+  else if (sub === 'labor') { badReview('villain_boss', TUNE.badReviewLoss, 195, 220); msg = (reason === 'misjudge' ? '📋 틀림 3번! ' : '📋 서류 미완! ') + '근로감독 과태료! 운영자금 -' + fmtMan1(Math.round(G.goal * frac)); }
   else if (sub === 'lease') { badReview('villain_boss', TUNE.badReviewLoss, 195, 220); msg = (reason === 'misjudge' ? '🏢 틀림 3번! ' : '🏢 시간 초과! ') + '독소조항 강제 서명! 월세 인상 -' + Math.round(frac * 100) + '%'; }
-  else if (sub === 'booked') { let n = 0; for (const c of G.customers) { if (c.state === 'waiting' && n < 3) { walkout(c); n++; } } badReview('wait_service', TUNE.badReviewLoss, 195, 220); msg = '🍂 가을 단체주문 미달! 손님 이탈 · 매출 -' + Math.round(frac * 100) + '%'; }
-  else if (sub === 'tax') { for (let i = 0; i < 2; i++) badReview('tax_bill', TUNE.badReviewLoss, 195, 220 + i * 10); msg = (reason === 'misjudge' ? '🧾 틀림 3번! ' : reason === 'order' ? '🧾 연말 주문 미달! ' : '🧾 영수증 미완! ') + '세무조사 추징금! 매출 -' + Math.round(frac * 100) + '%'; }
+  else if (sub === 'booked') { let n = 0; for (const c of G.customers) { if (c.state === 'waiting' && n < 3) { walkout(c); n++; } } badReview('wait_service', TUNE.badReviewLoss, 195, 220); msg = '🍂 가을 단체주문 미달! 손님 이탈 · 운영자금 -' + Math.round(frac * 100) + '%'; }
+  else if (sub === 'tax') { for (let i = 0; i < 2; i++) badReview('tax_bill', TUNE.badReviewLoss, 195, 220 + i * 10); msg = (reason === 'misjudge' ? '🧾 틀림 3번! ' : reason === 'order' ? '🧾 연말 주문 미달! ' : '🧾 영수증 미완! ') + '세무조사 추징금! 운영자금 -' + Math.round(frac * 100) + '%'; }
   G.bossLast = { sub, result: 'fail', name: def.name, bonus: 0, loss: Math.round(G.goal * frac), reason };
   addBanner(msg, 'alert', 2.8);
   addToastStage(msg);
@@ -7180,13 +7410,13 @@ function onCouncilArrive(v) {
     G.suspendT = 1.4;
     G.stampKind = 'stop'; G.stampT = 1.5;
     Sound.sfx.siren(); Sound.sfx.thud();
-    addBanner('⛔ 구청 2차 방문! 영업정지 — 매출 -50%!', 'alert', 2.8);
-    addFloatS(sx, sy - 66, '-' + fmtMan1(cut) + '!! 매출 반토막!', '#FF5A6A', 22, 1.6);
+    addBanner('⛔ 구청 2차 방문! 영업정지 — 운영자금 -50%!', 'alert', 2.8);
+    addFloatS(sx, sy - 66, '-' + fmtMan1(cut) + '!! 운영자금 반토막!', '#FF5A6A', 22, 1.6);
     // 매출 게이지 반토막 충격 — 유리 파편 + 충격 링
     for (let i = 0; i < 26; i++) { const a = Math.random() * Math.PI * 2, sp = rand(60, 260); G.parts.push({ kind: 'shard', x: 195 + rand(-30, 30), y: 58 + rand(-12, 12), vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 60, t: 0, life: rand(0.6, 1.1), rot: rand(0, 6), size: rand(4, 9), color: pick(['#FFE0E0', '#FF9AA8', '#FFFFFF', '#FF4757']) }); }
     G.rings.push({ x: 195, y: 58, r0: 10, r1: 190, color: '#FF4757', t: 0, life: 0.5, w: 10 });
     G.rings.push({ x: 195, y: 58, r0: 6, r1: 120, color: '#FFE878', t: 0, life: 0.4, w: 5 });
-    addToastStage('⛔ 구청 2차 방문 — 영업정지! 매출 50%가 날아갔어요!');
+    addToastStage('⛔ 구청 2차 방문 — 영업정지! 운영자금 50%가 날아갔어요!');
   }
   G.rings.push({ x: sx, y: sy - 20, r0: 12, r1: 80, color: '#3D7BFF', t: 0, life: 0.5, w: 6 });
   sparks(sx, sy - 30, '#FF4757', 10);
@@ -7555,9 +7785,9 @@ function kidSpill(k) {
     const t = G.tables[ti]; t.state = 'dirty'; t.dirtyT = 0; t.dirtyAcc = 0; t.claim = null; t.flashT = 0.4;
     const [tx, ty] = R.iso(WORLD.tables[ti].u, WORLD.tables[ti].v);
     sparks(tx, ty - 4, '#9BE8FF', 10);
-    addToastStage('🧒 앗! 컵 쏟았어요! 매출 -' + fmtMan1(G.goal * loss) + ' · 더러운 테이블 → 청소 톡!');
+    addToastStage('🧒 앗! 컵 쏟았어요! 운영자금 -' + fmtMan1(G.goal * loss) + ' · 더러운 테이블 → 청소 톡!');
   } else {
-    addToastStage('🧒 앗! 컵 쏟았어요! 매출 -' + fmtMan1(G.goal * loss));
+    addToastStage('🧒 앗! 컵 쏟았어요! 운영자금 -' + fmtMan1(G.goal * loss));
   }
   Sound.sfx.buzz();
   k.state = 'leaving'; k.happy = false; k.wp = null; k.claim = null; k.say = ''; k.sayT = 0;
@@ -8080,7 +8310,7 @@ function simulate(dt) {
   if (G.cash < G.goal * 0.25) {
     G.hbT = (G.hbT || 0) - dt;
     if (G.hbT <= 0) { G.hbT = 0.85; Sound.sfx.heartbeat(); }
-    if (!G.warnLow) { G.warnLow = true; addToastStage('💸 매출 25% 이하! 적자 폐업 직전 — 서둘러요!'); }
+    if (!G.warnLow) { G.warnLow = true; addToastStage('💸 운영자금 25% 이하! 적자 폐업 직전 — 서둘러요!'); }
   } else { G.hbT = 0; G.warnLow = false; }
 
   if (G.cash >= G.goal) { finish(true); return; }
@@ -12726,22 +12956,25 @@ const NUDGE_DELAY = 5.5;   // v4.5 — 미사용 채용 버튼·아이템 슬롯
 const MENU_RAIL_ICO = { aia: '', latte: '', bread: '' };
 /* v4.1: 메뉴 아이콘은 menu-icons.js 의 menuIconSvg() 단일 원본을 사용 */
 
-/* v5.1.1 — 5단계 튜토리얼 문구 (한 단계 1~2줄 · 폰 360px에서도 컴팩트) */
+/* v5.1.1 — 튜토리얼 문구 (한 단계 1~2줄 · 폰 360px에서도 컴팩트)
+   v5.7 — 아이템 안내보다 먼저 '청소 한 바퀴' 단계(3/6) 추가: 서빙 → 손님 퇴장 → 더러운 테이블 청소 → 새 손님 착석 */
 const TUT_TEXT = {
   1: `① 위에 <b>1·2·3 순서</b>대로 뜬 주문표만 보면 돼요! 진상·꼬마가 뜨면 바로 아래 <b>위기 바</b>를 톡 눌러 원터치로 잡으세요.`,
   2: `② 두 명이 한꺼번에! 위 <b>주문표 1 → 2</b> 순서대로 아래 ${menuWordHtml('latte', 18)} ${menuWordHtml('bread', 18)} 버튼을 톡! 틀려도 감점 없어요.`,
-  3: `③ 진상이 왔어요! 바로 아래 <b>위기 바</b>의 <b>😤 진상 칩</b>을 톡 눌러 원터치로 잡아 보세요.`,
-  4: `④ 매장 일을 하면 <b>Lv.UP!</b>·<b>1P</b>가 차면 <b>알바</b>(청소·배달·꼬마) / <b>정직원</b>(+진상·건물주 방어) / <b>특급</b>(초고속+디저트)을 골라 뽑아요. 단, <b>인건비</b>가 월마감에 나가니 적당히! 지금 <b>[알바 1P]</b>를 톡!`,
-  5: `⑤ 하단 <b>아이템 버튼</b>을 누르면 조건 상관없이 바로 써져요! 지금 <b>🍪 쿠키</b>를 톡! 월마감 <b>정산 후 순수익</b>으로 <b>🏪 상점</b>에서 설비·소모품을 사서 채워요.`,
+  3: `③ 손님이 먹고 나가면 테이블이 더러워져요! ✨ <b>더러운 테이블을 톡!</b> 눌러 <b>청소</b>해 보세요. 치우면 <b>새 손님</b>이 앉아요.`,
+  4: `④ 진상이 왔어요! 바로 아래 <b>위기 바</b>의 <b>😤 진상 칩</b>을 톡 눌러 원터치로 잡아 보세요.`,
+  5: `⑤ 매장 일을 하면 <b>Lv.UP!</b>·<b>1P</b>가 차면 <b>알바</b>(청소·배달·꼬마) / <b>정직원</b>(+진상·건물주 방어) / <b>특급</b>(초고속+디저트)을 골라 뽑아요. 단, <b>인건비</b>가 월마감에 나가니 적당히! 지금 <b>[알바 1P]</b>를 톡!`,
+  6: `⑥ 하단 <b>아이템 버튼</b>을 누르면 조건 상관없이 바로 써져요! 지금 <b>🍪 쿠키</b>를 톡! 월마감 <b>정산 후 순수익</b>으로 <b>🏪 상점</b>에서 설비·소모품을 사서 채워요.`,
 };
-const TUT_TOTAL = 5;
-/* v5.1.1 — 단계별 스포트라이트 대상 (실제 UI 요소) */
+const TUT_TOTAL = 6;
+/* v5.1.1 — 단계별 스포트라이트 대상 (실제 UI 요소 / v5.7 '@dirt' = 지금 더러운 튜토리얼 테이블) */
 const TUT_HL = {
   1: ['#orderRail', '#crisisBar'],
   2: ['#orderRail', '#menuRow'],
-  3: ['#crisisBar'],
-  4: ['.hire-box', '.lv-row'],
-  5: ['.item-box'],
+  3: ['@dirt'],
+  4: ['#crisisBar'],
+  5: ['.hire-box', '.lv-row'],
+  6: ['.item-box'],
 };
 function tutRoundRectPath(x, y, w, h, r) {
   r = Math.min(r, w / 2, h / 2);
@@ -13314,7 +13547,7 @@ const UI = {
         <div class="intro-tier t-${st.theme}">
           <span class="it-stars">${st.stars}</span><span class="it-name">${st.month} · ${st.name}</span>
         </div>
-        <div class="intro-goal">${fmtTime(st.duration)} 안에 <b>${fmtMan(st.goal)}</b> 돌파!<small>시작 매출 ${fmtMan(startCash)} · 누적 Lv.${cum}</small></div>
+        <div class="intro-goal">${fmtTime(st.duration)} 안에 <b>운영자금 ${fmtMan(st.goal)}</b> 돌파!<small>시작 운영자금 ${fmtMan(startCash)} · 누적 Lv.${cum}</small></div>
         <ul class="intro-lines">
           ${lines.map((t) => `<li>${t}</li>`).join('')}
         </ul>
@@ -13367,7 +13600,7 @@ const UI = {
         <div class="lvup-art"><span class="lv-rays" aria-hidden="true"></span><div class="lv-frame"><img class="lv-owner-img" src="${ART_BOSS_HYPE}" alt="야심 폭발한 사장님 극화체 일러스트" draggable="false"></div></div>
         <div class="lvup-quote">“${quote}”</div>
         <div class="lvup-metrics">
-          <div class="lv-m m-cash"><span class="lm-l">현재 매출</span><span class="lm-v">${m.cash}</span><i>/ ${m.goal}</i></div>
+          <div class="lv-m m-cash"><span class="lm-l">현재 운영자금</span><span class="lm-v">${m.cash}</span><i>/ ${m.goal}</i></div>
           <div class="lv-m m-acc"><span class="lm-l">순서 정확도</span><span class="lm-v">${m.acc}</span></div>
           <div class="lv-m m-combo"><span class="lm-l">최고 콤보</span><span class="lm-v">${m.combo}</span></div>
           <div class="lv-m m-perf"><span class="lm-l">퍼펙트 웨이브</span><span class="lm-v">${m.perfect}</span></div>
@@ -13384,7 +13617,7 @@ const UI = {
     Sound.sfx.click();
     this.setOverlay(`<div class="ov ov-dim"><div class="pause-card">
       <div class="pause-title">잠깐 쉬는 중</div>
-      <div class="pause-sub">${G.st.month} · ${G.st.name} — 매출 ${fmtMan(G.cash)} / ${fmtMan(G.goal)}</div>
+      <div class="pause-sub">${G.st.month} · ${G.st.name} — 운영자금 ${fmtMan(G.cash)} / ${fmtMan(G.goal)}</div>
       <button class="btn green" data-act="resume">계속하기 ▶</button>
       <button class="btn" data-act="restart">이 달 처음부터</button>
       <button class="btn small ghost" data-act="retryTut" style="width:100%">❓ 게임 방법 다시 보기</button>
@@ -13406,23 +13639,49 @@ const UI = {
       </div>
     </div>`;
   },
-  /* ---------- v5.4 스테이지 종료 맞춤 추천 1줄 + 상점 바로가기 ---------- */
+  /* ---------- v5.4 스테이지 종료 맞춤 추천 1줄 + 상점 바로가기 (v5.7 — 해금·잔액 검사 후 정직한 다음 목표) ---------- */
   recCalloutHtml(res) {
     const rec = recommendFor(res);
     if (!rec) return '';
     const recIco = rec.iconHtml || rec.icon;
-    return `<div class="rec-callout" role="note" data-rec="${rec.id}">
+    const attr = `data-rec="${rec.id}" data-state="${rec.state}"`;
+    if (rec.state === 'buy') {
+      return `<div class="rec-callout" role="note" ${attr}>
       <div class="rc-line">💡 다음 판은 <b>${recIco} ${rec.name}</b> 챙기면 클리어 훨씬 쉬워요!</div>
       <div class="rc-why">${rec.why}</div>
       <button class="btn small blue rc-btn" data-act="market" data-from="result" data-tab="${rec.tab}" data-item="${rec.id}">🏪 상점에서 보러 가기</button>
+    </div>`;
+    }
+    if (rec.state === 'save') {
+      return `<div class="rec-callout next" role="note" ${attr}>
+      <div class="rc-line">🎯 다음 목표! 순수익 <b>${rec.needMan.toLocaleString('ko-KR')}만 원</b>이 모이면 <b>${recIco} ${rec.name}</b>${josaEul(rec.name)} 살 수 있어요!</div>
+      <div class="rc-why">${rec.why}</div>
+      <div class="rc-sub">지금 지갑 ${fmtMan(rec.wallet)} · 순수익을 모으면 상점에서 바로 살 수 있어요!</div>
+      <button class="btn small blue rc-btn" data-act="market" data-from="result" data-tab="${rec.tab}" data-item="${rec.id}">🏪 상점에서 보기</button>
+    </div>`;
+    }
+    if (rec.state === 'locked') {
+      return `<div class="rec-callout next locked" role="note" ${attr}>
+      <div class="rc-line">🔒 다음 목표! <b>${recIco} ${rec.name}</b>은 <b>${rec.unlockMonthName || rec.unlockLabel}</b>부터 열려요!</div>
+      <div class="rc-why">${rec.why}${rec.cost != null ? ` · 가격 ${fmtMan(rec.cost)}` : ''}</div>
+    </div>`;
+    }
+    return `<div class="rec-callout next" role="note" ${attr}>
+      <div class="rc-line">✅ <b>${recIco} ${rec.name}</b>은 이미 최고 단계예요!</div>
+      <div class="rc-why">${rec.why}</div>
     </div>`;
   },
   failShopCtaHtml() {
     const shopN = shopAffordableCount();
     const starCan = this.recalcAffordable().some((x) => x.can);
-    return `<div class="fail-shop-cta" role="status">
+    const ready = shopN > 0 || starCan;
+    /* v5.7 — 구매 가능 0 · 별점 0을 "N개 구매 가능"처럼 먼저 보여 주지 않는다 */
+    const sub = ready
+      ? `${shopN ? `🏪 상점 ${shopN}개 구매 가능` : ''}${shopN && starCan ? ' · ' : ''}${starCan ? '<b>⭐ 영구 강화 가능!</b>' : ''}`
+      : '지금은 바로 살 수 있는 항목이 없어요 — 순수익·별점을 모아 다음 목표를 노려 보세요!';
+    return `<div class="fail-shop-cta${ready ? '' : ' next'}" role="status">
       <div class="fsc-title">💪 장비 업그레이드하고 다시 도전!</div>
-      <div class="fsc-sub">🏪 상점 ${shopN}개 구매 가능 · ⭐ 리뷰 별점 ${PERM_STATE.fame}${starCan ? ' · <b>⭐ 영구 강화 가능!</b>' : ''}</div>
+      <div class="fsc-sub">${sub}</div>
       <div class="fsc-btns">
         <button class="btn small blue" data-act="market" data-from="result">🏪 상점${shopN ? ` (${shopN}개)` : ''}</button>
         <button class="btn small ${starCan ? 'green' : 'ghost'}" data-act="shop" data-from="result">⭐ 영구 강화${starCan ? ' 가능!' : ''}</button>
@@ -13433,7 +13692,7 @@ const UI = {
   /* ---------- 결과 ---------- */
   receiptLines(r) {
     const rows = [
-      ['시작 매출', '+' + fmtMan(r.startCash), 'plus'],
+      ['시작 운영자금', '+' + fmtMan(r.startCash), 'plus'],
       ['한 판 매출', '+' + fmtMan(r.revenue), 'plus'],
       ['순서 실수', r.wrong ? '-' + fmtMan(r.wrong) : '0', r.wrong ? 'minus' : 'zero'],
       ['악플 손해', r.bad ? '-' + fmtMan(r.bad) : '0', r.bad ? 'minus' : 'zero'],
@@ -13444,15 +13703,23 @@ const UI = {
     return rows.map(([l, v, c]) => `<div class="r-line ${c}"><span>${l}</span><span class="rv">${v}</span></div>`).join('');
   },
   upSuggestHtml(r) {
-    if (!r.affordable || !r.affordable.length) return '';
-    const up = r.affordable[0];
+    const list = r.affordable || [];
+    if (!list.length) return '';
+    /* v5.7 — 별점 0 · 구매 가능한 강화가 없으면 '바로 해금 가능한 업그레이드' 대신 '다음 목표 업그레이드'(필요 별점 명시) */
+    const canList = list.filter((x) => x.can);
+    const anyCan = canList.length > 0;
+    const up = anyCan ? canList[0] : list[0];
     const def = PERM.find((p) => p.id === up.id);
     const cur = permGain(up.id, up.lv - 1), nxt = permGain(up.id, up.lv);
-    return `<div class="up-suggest">
-      <div class="us-title">${r.cleared ? '영구 강화' : '바로 해금 가능한 업그레이드'} · ⭐ 리뷰 별점 <b>${PERM_STATE.fame}</b></div>
+    const needMore = Math.max(0, up.cost - PERM_STATE.fame);
+    const title = anyCan
+      ? `${r.cleared ? '영구 강화' : '바로 해금 가능한 업그레이드'} · ⭐ 리뷰 별점 <b>${PERM_STATE.fame}</b>`
+      : `다음 목표 업그레이드 · ⭐ 리뷰 별점 <b>${PERM_STATE.fame}</b> — ⭐${up.cost}개 모이면 강화 가능!`;
+    return `<div class="up-suggest${anyCan ? '' : ' next-goal'}" data-next="${anyCan ? '0' : '1'}">
+      <div class="us-title">${title}</div>
       <div class="us-row">
         <span style="text-align:left"><span class="us-name">${def.icon} ${up.name} Lv.${up.lv}/${def.max}</span><div class="us-desc">${up.desc} · 효과 ${permEffTxt(up.id, cur)} → ${permEffTxt(up.id, nxt)}</div></span>
-        ${up.can ? `<button class="btn small green" data-act="buy" data-up="${up.id}">강화 ⭐${up.cost}</button>` : `<span class="us-desc" style="white-space:nowrap">⭐${up.cost} 필요</span>`}
+        ${up.can ? `<button class="btn small green" data-act="buy" data-up="${up.id}">강화 ⭐${up.cost}</button>` : `<span class="us-desc us-need" style="white-space:nowrap">⭐${up.cost} 필요${needMore > 0 ? ` (${needMore}개 더!)` : ''}</span>`}
       </div>
       <div class="us-row" style="margin-top:4px">
         <button class="btn ghost small" data-act="shop" style="flex:1">🔧 영구 강화 전체 보기</button>
@@ -13513,7 +13780,7 @@ const UI = {
           ${praiseHtml}
           ${this.receiptLines(res)}
           <div class="r-sep"></div>
-          <div class="r-total"><span class="rl">최종 매출</span><span class="rv">${fmtMan(res.cash)}</span></div>
+          <div class="r-total"><span class="rl">최종 운영자금</span><span class="rv">${fmtMan(res.cash)}</span></div>
           <div class="r-goal">목표 ${fmtMan(res.goal)} 돌파! <b>${Math.round(res.pct)}%</b> 달성</div>
           ${this.bossResultChip(res)}
           ${isWeakClear(res) ? this.recCalloutHtml(res) : ''}
@@ -13553,9 +13820,19 @@ const UI = {
     /* v4.6 — 실패 사유 1줄 배지: 왜 졌는지 헤더(fail-hero) 안에 큼직하게 */
     const fr = res.failReason || (res.cash <= 0 ? 'broke' : 'time');
     const reasonHtml = fr === 'broke'
-      ? `<div class="fail-reason broke" role="status">💸 매출 바닥! 적자 폐업</div>`
+      ? `<div class="fail-reason broke" role="status">💸 운영자금 바닥! 적자 폐업</div>`
       : `<div class="fail-reason time" role="status">⏰ 영업 시간 종료! 목표 대비 <b>${fmtMan(res.shortfall || Math.max(0, res.goal - res.cash))}</b> 부족</div>`;
-    this.setOverlay(`<div class="ov ov-dim"><div class="receipt-wrap fail-wrap">
+    /* v5.7 — 실패 화면 상단 3줄: 유지되는 진전 · 가장 큰 손실 · 다음 도전 한 줄 팁 (별점 0·구매 가능 0을 먼저 보여 주지 않는다) */
+    const ins = failInsightFor(res);
+    const lossTxt = ins.lossKey === 'time'
+      ? `<b>${ins.lossLabel}</b> · 목표까지 ${fmtMan(res.shortfall != null ? res.shortfall : Math.max(0, res.goal - res.cash))} 부족`
+      : `<b>${ins.lossLabel}</b> <span class="fil-amt">-${fmtMan1(ins.lossAmt)}</span>`;
+    const insightHtml = ins ? `<div class="fail-insight" role="status" aria-label="이번 판 정리">
+        <div class="fi-item keep"><span class="fi-ico">🔓</span><span class="fi-txt"><b>${ins.keep}</b> ${ins.keepSub}</span></div>
+        <div class="fi-item loss"><span class="fi-ico">📉</span><span class="fi-txt">가장 큰 손실: ${lossTxt}</span></div>
+        <div class="fi-item tip"><span class="fi-ico">👉</span><span class="fi-txt">다음 도전: ${ins.tip}</span></div>
+      </div>` : '';
+    this.setOverlay(`<div class="ov ov-dim fail-ov"><div class="receipt-wrap fail-wrap">
       <div class="fail-hero">
         <div class="fail-hero-row">
           <div class="fail-art"><img src="${ART_BOSS_FAIL}" alt="좌절한 사장님 극화체 일러스트" draggable="false"></div>
@@ -13569,13 +13846,14 @@ const UI = {
         </div>
         ${reasonHtml}
       </div>
+      ${insightHtml}
       ${spicyHtml}
       <div class="fail-quote">“${res.defeatLine || DEFEAT_LINES[0]}”</div>
       <div class="receipt fail">
         <div class="r-head"><div class="r-brand">사장님 살아남기</div><div class="r-kind">${spicy ? '영 업 정 산 · 매 운 맛' : '영 업 정 산 영 수 증'}</div></div>
         ${this.receiptLines(res)}
         <div class="r-sep"></div>
-        <div class="r-total"><span class="rl">최종 매출</span><span class="rv">${fmtMan(res.cash)}</span></div>
+        <div class="r-total"><span class="rl">최종 운영자금</span><span class="rv">${fmtMan(res.cash)}</span></div>
         <div class="r-goal short">목표 ${fmtMan(res.goal)} · <b>${pctR}%</b> 달성</div>
         <div class="r-short">부족 금액 <b>${fmtMan(res.shortfall)}</b></div>
         ${cleanNote}
@@ -13588,7 +13866,12 @@ const UI = {
       ${this.failShopCtaHtml(res)}
       ${this.recCalloutHtml(res)}
       ${this.upSuggestHtml(res)}
-    </div></div>`, 'ov ov-dim');
+    </div>
+    <div class="fail-sticky-bar" role="toolbar" aria-label="다시 도전">
+      <button class="btn green fail-retry-btn" data-act="retry">💪 다시 도전!</button>
+      <button class="btn ghost fail-title-btn" data-act="title">타이틀로</button>
+    </div>
+    </div>`, 'ov ov-dim');
   },
 
   /* ---------- v5.1 🏆 최종 점수 카드 (실패 화면 [🏆 최종 점수 보기]) — v5.3: 메인 숫자를 누적 매출로 전면 교체 ---------- */
@@ -13907,10 +14190,10 @@ const UI = {
           <div class="st-brand">🧾 월마감 정산</div>
           <div class="st-stage">${res.month} · ${res.name} <span class="r-stars">${res.stars || ''} ${res.tier || ''}</span></div>
         </div>
-        <div class="st-row st-rev" data-srow="rev"><span class="st-l">총 매출</span><span class="st-v plus">+${fmtMan(b.revenue)}</span></div>
+        <div class="st-row st-rev" data-srow="rev"><span class="st-l">마감 운영자금</span><span class="st-v plus">${fmtMan(b.revenue)}</span></div>
         ${rentRow}
         <div class="st-row st-ded" data-srow="labor"><span class="st-l">− 인건비<small>알바 ${b.hiresPart}명×${Math.round(SETTLE.laborPart / 10000)}만 · 정직원 ${b.hiresFull}명×${Math.round(SETTLE.laborFull / 10000)}만</small></span><span class="st-v minus">-${fmtMan(b.labor)}</span><i class="st-snap">찰칵!</i></div>
-        <div class="st-row st-ded" data-srow="material"><span class="st-l">− 재료비(원가)<small>매출의 ${Math.round(b.rate * 100)}%</small></span><span class="st-v minus">-${fmtMan(b.material)}</span><i class="st-snap">찰칵!</i></div>
+        <div class="st-row st-ded" data-srow="material"><span class="st-l">− 재료비(원가)<small>운영자금의 ${Math.round(b.rate * 100)}%</small></span><span class="st-v minus">-${fmtMan(b.material)}</span><i class="st-snap">찰칵!</i></div>
         ${bossRow}
         ${divRow}
         ${supRow}
@@ -14085,12 +14368,12 @@ const UI = {
         <div class="how-item">📋 <b>8월 근로감독관</b> — 6장을 보고 착한 사장님이면 <b>⭕ 괜찮아!</b>(오른쪽 스와이프·초록 버튼), 나쁜 사장님이면 <b>❌ 안 돼!</b>(왼쪽 스와이프·빨강 버튼) · 3번 틀리면 과태료! / 🏢 <b>10월 건물주 재계약</b> — 독소조항은 <b>❌ 안 돼!</b>, 괜찮은 약속은 <b>⭕ 괜찮아!</b> (7초 넘기면 서명 -3%!) / 🍂 <b>10월 내 상가 매입권 보유 시</b> — 🍂 가을 단체주문 대란(36초 안에 주문 9개 쳐내기)으로 대체!</div>
         <div class="how-item">🧾 <b>12월 최종보스 국세청 세무조사</b> — <b>내 상가 보유와 무관하게 무조건 등장!</b> 45초 안에 영수증 8장 분류(진짜 영수증 <b>⭕ 괜찮아!</b> / 가짜 영수증 <b>❌ 안 돼!</b>) + 연말 주문 4잔! 성공하면 <b>보너스 순수익 + 강력한 버프</b>, 3번 틀리면 추징금!</div>
         <div class="how-item">🍢 <b>5월부터 미스테리 진상!</b> 일반 손님인 척 앉아 카페에 없는 메뉴(떡볶이 · 라면 · 치킨 등)를 주문해요. 진상 배지·위기 바 예고는 없어요 — <b>오직 사장님만!</b> 그 손님이나 주문표 티켓을 직접 <b>톡!</b> 퇴치하면 보너스 팁 + 콤보 유지! 방치하면 삐빅! 감점 + 일반 진상으로 돌변!</div>
-        <div class="how-item">😤 <b>진상 멀티탭!</b> 진상 2톡 · 개진상 3톡. 정직원·특급은 0.6~0.8초씩 씨름하며 HP를 깎아요. 진상이 있으면 주문표 순번이 <b>?</b>로 흔들리고, 퇴장하면 <b>✨ 순서 복구!</b> 진상을 <b>2연속 놓치면</b> 구청 단속반 출동 → 1차 과태료 / 2차 영업정지(매출 -50%)!</div>
-        <div class="how-item">🏢 <b>건물주</b>(2월~): “월세 올릴까요?” 2~3톡 달래면 “그래, 다음 달에 보자~”. 방치하면 6초마다 압박이 세지고 <b>💸 월세 인상</b>으로 매출이 깎여요. 📸 <b>인플루언서</b>: 주문을 서빙하면 <b>떡상 보너스</b> + <b>6초 바이럴 매출 ×1.8</b>!</div>
+        <div class="how-item">😤 <b>진상 멀티탭!</b> 진상 2톡 · 개진상 3톡. 정직원·특급은 0.6~0.8초씩 씨름하며 HP를 깎아요. 진상이 있으면 주문표 순번이 <b>?</b>로 흔들리고, 퇴장하면 <b>✨ 순서 복구!</b> 진상을 <b>2연속 놓치면</b> 구청 단속반 출동 → 1차 과태료 / 2차 영업정지(운영자금 -50%)!</div>
+        <div class="how-item">🏢 <b>건물주</b>(2월~): “월세 올릴까요?” 2~3톡 달래면 “그래, 다음 달에 보자~”. 방치하면 6초마다 압박이 세지고 <b>💸 월세 인상</b>으로 운영자금이 깎여요. 📸 <b>인플루언서</b>: 주문을 서빙하면 <b>떡상 보너스</b> + <b>6초 바이럴 매출 ×1.8</b>!</div>
         <div class="how-item">🤒 <b>8월 사장님 투병!</b> 몸살·허리 삐끗으로 잠시 속도·효율·매출이 떨어져요. <b>🍵 쌍화탕/비타민</b>으로 즉시 회복하거나, 정직원·특급 직원 버프로 버텨요(디버프 절반!).</div>
         <div class="how-item">👆 <b>진상·고지서·청소는 톡 탭!</b> 바깥 우편배달부(고지서)를 미리 톡, 청소 톡! 버블이 뜬 더러운 테이블을 톡! 더러운 테이블은 청소 전엔 새 손님이 못 앉아요. (보스 태스크가 더러운 테이블 터치를 가로채지 않아요!)</div>
         <div class="how-item">👔 <b>채용 — 주문은 100% 사장님 몫!</b> 월마감에 <b>인건비</b>가 나가요 — 알바 <b>70만</b> · 정직원 <b>115만</b>! <b>알바(1P)</b> = 자동 청소·배달 픽업·질주 꼬마 제지 + 속도 +18%·팁 +8% / <b>정직원(2P)</b> = +진상·건물주·구청·고지서 자동 방어 + 속도 +22%·팁 +12% / <b>특급</b> = 약 1.9배 초고속 + 매출 +20% + 27초마다 🍰 디저트 무료 생성 (직접 톡!)</div>
-        <div class="how-item">⚡ <b>매출</b> — 제한 시간 안에 목표를 돌파하면 클리어, 0이면 폐업. 콤보 8이면 <b>피크타임 10초</b>(속도·매출 상승)! 레벨업 정상화면에서 성장 카드를 골라요. 📈 <b>누적 레벨(Lv.1~20)</b>과 경험치는 달이 바뀌어도 <b>이어서 누적</b>돼요.</div>
+        <div class="how-item">⚡ <b>운영자금</b> — 시작 운영자금(예: 1월 90만)으로 출발! 주문·배달로 <b>매출</b>이 들어오면 불어나고, 실수·과태료·악플에 깎여요. 제한 시간 안에 <b>목표 운영자금</b>을 돌파하면 클리어, 0이면 폐업. 실제로 벌어들인 돈은 <b>누적 매출</b>로 쌓여 최종 점수 카드에 나와요! 콤보 8이면 <b>피크타임 10초</b>(속도·매출 상승)! 레벨업 정상화면에서 성장 카드를 골라요. 📈 <b>누적 레벨(Lv.1~20)</b>과 경험치는 달이 바뀌어도 <b>이어서 누적</b>돼요.</div>
         <div class="how-item">🌙 <b>자영업자의 밤</b> — 달을 클리어하면 영수증 전에 그날 그림에 꼭 맞는 한탄 한 줄(컵라면·어묵 꼬치·머그컵·대걸레·선풍기 등)이 나와요. [정산하러 가기 ▶]를 누르면 영수증으로!</div>
         <div class="how-item">🏆 <b>닉네임 · 누적 매출 카드 · 도전장!</b> 첫 시작 때 별명(최대 12자, 기본 ‘사장님’)을 정해요. 실패하면 <b>[🏆 최종 점수 보기]</b>로 별명·도달 월·<b>누적 매출</b>·등급 칭호 도장(폐업 위기 → 동네 버팀목 → 줄 서는 맛집 → 상권 포식자 → 전설의 갓물주)을 확인! <b>[📤 도전장 보내기]</b>로 <code>?chal=이름:누적매출</code> 링크를 복사해 보내면, 친구 화면 상단에 <b>“🔥 OOO님의 누적 매출 5,101만! 이겨 보실래요?”</b>가 떠요. 플레이 중 상단 <b>BEST / 🚩 도전장 목표선</b>을 돌파하면 <b>NEW RECORD! 🏆</b>!</div>
         <div class="how-item">⭐ <b>리뷰 별점 & 영구 강화 · 가게 상점!</b> 클리어하면 <b>리뷰 별점(★)</b>을 얻어요(보스 성공 시 +1★). 🔧 영구 강화(Lv.10까지 계단식 비용) · 🏪 가게 상점(설비 5/2/3단계 · 소모품 7종 · 💎 드림 아이템 3종)은 결과·정산 화면에서 <b>구매 가능 개수</b> 배지로 바로 안내해요. 실패해도 <b>장비 업그레이드하고 다시 도전!</b></div>
@@ -14263,7 +14546,7 @@ const UI = {
 
     set('pct', Math.round(pct) + '%', (v) => { el.cashPct.textContent = v; });
     set('fill', Math.max(0, Math.min(100, pct)).toFixed(1), (v) => { el.cashFill.style.width = v + '%'; });
-    set('label', g.state === 'title' ? '영업 준비' : `${fmtMan(cash)} / ${fmtMan(goal)}`, (v) => { el.cashLabel.textContent = v; });
+    set('label', g.state === 'title' ? '영업 준비' : `운영자금 ${fmtMan(cash)} / ${fmtMan(goal)}`, (v) => { el.cashLabel.textContent = v; });
     const low = g.state === 'playing' && pct < 25;
     set('low', low, (v) => el.cashBar.classList.toggle('low', v));
     // 매출 팝/균열 애니 — v4.8: 상승은 gainFxQ 큐로 받아 황금 플래시·바운스·팝업·스파크까지 (아래 _gainFx)
@@ -14291,6 +14574,11 @@ const UI = {
       el.orderPill.classList.toggle('on', v > 0);
       if (v >= 2) { el.orderPill.classList.remove('pop'); void el.orderPill.offsetWidth; el.orderPill.classList.add('pop'); }
     });
+    /* v5.7 — 1월 초보자 HUD 다이어트: 값이 없는 부가 요소(0 콤보·0 순서·빈 아이템칸·직원 없음 등)는 감추고, 값이 생기면 즉시 노출 */
+    const janDiet = g.stageIdx === 0;
+    if (el.app) set('janDiet', janDiet, (v) => el.app.classList.toggle('jan-diet', v));
+    set('dietCombo', janDiet && !(g.combo > 0), (v) => el.comboPill.classList.toggle('diet-hide', v));
+    set('dietOrder', janDiet && !(g.orderCombo > 0), (v) => el.orderPill.classList.toggle('diet-hide', v));
     set('fever', g.feverT > 0 ? `⚡ 피버 ${Math.ceil(g.feverT)}초` : '', (v) => {
       el.feverPill.classList.toggle('off', !v); if (v) el.feverPill.textContent = v;
     });
@@ -14325,6 +14613,7 @@ const UI = {
     set('hirePts', g.hirePoints, (v) => { el.hirePts.textContent = v + 'P'; });
     set('hireFill', Math.max(0, Math.min(100, g.hireGauge * 100)).toFixed(0), (v) => { el.hireFill.style.width = v + '%'; });
     const staffN = g.workers.filter((w) => w.role !== 'owner' && !w.gone).length;
+    set('dietStaff', janDiet && staffN === 0, (v) => { if (el.staffCount) el.staffCount.classList.toggle('diet-hide', v); });
     if (g.state === 'playing' && L.prevStaff != null && staffN < L.prevStaff) {
       el.staffCount.classList.remove('drop'); void el.staffCount.offsetWidth; el.staffCount.classList.add('drop');
       clearTimeout(this._staffDropT); this._staffDropT = setTimeout(() => el.staffCount.classList.remove('drop'), 1500);
@@ -14336,6 +14625,8 @@ const UI = {
     set('canFull', canFull, (v) => { el.btnHireFull.disabled = !v; el.btnHireFull.classList.toggle('ready', v); });
 
     // 아이템 슬롯
+    const hasAnyItem = g.slots.some((s) => !!s);
+    set('dietItem', janDiet && !hasAnyItem, (v) => { if (el.itemBox) el.itemBox.classList.toggle('diet-hide', v); });
     const sig = g.slots.map((s) => (s ? s.id + 'x' + s.n : '-')).join('|') + ':' + (g.slotFlash > 0 ? 1 : 0);
     if (sig !== this._slotSig) {
       this._slotSig = sig;
@@ -14386,7 +14677,7 @@ const UI = {
       const s = el.stopStamp; if (!s) return;
       if (!v) { s.className = 'stop-stamp'; s.innerHTML = ''; return; }
       s.innerHTML = v === 'stop'
-        ? '<div class="ss-inner"><span class="ss-ico">⛔</span><span class="ss-txt">영업정지</span><span class="ss-sub">매출 -50%!</span></div>'
+        ? '<div class="ss-inner"><span class="ss-ico">⛔</span><span class="ss-txt">영업정지</span><span class="ss-sub">운영자금 -50%!</span></div>'
         : '<div class="ss-inner fine"><span class="ss-ico">📋</span><span class="ss-txt">과태료</span></div>';
       s.className = 'stop-stamp';
       void s.offsetWidth;
@@ -14395,8 +14686,8 @@ const UI = {
 
     // 레벨 · 테이블 수
     set('lv', g.level, (v) => { el.lvBadge.textContent = 'Lv.' + v; });
-    // v4.5 — 하단 경험치 안내는 첫 레벨업 전까지만 (이후 자동 정리로 시야 확보)
-    set('lvGuideOff', g.state === 'playing' && g.level >= 2, (v) => { if (el.lvGuide) el.lvGuide.classList.toggle('gone', !!v); });
+    // v4.5 — 하단 경험치 안내는 첫 레벨업 전까지만 (v5.7 — 1월 초보자 HUD 다이어트에선 숨김 · 2월 이상 노출)
+    set('lvGuideOff', g.state === 'playing' && (g.level >= 2 || janDiet), (v) => { if (el.lvGuide) el.lvGuide.classList.toggle('gone', !!v); });
     const actN = activeTableCount();
     set('tb', actN, (v) => { el.tableBadge.textContent = '🪑' + v; });
     // ---- v4.3.2 레벨업 경험치 게이지: % 숫자 · 80% 임박 알림 · 획득 펄스 (v5.0 — 누적 Lv.20) ----
@@ -14443,8 +14734,11 @@ const UI = {
           /* v5.3 — 연속 콤보 도파민 티어 문구: 5 좋아요! · 8 피크타임! · 10 대박! · 15 미쳤다!! · 20+ 전설의 손놀림!! */
           const lab = cf.label || (cf.tier === 'mid' ? '좋아요!' : cf.tier === 'big' ? '피크타임!' : cf.n >= 20 ? '전설의 손놀림!!' : cf.n >= 15 ? '미쳤다!!' : '대박!');
           const sub = cf.kind === 'order' ? '순서 콤보 · ' + lab : lab;
-          const tierCls = cf.n >= 20 ? ' legend20' : cf.n >= 15 ? ' n15' : cf.n >= 10 ? ' n10' : cf.tier === 'big' ? ' n8' : ' n5';
-          this._showPop(`<span class="cp-main">×${cf.n} COMBO!</span><span class="cp-sub">${sub}</span>`, 'combo-pop show tier-' + cf.tier + tierCls + (cf.kind === 'order' ? ' order' : '') + (cf.rainbow ? ' rainbow' : ''), cf.col || '#FFC83D', cf.n >= 20 ? 1250 : 1000);
+          /* v5.7 — 20콤보+ 단계별 잔상 클래스: legend20 + legend25/30/40/50/60… (콤보가 쌓일수록 연출 단계 상승) */
+          let tierCls = cf.n >= 15 ? ' n15' : cf.n >= 10 ? ' n10' : cf.tier === 'big' ? ' n8' : ' n5';
+          if (cf.n >= 20) { const lt = comboLegendTier(cf.n); tierCls = ' legend20' + (lt > 20 ? ' legend' + lt : ''); }
+          const popMs = cf.n >= 40 ? 1450 : cf.n >= 30 ? 1350 : cf.n >= 20 ? 1250 : 1000;
+          this._showPop(`<span class="cp-main">×${cf.n} COMBO!</span><span class="cp-sub">${sub}</span>`, 'combo-pop show tier-' + cf.tier + tierCls + (cf.kind === 'order' ? ' order' : '') + (cf.rainbow ? ' rainbow' : ''), cf.col || '#FFC83D', popMs);
         }
       }
     }
@@ -14697,7 +14991,9 @@ const UI = {
     const chalSc = chal ? chal.score : 0;
     const target = Math.max(best, chalSc);
     const playing = g.state === 'playing';
-    const showLane = playing || g.state === 'paused' || g.state === 'levelup';
+    /* v5.7 — 1월 초보자 HUD 다이어트: BEST 0 · 도전장 없음 · 점수 0이면 점수 레인은 감춘다 (값이 생기면 즉시 노출) */
+    const laneHasVal = g.stageIdx !== 0 || best > 0 || !!chal || score > 0;
+    const showLane = (playing || g.state === 'paused' || g.state === 'levelup') && laneHasVal;
     if (L.scoreShown !== showLane) { L.scoreShown = showLane; el.scoreLane.classList.toggle('off', !showLane); }
     if (!showLane) return;
     if (L.scoreNow !== score) { L.scoreNow = score; el.scoreNow.textContent = fmtScore(score); }
@@ -14768,6 +15064,22 @@ const UI = {
     const W = Math.max(1, Math.round(app.width)), H = Math.max(1, Math.round(app.height));
     const rects = [];
     for (const sel of (TUT_HL[step] || [])) {
+      if (sel === '@dirt') {
+        /* v5.7 — 튜토리얼 3/6 청소 한 바퀴: 지금 더러운 테이블을 캔버스 좌표에서 스포트라이트 */
+        const tid = (g.tut && g.tut.cleanTid >= 0) ? g.tut.cleanTid : -1;
+        if (tid >= 0 && g.tables[tid] && g.tables[tid].state === 'dirty') {
+          const cv = document.getElementById('game');
+          const cr = cv ? cv.getBoundingClientRect() : null;
+          if (cr && cr.width > 0) {
+            const [sx, sy] = R.iso(WORLD.tables[tid].u, WORLD.tables[tid].v);
+            const k = cr.width / 390;
+            const cx = cr.left + sx * k, cy = cr.top + (sy - 8) * k;
+            const w = 84 * k, h = 80 * k;
+            rects.push({ x: cx - w / 2 - app.left, y: cy - h / 2 - app.top, w, h });
+          }
+        }
+        continue;
+      }
       const el = document.querySelector(sel);
       if (!el || el.classList.contains('off')) continue;
       const r = el.getBoundingClientRect();
@@ -14879,6 +15191,10 @@ window.__SB = {
       spotBox: sr ? { t: Math.round(sr.top), b: Math.round(sr.bottom) } : null,
       hirePoints: G ? G.hirePoints : 0, workers: G ? G.workers.length : 0,
       slots: G ? G.slots.map((x) => x ? (x.id + 'x' + x.n) : null) : [],
+      /* v5.7 — 청소 한 바퀴 단계 상태 */
+      cleanTid: (t && t.cleanTid != null) ? t.cleanTid : -1, t3phase: t ? (t.t3phase || 0) : -1,
+      tables: G ? G.tables.slice(0, 4).map((x) => x.state) : [], cleans: G ? (G.stats.cleans || 0) : 0,
+      customers: G ? G.customers.map((c) => ({ id: c.id, state: c.state, table: c.table })) : [],
     };
   },
   setTutDone(v) { SAVE.set('tutDone', v ? '1' : '0'); return SAVE.get('tutDone', ''); },
@@ -14924,7 +15240,47 @@ window.__SB = {
   bossLayout() { return { h: bossH(), hud: bossHudRect(), cardY: bossCardY(), btn: bossBtnRects(), labels: Object.assign({}, BOSS_JUDGE_BTN), cards: { labor: LABOR_CARDS.length, laborOk: LABOR_CARDS.filter((c) => c.ok).length, lease: LEASE_CLAUSES.length, leaseFair: LEASE_FAIR_CLAUSES.length, tax: TAX_EVIDENCE.length, taxOk: TAX_EVIDENCE.filter((c) => c.ok).length } }; },
   nightInfo() { const ov = document.getElementById('overlay'); const c = ov ? ov.querySelector('.night-card') : null; if (!c) return null; const img = ov.querySelector('.night-art'); return { cls: ov.className, text: c.textContent.replace(/\s+/g, ' ').trim(), stage: (ov.querySelector('.nc-stage') || {}).textContent || '', line: ((ov.querySelector('.nc-line') || {}).textContent || '').replace(/[“”"]/g, ''), hasGo: !!ov.querySelector('[data-act="nightGo"]'), hasImg: !!img, imgSrc: img ? img.getAttribute('src').slice(0, 30) : '', imgKey: img ? (img.getAttribute('data-art') || '') : '', imgSrcFull: img ? img.getAttribute('src') : '', imgW: img ? Math.round(img.getBoundingClientRect().width) : 0, imgH: img ? Math.round(img.getBoundingClientRect().height) : 0, imgOk: img ? (img.complete && img.naturalWidth > 0) : false, svgGone: !ov.querySelector('.night-svg') && !ov.querySelector('.nc-emoji'), nightN: NIGHT_LINES.length, mood: c.getAttribute('data-mood') || '', badge: (ov.querySelector('.nc-mood') || {}).textContent || '', hanja: (ov.querySelector('.nc-hanja') || {}).textContent || '', cardBg: getComputedStyle(c).backgroundImage.slice(0, 80) }; },
   /* v5.4 테스트/디버그 훅 — 맞춤 추천 · 상점 포커스 · 양해 안내판 배지 */
-  recInfo() { const ov = document.getElementById('overlay'); const c = ov ? ov.querySelector('.rec-callout') : null; if (!c) return null; const r = c.getBoundingClientRect(); const btn = c.querySelector('.rc-btn'); return { rec: c.getAttribute('data-rec'), text: c.textContent.replace(/\s+/g, ' ').trim(), line: (c.querySelector('.rc-line') || {}).textContent || '', why: (c.querySelector('.rc-why') || {}).textContent || '', btnTab: btn ? btn.getAttribute('data-tab') : '', btnItem: btn ? btn.getAttribute('data-item') : '', btnText: btn ? btn.textContent : '', right: Math.round(r.right), docW: document.documentElement.scrollWidth, expected: recommendFor(UI._result) }; },
+  recInfo() { const ov = document.getElementById('overlay'); const c = ov ? ov.querySelector('.rec-callout') : null; if (!c) return null; const r = c.getBoundingClientRect(); const btn = c.querySelector('.rc-btn'); return { rec: c.getAttribute('data-rec'), state: c.getAttribute('data-state'), text: c.textContent.replace(/\s+/g, ' ').trim(), line: (c.querySelector('.rc-line') || {}).textContent || '', why: (c.querySelector('.rc-why') || {}).textContent || '', sub: (c.querySelector('.rc-sub') || {}).textContent || '', hasBtn: !!btn, btnTab: btn ? btn.getAttribute('data-tab') : '', btnItem: btn ? btn.getAttribute('data-item') : '', btnText: btn ? btn.textContent : '', right: Math.round(r.right), docW: document.documentElement.scrollWidth, expected: recommendFor(UI._result) }; },
+  /* v5.7 테스트 훅 — 실패 화면 하단 고정 [다시 도전] 버튼 · 진전/손실/팁 3줄 · 추천·강화 문구 */
+  failInfo() {
+    const ov = document.getElementById('overlay');
+    const bar = ov ? ov.querySelector('.fail-sticky-bar') : null;
+    const btn = ov ? ov.querySelector('.fail-sticky-bar .fail-retry-btn') : null;
+    const br = btn ? btn.getBoundingClientRect() : null;
+    const bbr = bar ? bar.getBoundingClientRect() : null;
+    const ins = ov ? ov.querySelector('.fail-insight') : null;
+    const items = ins ? Array.from(ins.querySelectorAll('.fi-item')).map((x) => x.textContent.replace(/\s+/g, ' ').trim()) : [];
+    const wrap = ov ? ov.querySelector('.receipt-wrap.fail-wrap') : null;
+    const last = wrap ? wrap.lastElementChild : null;
+    const lr = last ? last.getBoundingClientRect() : null;
+    const up = ov ? ov.querySelector('.up-suggest') : null;
+    const cta = ov ? ov.querySelector('.fail-shop-cta') : null;
+    return {
+      hasBar: !!bar, barPos: bar ? getComputedStyle(bar).position : '',
+      btnTop: br ? Math.round(br.top) : 0, btnBottom: br ? Math.round(br.bottom) : 0, btnLeft: br ? Math.round(br.left) : 0, btnRight: br ? Math.round(br.right) : 0,
+      btnText: btn ? btn.textContent : '', btnVisible: !!(br && br.top >= -0.5 && br.bottom <= innerHeight + 0.5 && br.width > 0 && br.height > 0),
+      vh: innerHeight, vw: innerWidth, docW: document.documentElement.scrollWidth,
+      scrollTop: Math.round(ov ? ov.scrollTop : 0), scrollH: ov ? ov.scrollHeight : 0, clientH: ov ? ov.clientHeight : 0,
+      barTop: bbr ? Math.round(bbr.top) : 0, barBottom: bbr ? Math.round(bbr.bottom) : 0,
+      insight: items, advice: UI._result ? failInsightFor(UI._result) : null,
+      lastBottom: lr ? Math.round(lr.bottom) : 0, lastClass: last ? last.className : '', overlap: (lr && bbr) ? Math.round(lr.bottom - bbr.top) : null,
+      upTitle: up ? ((up.querySelector('.us-title') || {}).textContent || '') : '', upText: up ? up.textContent.replace(/\s+/g, ' ').trim() : '',
+      shopCta: cta ? cta.textContent.replace(/\s+/g, ' ').trim() : '',
+      fullText: ov ? ov.textContent.replace(/\s+/g, ' ').trim() : '',
+    };
+  },
+  /* v5.7 테스트 훅 — 1월 초보자 HUD 다이어트: 요소별 실제 가시성 */
+  dietInfo() {
+    const vis = (sel) => { const el = document.querySelector(sel); if (!el) return null; const r = el.getBoundingClientRect(); const cs = getComputedStyle(el); return { w: Math.round(r.width), h: Math.round(r.height), display: cs.display, visible: r.width > 0 && r.height > 0 && cs.display !== 'none' && cs.visibility !== 'hidden', text: el.textContent.replace(/\s+/g, ' ').trim() }; };
+    return {
+      janDiet: document.getElementById('app').classList.contains('jan-diet'), stageIdx: G ? G.stageIdx : -1, state: G ? G.state : '',
+      scoreLane: vis('#scoreLane'), comboPill: vis('#comboPill'), orderPill: vis('#orderPill'), itemBox: vis('#itemBox'),
+      staffCount: vis('#staffCount'), lvGuide: vis('#lvGuide'), lvRow: vis('.lv-row'), hireBox: vis('.hire-box'), menuRow: vis('#menuRow'),
+      stagePill: vis('#stagePill'), timer: vis('#timer'), cashTitle: vis('.cash-title'), cashLabel: vis('#cashLabel'),
+      hudH: Math.round(document.getElementById('hud').getBoundingClientRect().height), dockH: Math.round(document.getElementById('dock').getBoundingClientRect().height),
+      stageH: Math.round(document.getElementById('stage').getBoundingClientRect().height), docW: document.documentElement.scrollWidth,
+    };
+  },
   marketInfo() { const ov = document.getElementById('overlay'); const w = ov ? ov.querySelector('.market-wrap') : null; if (!w) return null; const f = ov.querySelector('.shop-row.rec-focus'); const tabEl = w.querySelector('.market-tabs .mtab.on'); const sl = w.querySelector('.shop-list'); const fr = f ? f.getBoundingClientRect() : null; return { open: true, tab: sl ? sl.getAttribute('data-tab') : '', tabLabel: tabEl ? tabEl.textContent : '', focusRow: f ? (f.getAttribute('data-up') || (f.querySelector('.sr-name') ? f.querySelector('.sr-name').textContent : '')) : '', focusItem: f && f.querySelector('[data-item]') ? f.querySelector('[data-item]').getAttribute('data-item') : '', focusInView: f ? (fr.top >= 0 && fr.bottom <= innerHeight + 1) : false, focusTop: fr ? Math.round(fr.top) : 0, focusBottom: fr ? Math.round(fr.bottom) : 0, focusCls: f ? f.className : '', docW: document.documentElement.scrollWidth, vw: innerWidth, rows: w.querySelectorAll('.shop-row').length }; },
   signInfo() { const el = document.getElementById('signPill'); const r = el ? el.getBoundingClientRect() : null; return { text: el ? el.textContent : '', off: el ? el.classList.contains('off') : true, visible: el ? (!el.classList.contains('off') && r.width > 0) : false, right: r ? Math.round(r.right) : 0, vw: innerWidth, signT: G && G.buffs ? +(G.buffs.signT || 0).toFixed(2) : 0, buffs: G && G.buffs ? Object.assign({}, G.buffs) : null, docW: document.documentElement.scrollWidth }; },
   scoreCardInfo() { const ov = document.getElementById('overlay'); const c = ov ? ov.querySelector('.score-card') : null; return c ? { cls: ov.className, text: c.textContent.replace(/\s+/g, ' ').trim(), stamp: (ov.querySelector('.sc-stamp-txt') || {}).textContent || '', score: (ov.querySelector('.sc-score-n') || {}).textContent || '', nick: (ov.querySelector('.sc-nick') || {}).textContent || '' } : null; },
