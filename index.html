@@ -712,7 +712,7 @@ button:active { transform: translateY(2px); }
 .shop-row .sr-ico { flex: none; width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; font-size: 21px; background: #FFF7E4; border: 1.5px solid #D8C29A; }
 .shop-row .sr-body { flex: 1; min-width: 0; }
 .shop-row .sr-name { font-family: var(--f-title); font-size: 15.5px; line-height: 1.1; }
-.shop-row .sr-desc { font-size: 11px; color: #6A5640; font-weight: 600; margin-top: 1px; line-height: 1.25; }
+.shop-row .sr-desc { font-size: 11px; color: #6A5640; font-weight: 600; margin-top: 1px; line-height: 1.25; word-break: keep-all; overflow-wrap: break-word; }
 .pips { display: flex; gap: 3px; margin-top: 4px; }
 .pip { width: 14px; height: 6px; border-radius: 3px; background: #D9C8A8; }
 .pip.on { background: linear-gradient(180deg, #FFC83D, #E08A00); }
@@ -2013,6 +2013,12 @@ button:active { transform: translateY(2px); }
   .rec-callout .rc-line { font-size: 12.5px; }
 }
 
+/* v5.6 — 상점 설비 C+ 인라인 SVG 아이콘 (에스프레소 머신·하이엔드 머신·POS) */
+.sr-ico .shop-ico-svg { display: flex; width: 100%; height: 100%; padding: 1px; box-sizing: border-box; align-items: center; justify-content: center; }
+.sr-ico .shop-ico-svg svg { width: 100%; height: 100%; display: block; }
+.rec-callout .rc-line .shop-ico-svg { display: inline-block; width: 19px; height: 19px; vertical-align: -4px; margin: 0 1px; }
+.rec-callout .rc-line .shop-ico-svg svg { width: 100%; height: 100%; display: block; }
+
 </style>
 </head>
 <body>
@@ -2132,9 +2138,9 @@ button:active { transform: translateY(2px); }
    v5.1: 6보스 재배치 (3·4·6·8·10·12월) + 주문 병행 멀티태스킹 조작
          · 보스 출현 시 화면 정지 + WARNING 룰 카드 + [🔥 보스전 시작!] + 별도 보스 타이머
          · 3월 🎬 유튜버(카메라 앵글 밀어내기) / 4월 🏪 프랜차이즈(전단지 떼어내기)
-         · 6월 🧹 위생 점검단(얼룩 문지르기) / 8월 📋 근로감독관(서류 ✓ 체크)
-         · 10월 🏢 건물주 재계약(독소조항 20종 X긋기 · 내 상가 보유 시 🍂 단체주문 대란)
-         · 12월 🧾 국세청 세무조사(현금영수증·세금계산서·매입증빙 맞추기 · 무조건 등장)
+         · 6월 🧹 위생 점검단(얼룩 문지르기) / 8월 📋 근로감독관(착한 사장님 ⭕ / 나쁜 사장님 ❌)
+         · 10월 🏢 건물주 재계약(독소조항 20종 ❌ · 괜찮은 약속 10종 ⭕ · 내 상가 보유 시 🍂 단체주문 대란)
+         · 12월 🧾 국세청 세무조사(진짜 영수증 ⭕ / 가짜 영수증 ❌ · 무조건 등장)
          · 🌙 자영업자의 밤 클리어 한탄 컷씬 (전체이용가) · 🍢 미스테리 진상 (5월부터)
          · 결과/실패 상점·영구 강화 안내 · 닉네임·최종 점수 카드·경쟁 장치 4종 (BEST/도전장)
    ===================================================================== */
@@ -2585,9 +2591,9 @@ const STAGES = [
   {
     id: 'aug', month: '8월', name: '사장님 투병', goal: 10900000, duration: 150,
     rent: 2100000, costRate: 0.30,
-    tier: '노무', stars: '★★★', starN: 3, tierTag: '8월 · 노무 (폭염 + 중간보스 📋 근로감독관 + 사장님 투병)', tagline: '4테이블 · 중간보스 📋 근로감독관(정상 ✓ / 오류 ✗ 6장 분류!) · 사장님 투병(쌍화탕으로 즉시 회복)',
+    tier: '노무', stars: '★★★', starN: 3, tierTag: '8월 · 노무 (폭염 + 중간보스 📋 근로감독관 + 사장님 투병)', tagline: '4테이블 · 중간보스 📋 근로감독관(착한 사장님 ⭕ / 나쁜 사장님 ❌ 6장!) · 사장님 투병(쌍화탕으로 즉시 회복)',
     weather: 'heat', weatherIcon: '🔥', theme: 'aug', atmo: 'summer',
-    intro: '폭염 한복판, 30초쯤 근로감독관이 들이닥쳐요 — 정상 서류는 오른쪽으로 밀어 ✓ 제출, 누락·오류는 왼쪽으로 밀어 ✗ 보완! 6장을 정확히 분류하라 (오판 3번이면 시정명령) 그 뒤엔 몸살·허리 삐끗 투병도 조심!',
+    intro: '폭염 한복판, 30초쯤 근로감독관이 들이닥쳐요 — "월급 제때 줬어!" 같은 착한 사장님은 ⭕ 괜찮아!(오른쪽), "월급 안 줄 거야!" 같은 나쁜 사장님은 ❌ 안 돼!(왼쪽)! 6장 맞히면 통과 (3번 틀리면 과태료) 그 뒤엔 몸살·허리 삐끗 투병도 조심!',
     tables: 4, wave: { min: 3, max: 4, grow: 0.10 }, pat: 12.2, item2: 0.30, item3: 0.05, unitRate: 0.00135, dirt: 0.22,
     waveGap: 0.22, fadeFrom: 0.5, fadeAfter: 1.55, scrambleFrom: 0.06, villainMul: 0.84, villainLimitMul: 1.06,
     villainHp: 2, landlordHp: 2, inspectorFine: 1000000, influencerBonus: 1300000,
@@ -2676,9 +2682,9 @@ const STAGES = [
   {
     id: 'oct', month: '10월', name: '단풍 가성비', goal: 13000000, duration: 150,
     rent: 2500000, costRate: 0.30,
-    tier: '재계약', stars: '★★★', starN: 3, tierTag: '10월 · 재계약 (중간보스 🏢 건물주 재계약 · 독소 ✗ / 정상 ✓)', tagline: '4테이블 · 중간보스 🏢 건물주 재계약(독소조항 20종 vs 정상 조항 10종 구분!) · 내 상가 보유 시 🍂 가을 단체주문 대란!',
+    tier: '재계약', stars: '★★★', starN: 3, tierTag: '10월 · 재계약 (중간보스 🏢 건물주 재계약 · 독소 ❌ / 괜찮은 약속 ⭕)', tagline: '4테이블 · 중간보스 🏢 건물주 재계약(독소조항 20종 vs 괜찮은 약속 10종 구분!) · 내 상가 보유 시 🍂 가을 단체주문 대란!',
     weather: 'leaves', weatherIcon: '🍁', theme: 'oct', atmo: 'autumn',
-    intro: '가을 단풍과 함께 건물주가 재계약서를 들고 와요! 34초쯤 등장 — 독소조항은 왼쪽으로 밀어 X(7초 넘기면 서명!), 정상 조항은 오른쪽으로 밀어 통과! 오판 3번이면 실패! 내 상가 매입권이 있으면 🍂 가을 단체주문 대란으로 바뀌어요!',
+    intro: '가을 단풍과 함께 건물주가 재계약서를 들고 와요! 34초쯤 등장 — 독소조항은 ❌ 안 돼!(왼쪽으로 밀어 X, 7초 넘기면 서명!), 괜찮은 약속은 ⭕ 괜찮아!(오른쪽)! 3번 틀리면 실패! 내 상가 매입권이 있으면 🍂 가을 단체주문 대란으로 바뀌어요!',
     tables: 4, wave: { min: 3, max: 4, grow: 0.08 }, pat: 11.6, item2: 0.34, item3: 0.10, unitRate: 0.00122, dirt: 0.24,
     waveGap: 0.20, fadeFrom: 0.34, fadeAfter: 1.4, scrambleFrom: 0.04, villainMul: 0.86, villainLimitMul: 1.05,
     villainHp: 2, landlordHp: 3, inspectorFine: 1200000, influencerBonus: 1600000, bias: 'lb',
@@ -2770,9 +2776,9 @@ const STAGES = [
   {
     id: 'dec', month: '12월', name: '연말 대란', goal: 16400000, duration: 150,
     rent: 3100000, costRate: 0.32,
-    tier: '완주', stars: '★★★★', starN: 4, tierTag: '12월 · 완주 (최종보스 🧾 국세청 세무조사 + 연말 대란)', tagline: '4테이블 · 최종보스 🧾 국세청 세무조사(정상 ✓ / 허위·누락 ✗ 8건 분류 + 연말 주문 4잔!) · 내 상가 보유와 무관하게 무조건 등장!',
+    tier: '완주', stars: '★★★★', starN: 4, tierTag: '12월 · 완주 (최종보스 🧾 국세청 세무조사 + 연말 대란)', tagline: '4테이블 · 최종보스 🧾 국세청 세무조사(진짜 영수증 ⭕ / 가짜 영수증 ❌ 8장 + 연말 주문 4잔!) · 내 상가 보유와 무관하게 무조건 등장!',
     weather: 'snow', weatherIcon: '❄️', theme: 'dec', atmo: 'winter',
-    intro: '드디어 12월, 연말 대란! 36초쯤 최종보스 🧾 국세청 세무조사가 무조건 들이닥쳐요 — 정상 증빙은 오른쪽으로 밀어 ✓ 제출, 허위·누락은 왼쪽으로 밀어 ✗ 보정! 8건 분류 + 연말 주문 4잔을 채우면 통과 (오판 3번이면 추징금)!',
+    intro: '드디어 12월, 연말 대란! 36초쯤 최종보스 🧾 국세청 세무조사가 무조건 들이닥쳐요 — 진짜 영수증은 ⭕ 괜찮아!(오른쪽), 가짜 영수증은 ❌ 안 돼!(왼쪽)! 8장 맞히고 + 연말 주문 4잔을 채우면 통과 (3번 틀리면 추징금)!',
     tables: 4, wave: { min: 3, max: 4, grow: 0.05 }, pat: 11.0, item2: 0.34, item3: 0.10, unitRate: 0.00126, dirt: 0.25,
     waveGap: 0.18, fadeFrom: 0.36, fadeAfter: 1.5, scrambleFrom: 0.03, villainMul: 0.90, villainLimitMul: 1.0,
     villainHp: 2, landlordHp: 3, inspectorFine: 1500000, influencerBonus: 2000000,
@@ -2856,25 +2862,25 @@ const BOSS_DEFS = {
     dur: 32, need: 0, tapNeed: 5, scrub: 100, failFrac: 0.10, bonusFrac: 0.03, buff: 1.5, buffT: 10, buffName: '위생 우수 업소',
     okBanner: '🏅 위생 우수 업소! 10초 매출 ×1.5 + 보너스 순수익',
   },
-  /* 8월 — 📋 근로감독관: 정상 ✓ / 누락·오류 ✗ 진짜·가짜 서류 구분 */
+  /* 8월 — 📋 근로감독관: 착한 사장님 ⭕ 괜찮아! / 나쁜 사장님 ❌ 안 돼! 6장 고르기 (v5.6 어린이 초직관) */
   labor: {
     icon: '📋', name: '근로감독관', short: '근로감독관', chipShort: '근로감독', cls: 'labor', kind: 'mid',
-    act: '정상 ✓ / 위반 ✗ 구분',
-    how: '✅ <b>정상 (지급함·작성함) → 오른쪽으로 밀어 ✓</b><br>❌ <b>위반 (안 줌·없음!) → 왼쪽으로 밀어 ✗</b> <small>버튼 탭 OK</small>',
-    goal: '정확 6장 · 오판 3회 미만',
-    line: '36초 · 쉬운 말 서류 6장! 정상 ✓ / 위반 ✗ (오판 3번이면 시정명령)',
-    banner: '📋 근로감독관! 정상 ✓ · 위반 ✗ — 쉬운 서류 6장 분류!',
+    act: '착한 사장님 ⭕ / 나쁜 사장님 ❌',
+    how: '⭕ <b>괜찮아! → 오른쪽으로 밀어 ⭕</b><br>❌ <b>안 돼! → 왼쪽으로 밀어 ❌</b> <small>버튼 탭 OK</small>',
+    goal: '맞힘 6장 · 틀림 3번 미만',
+    line: '36초 · 착한 사장님은 ⭕ 괜찮아! · 나쁜 사장님은 ❌ 안 돼! 6장 맞히기',
+    banner: '📋 근로감독관! 착한 사장님 ⭕ · 나쁜 사장님 ❌ — 6장 고르기!',
     dur: 36, need: 6, maxWrong: 3, failFrac: 0.11, bonusFrac: 0.035, buff: 1.4, buffT: 10, buffName: '노무 청정 구역',
-    okBanner: '✅ 서류 완벽 분류! 노무 청정 구역 — 10초 매출 ×1.4 + 보너스 순수익',
+    okBanner: '✅ 6장 완벽 분류! 노무 청정 구역 — 10초 매출 ×1.4 + 보너스 순수익',
   },
-  /* 10월 — 🏢 건물주 재계약: 독소조항 20종 + 정상 조항 10종 구분 (내 상가 매입권 보유 시 🍂 단체주문 대란으로 대체) */
+  /* 10월 — 🏢 건물주 재계약: 독소조항 20종(❌ 안 돼!) + 공정 조항 10종(⭕ 괜찮아!) (내 상가 매입권 보유 시 🍂 단체주문 대란으로 대체) */
   lease: {
     icon: '🏢', name: '건물주 재계약', short: '건물주 재계약', chipShort: '재계약', cls: 'lease', kind: 'mid',
-    act: '독소 ✗ / 정상 ✓ 구분',
-    how: '❌ <b>독소조항 → 왼쪽으로 밀어 X</b> <small>7초 넘으면 서명!</small><br>✅ <b>정상 조항 → 오른쪽으로 밀어 통과</b> <small>탭 OK</small>',
-    goal: '독소 5개 차단 · 오판 3회 미만',
-    line: '38초 · 독소 5개 차단! 정상 조항 X는 오판',
-    banner: '🏢 건물주 재계약! 독소조항은 X · 정상 조항은 ✓ — 5개 차단!',
+    act: '독소조항 ❌ / 괜찮은 약속 ⭕',
+    how: '❌ <b>독소조항 → 왼쪽으로 밀어 ❌ 안 돼!</b> <small>7초 넘으면 서명!</small><br>⭕ <b>괜찮은 약속 → 오른쪽으로 밀어 ⭕ 괜찮아!</b> <small>탭 OK</small>',
+    goal: '독소 5개 차단 · 틀림 3번 미만',
+    line: '38초 · 독소 5개 차단! 괜찮은 약속에 ❌ 누르면 틀림',
+    banner: '🏢 건물주 재계약! 독소조항은 ❌ · 괜찮은 약속은 ⭕ — 5개 차단!',
     dur: 38, need: 5, clauseT: 7, maxWrong: 3, failFrac: 0.11, bonusFrac: 0.045, buff: 1.3, buffT: 12, buffName: '재계약 사수',
     okBanner: '🏢 재계약 사수! 12초 매출 ×1.3 + 보너스 순수익',
   },
@@ -2889,14 +2895,14 @@ const BOSS_DEFS = {
     dur: 36, need: 9, failFrac: 0.10, bonusFrac: 0.05, buff: 1.3, buffT: 14, buffName: '내 상가 사장님',
     okBanner: '🍂 가을 단체주문 완판! 14초 매출 ×1.3 + 보너스 순수익',
   },
-  /* 12월 최종보스 — 🧾 국세청 세무조사: 정상/허위 증빙 분류 + 연말 주문 4잔 (무조건 등장!) */
+  /* 12월 최종보스 — 🧾 국세청 세무조사: 진짜 영수증 ⭕ 괜찮아! / 가짜 영수증 ❌ 안 돼! 8건 + 연말 주문 4잔 (무조건 등장!) */
   tax: {
     icon: '🧾', name: '국세청 세무조사', short: '국세청 세무조사', chipShort: '세무조사', cls: 'tax', kind: 'final',
-    act: '증빙 ✓/✗ + 주문 4잔',
-    how: '✅ <b>정상 증빙 → 오른쪽으로 밀어 ✓ 제출</b><br>❌ <b>허위·누락 → 왼쪽으로 밀어 ✗ 보정</b> <small>탭 OK</small>',
-    goal: '증빙 8 + 주문 4 · 오판 3회 미만',
-    line: '45초 · 증빙 8건 + 연말 주문 4잔! 오판 3번이면 추징금',
-    banner: '🧾 국세청 세무조사! 정상 ✓ · 허위 ✗ + 연말 주문 4잔!',
+    act: '영수증 ⭕/❌ + 주문 4잔',
+    how: '⭕ <b>진짜 영수증 → 오른쪽으로 밀어 ⭕ 괜찮아!</b><br>❌ <b>가짜 영수증 → 왼쪽으로 밀어 ❌ 안 돼!</b> <small>탭 OK</small>',
+    goal: '영수증 8 + 주문 4 · 틀림 3번 미만',
+    line: '45초 · 진짜 영수증 8장 + 연말 주문 4잔! 3번 틀리면 추징금',
+    banner: '🧾 국세청 세무조사! 진짜 영수증 ⭕ · 가짜 영수증 ❌ + 연말 주문 4잔!',
     dur: 45, need: 8, orderNeed: 4, maxWrong: 3, failFrac: 0.15, bonusFrac: 0.06, buff: 1.5, buffT: 15, buffName: '세금 방어 성공',
     okBanner: '🧾 세무조사 통과! 세금 방어 성공 — 15초 매출 ×1.5 + 보너스 순수익',
   },
@@ -2932,48 +2938,48 @@ const LEASE_TAUNTS = [
   '옆집은 이미 다 올렸던데요?',
   '오늘 안에 결정하세요!',
 ];
-/* ---- v5.2 10월 보스 — 정상(공정) 조항 10종 (독소조항 20종과 섞여서 등장!) ---- */
+/* ---- v5.2 10월 보스 — 정상(공정) 조항 10종 (독소조항 20종과 섞여서 등장!) · v5.6 아이도 0.5초에 아는 초간단 일상어로 교체 ---- */
 const LEASE_FAIR_CLAUSES = [
-  '법정 인상률(연 5% 이내) 준수',
-  '누수·구조 수리비는 건물주 부담',
-  '권리금 회수 기회 법정 보장',
-  '관리비 항목별 명세서 공개',
-  '계약 갱신은 3개월 전 서면 협의',
-  '보증금은 계약 종료 시 30일 내 반환',
-  '영업·휴업 시간은 임차인 자율',
-  '권리금 회수 시 건물주 방해 금지',
-  '화재·전기 안전점검은 건물주가 실시',
-  '임대차 계약 기간 2년 이상 보장',
+  '물 새면 건물주가 고쳐 줌',
+  '보증금 나갈 때 꼭 돌려줌',
+  '월세 함부로 안 올림',
+  '가게 여는 시간은 내 마음',
+  '관리비 어디 썼는지 다 알려 줌',
+  '연장은 미리 말로/글로 상의',
+  '화재·전기 점검은 건물주가 함',
+  '가게 팔 때 방해 안 함',
+  '최소 2년은 안 쫓아냄',
+  '부당한 부탁은 거절 가능',
 ];
-/* ---- v5.4 8월 근로감독관 — 1초 만에 정상/위반이 구분되는 쉬운 일상어 서류 12종 (법률·노무 용어 0건!) ---- */
+/* ---- v5.6 8월 근로감독관 — 어린이도 1초에 웃으며 고르는 착한 사장님 ⭕ / 나쁜 사장님 ❌ 12종 (법률·노무 용어 0건!) ---- */
 const LABOR_CARDS = [
-  { icon: '📄', title: '근로계약서', state: '직원과 서면으로 씀', ok: true },
-  { icon: '🗓️', title: '주휴수당', state: '매주 정상 지급함', ok: true },
-  { icon: '🧾', title: '급여명세서', state: '매달 직원에게 줬음', ok: true },
-  { icon: '⏰', title: '연장수당', state: '1.5배로 계산해 지급', ok: true },
-  { icon: '🏖️', title: '연차수당', state: '안 쓴 연차 돈으로 줬음', ok: true },
-  { icon: '📆', title: '최저임금', state: '기준보다 많이 지급', ok: true },
-  { icon: '📄', title: '근로계약서', state: '안 씀! (서면 없음)', ok: false },
-  { icon: '⏰', title: '연장수당', state: '야근수당 누락!', ok: false },
-  { icon: '🗓️', title: '주휴수당', state: '안 줌!', ok: false },
-  { icon: '🧾', title: '급여명세서', state: '한 번도 안 줬음!', ok: false },
-  { icon: '📆', title: '최저임금', state: '기준보다 적게 지급!', ok: false },
-  { icon: '🏖️', title: '연차수당', state: '안 줌!', ok: false },
+  { icon: '💰', title: '월급 제때 줬어!', ok: true },
+  { icon: '📝', title: '계약서 같이 썼어!', ok: true },
+  { icon: '💵', title: '일 더 하면 돈 더 줌!', ok: true },
+  { icon: '🏖️', title: '쉬는 날 돈도 챙겨 줌!', ok: true },
+  { icon: '🧾', title: '월급표 매달 보여 줌!', ok: true },
+  { icon: '🪙', title: '시급 법보다 많이 줌!', ok: true },
+  { icon: '😡', title: '월급 안 줄 거야!', ok: false },
+  { icon: '🙈', title: '계약서 귀찮아서 안 씀!', ok: false },
+  { icon: '⏰', title: '공짜 야근 시킴!', ok: false },
+  { icon: '💸', title: '쉬는 날 돈 떼먹음!', ok: false },
+  { icon: '🙊', title: '월급표 숨기고 안 줌!', ok: false },
+  { icon: '📉', title: '시급 법보다 적게 줌!', ok: false },
 ];
-/* ---- v5.2 12월 최종보스 국세청 — 정상(ok:true) / 허위·누락(ok:false) 증빙 12종 ---- */
+/* ---- v5.6 12월 최종보스 국세청 — 진짜 영수증 ⭕ / 가짜 영수증 ❌ 12종 (어린이도 0.5초에 아는 일상어!) ---- */
 const TAX_EVIDENCE = [
-  { icon: '🧾', title: '현금영수증', state: '금액 일치', ok: true },
-  { icon: '📄', title: '매입 세금계산서', state: '사업자 일치', ok: true },
-  { icon: '💳', title: '카드 매출 전표', state: '정상 집계', ok: true },
-  { icon: '👥', title: '직원 급여 이체', state: '명세서 일치', ok: true },
-  { icon: '🏠', title: '임대료 납부 영수증', state: '정상', ok: true },
-  { icon: '📦', title: '포장재 매입 영수증', state: '정상', ok: true },
-  { icon: '🕳️', title: '매출 누락', state: '현금 미신고', ok: false },
-  { icon: '🚫', title: '가짜 세금계산서', state: '금액 불일치', ok: false },
-  { icon: '🍽️', title: '개인 식비', state: '사업비 처리', ok: false },
-  { icon: '🛍️', title: '법인카드 개인 쇼핑', state: '사적 사용', ok: false },
-  { icon: '🔁', title: '영수증 중복 처리', state: '이중 경비', ok: false },
-  { icon: '👻', title: '거래처 없는 매입', state: '가공 증빙', ok: false },
+  { icon: '☕', title: '손님 커피값 계산함', ok: true },
+  { icon: '🥛', title: '우유 사 온 영수증', ok: true },
+  { icon: '🏠', title: '가게 월세 낸 영수증', ok: true },
+  { icon: '👥', title: '직원 월급 보낸 기록', ok: true },
+  { icon: '🥤', title: '컵·빨대 사 온 영수증', ok: true },
+  { icon: '💳', title: '카드 결제 진짜 기록', ok: true },
+  { icon: '🕳️', title: '현금 몰래 숨김!', ok: false },
+  { icon: '👕', title: '내 옷 산 카드값 우김!', ok: false },
+  { icon: '🔁', title: '똑같은 영수증 두 번 냄!', ok: false },
+  { icon: '👻', title: '유령 가게 가짜 영수증!', ok: false },
+  { icon: '🍽️', title: '내 밥값 가게 돈으로 씀!', ok: false },
+  { icon: '✏️', title: '가짜 금액으로 고쳐 적음!', ok: false },
 ];
 
 
@@ -2988,39 +2994,43 @@ const MYSTERY_MENUS = [
 const MYSTERY_LINES = ['여긴 카페인데요!!', '어머, 분식집 아니었어요?'];
 const MYSTERY_CHANCE = 0.12;   // 5월부터 손님 1명당 위장 확률 (한 번에 최대 1명)
 
-/* ---- v5.1.1 🌙 자영업자의 밤 클리어 한탄 대사 — stageIdx(0=1월 … 11=12월) 1:1 고정 매핑 (12종 · 전체이용가)
+/* ---- v5.6 🌙 자영업자의 밤 클리어 한탄 대사 — stageIdx(0=1월 … 11=12월) 1:1 고정 매핑 (12종 · 전체이용가)
+   · v5.6 — 그림↔대사 100% 일치: 각 달에 실제로 그려진 일러스트(2개월 한 장)의 소품만 언급한다.
+     1~2월 컵라면·어묵 꼬치·노란 주전자·캔커피·CLOSED / 3~4월 벚꽃잎·고지서·영수증 뭉치 / 5~6월 빗줄기·젖은 걸레·고무장갑·대걸레
+     7~8월 선풍기·보리차 한 병·얼음주머니·혼 / 9~10월 가로등·낙엽 진 벤치·계약서·장부 / 11~12월 눈·머그컵 김·영수증 더미·계산기
    · 랜덤 추출 금지! 각 달의 이야기만 그 달에 나온다 — 다른 달 이름/숫자 혼입 0건 (테스트 assert) ---- */
 const NIGHT_LINES = [
-  '1월 오픈 첫날… 떨리는 손으로 첫 샷을 내렸다. 내일도 문 열어야지.',
-  '2월 동네 입소문… 단골이 한 명씩 늘어나는 게 이렇게 고마운 줄 몰랐다.',
-  '3월 첫 부가세 고지서… 컵라면에 계란 하나 더 넣어 마음을 달랜다.',
-  '4월 벚꽃 피크… 꽃 구경은커녕 주문표만 눈이 빠지게 봤다.',
-  '5월 가정의 달… 남의 집 가족 손님 보내고 우리 가족엔 또 미안하다.',
-  '6월 장마… 위생 점검단 보내고 나니 어묵탕 한 그릇에도 땀이 난다.',
-  '7월 아이스 대란… 아아는 그렇게 팔리는데 내 보리차는 미지근해진다.',
-  '8월 폭염, 몸살까지 버텨 냈다… 노란 주전자에 보리차 한 번 더 끓인다.',
-  '9월 추석… 남의 집 단체 손님 보내고 나니 고향 생각이 잠깐 났다.',
-  '10월 단풍… 건물주 독소조항 다 막아 냈더니, 내 인내심도 단풍처럼 물들었다.',
-  '11월 늦가을… 고지서와 부가세를 다 막아 내고, 어묵탕 김에 한숨을 녹인다.',
-  '12월 연말… 세무조사까지 무사히 넘기고, 남은 건 컵라면 하나와 내일의 장부뿐.',
+  '1월 오픈 첫날… 컵라면에 어묵 꼬치, 노란 주전자까지. 한숨 한 번 쉬고 내일도 문 연다.',
+  '2월 동네 입소문… 달빛 아래 캔커피 한 모금, CLOSED 팻말이 오늘의 끝이다.',
+  '3월 첫 부가세… 벚꽃잎 날리는 밤, 고지서 뭉치만 한가득 들고 한숨. 꽃 구경은 다음에.',
+  '4월 벚꽃 피크… 꽃 구경은커녕 벚꽃잎 맞으며 영수증 뭉치만 들여다본다.',
+  '5월 가정의 달… 남의 집 가족 손님 보내고, 빗소리 속 젖은 걸레를 짠다.',
+  '6월 장마… 위생 점검단 보내고 나니 고무장갑 끼고 대걸레부터 잡는다.',
+  '7월 아이스 대란… 아아는 그렇게 팔리는데 선풍기 앞 내 보리차 한 병만 미지근해진다.',
+  '8월 폭염, 몸살까지 버텨 냈다… 이마엔 얼음주머니, 선풍기 바람에 혼이 빠져나간다.',
+  '9월 추석… 낮에 보낸 남의 집 단체 손님 생각에, 가로등 아래 낙엽 진 벤치에 혼자 앉는다.',
+  '10월 단풍… 건물주 독소조항 다 막아 내고, 낙엽 지는 벤치에서 계약서와 장부에 한숨.',
+  '11월 프랜차이즈 습격… 창밖엔 눈, 머그컵 김에 한숨을 녹이며 영수증 더미를 계산기로 두드린다.',
+  '12월 연말… 세무조사 넘기고 눈 내리는 창가, 머그컵과 영수증 산더미·계산기 앞에 눈물이 글썽.',
 ];
 
-/* ---- v5.4 🌙 자영업자의 밤 희로애락(喜怒哀樂) 4무드 — 판 결과에 따로 일러스트·배경·배지·대사 자동 분기 ---- */
+/* ---- v5.4 🌙 자영업자의 밤 희로애락(喜怒哀樂) 4무드 — 판 결과에 따로 일러스트·배경·배지·대사 자동 분기
+   v5.6 — 무드별 일러스트 소품과 대사 100% 일치: 희(황금빛 창가·두 주먹·영수증 더미) · 노(불꽃·머리 위 김) · 락(알바와 하이파이브·캔커피·달빛 아래 어묵 한 그릇) ---- */
 const NIGHT_MOOD_LINES = {
   joy: [
-    '오늘은 진짜 해냈다! 목표를 훌쩍 넘긴 영수증을 보니 피로가 싹 날아간다.',
-    '이 맛에 장사를 하지! 오늘의 이 기세, 내일도 그대로 이어 간다!',
-    '대박 마감! 오늘 밤만큼은 계산기 두드리며 활짝 웃어도 되겠다.',
+    '오늘은 진짜 해냈다! 목표를 훌쩍 넘긴 영수증 더미를 보니 피로가 싹 날아간다.',
+    '이 맛에 장사를 하지! 황금빛 창가에서 두 주먹 불끈, 이 기세 내일도 이어 간다!',
+    '대박 마감! 황금빛 노을 아래 두 주먹 불끈 쥐고, 오늘만큼은 활짝 웃어도 되겠다.',
   ],
   anger: [
-    '감독관도 진상도 전부 물리쳤다! 오늘은 내가 이겼다!',
-    '하아— 속이 다 시원하다! 이제 누가 와도 물러서지 않는다!',
+    '감독관도 진상도 전부 물리쳤다! 머리 위로 김이 활활 오르고, 오늘은 내가 이겼다!',
+    '하아— 속이 다 시원하다! 불꽃 튀는 한 판, 이제 누가 와도 물러서지 않는다!',
     '통쾌한 한 판! 머리 위에서 김이 활활 오르는 게 이 맛이라 버틴다!',
   ],
   fun: [
     '오늘은 알바랑 하이파이브 한 번! 이런 날이 쌓여 가게가 자란다.',
     '콤보가 줄줄 이어지던 오늘, 캔커피 한 모금이 꿀맛이다.',
-    '손발이 척척 맞은 하루! 내일도 이 텐션 그대로 가 보자.',
+    '손발이 척척 맞은 하루! 달빛 아래 어묵 한 그릇, 내일도 이 텐션 그대로 가 보자.',
   ],
 };
 const NIGHT_MOOD_META = {
@@ -3051,7 +3061,7 @@ function isWeakClear(res) {
 }
 /* ---- v5.4 스테이지 종료(실패 / 아쉬운 클리어) 맞춤형 아이템·설비 추천 1줄 ----
    보스 실패 → 🪧 양해 안내판 · 질병/8월 → 🍵 쌍화탕 · 고지서 → 🧾 세무사 상담권
-   진상 피해 → 📯 호루라기 · 직원 과부하 → 🍙 알바 간식 · 손님 이탈 → 🎟️ VIP 쿠폰북 · 기본 → ⚙️ 머신 / 🪧 입간판 */
+   진상 피해 → 📯 호루라기 · 직원 과부하 → 🍙 알바 간식 · 손님 이탈 → 🎟️ VIP 쿠폰북 · 기본 → ☕ 에스프레소 머신 / 🪧 입간판 */
 function recommendFor(res) {
   if (!res) return null;
   const goal = res.goal || 1;
@@ -3062,7 +3072,7 @@ function recommendFor(res) {
     if (!it) return null;
     const lv = SHOP_STATE[id] || 0;
     const cost = it.costs ? (lv >= it.max ? null : it.costs[lv]) : it.cost;
-    return { id, name: it.name, icon: it.icon, cat: it.cat || 'perm', tab: it.cat === 'use' ? 'use' : it.cat === 'dream' ? 'dream' : 'perm', cost, why, unlocked: shopItemUnlocked(it) };
+    return { id, name: it.name, icon: it.icon, iconHtml: (typeof shopIconHtml === 'function') ? shopIconHtml(id, it.icon) : it.icon, cat: it.cat || 'perm', tab: it.cat === 'use' ? 'use' : it.cat === 'dream' ? 'dream' : 'perm', cost, why, unlocked: shopItemUnlocked(it) };
   };
   const bossFailed = !!(res.boss && res.boss.result === 'fail');
   if (!res.cleared && bossFailed) return mk('sign', '보스 중 손님 인내심이 바닥났어요 — 20초간 인내심 감소 ×0.2!');
@@ -3072,7 +3082,7 @@ function recommendFor(res) {
   const hires = (res.hiresPart || 0) + (res.hiresFull || 0);
   if (hires >= 3) return mk('staff_snack', '직원이 많을 땐 15초 업무 속도 ×2로 병목을 풀어요!');
   if ((ct.wait_service || 0) >= goal * 0.02 || (res.other || 0) >= goal * 0.03) return mk('vip', '손님이 기다리다 떠나요 — 손님 인내심을 +15% 늘려 줘요!');
-  if (wallet >= 2500000) return mk('machine', '모든 주문 매출을 +10%씩 올려 주는 기본 설비!');
+  if (wallet >= 2500000) return mk('machine', '음료·디저트 판매가를 +10%씩 올려 주는 기본 설비!');
   return mk('aboard', '가성비 1순위 — 시작 매출 +2%p, 단계마다 간판이 화려해져요!');
 }
 
@@ -3255,9 +3265,9 @@ const SHOP_PERM = [
   { id: 'aboard',  cat: 'perm', name: '입간판 A보드', icon: '🪧', max: 3, costs: [350000, 800000, 1700000],
     tierNames: ['손글씨 보드', 'LED 보드', '옥외 간판'], rate: 0.02, unit: '%p', unlock: 0,
     desc: '시작 매출 +2%p (영구 중첩) — 단계마다 간판이 화려해져요!' },
-  { id: 'machine', cat: 'perm', name: '에스프레소 머신', icon: '⚙️', max: 5, costs: [2500000, 7000000, 15000000, 28000000, 48000000],
+  { id: 'machine', cat: 'perm', name: '에스프레소 머신', icon: '☕', max: 5, costs: [2500000, 7000000, 15000000, 28000000, 48000000],
     tierNames: ['반자동', '2그룹', '3그룹', '로스터리급', '하이엔드'], rate: 0.10, unit: '%', unlock: 1,
-    desc: '조리·투사체 매출 +10% (영구 중첩)' },
+    desc: '음료·디저트 판매가 +10% (영구 중첩)' },
   { id: 'vip',     cat: 'perm', name: '단골 VIP 쿠폰북', icon: '🎟️', max: 3, costs: [2000000, 5500000, 12000000],
     tierNames: ['종이 쿠폰', 'VIP 카드', '골드 멤버십'], rate: 0.15, unit: '%', unlock: 2,
     desc: '손님 인내심 +15% (영구 중첩)' },
@@ -3268,7 +3278,7 @@ const SHOP_PERM = [
 const SHOP_DREAM = [
   { id: 'dream_machine', cat: 'dream', name: '이탈리아 하이엔드 머신', icon: '☕', max: 1, cost: 12000000, unlock: 5,
     effect: '전 주문 매출 +50%', desc: '전 주문 매출 +50% · 카운터가 크롬 3그룹 머신으로 변신!' },
-  { id: 'dream_remodel', cat: 'dream', name: '매장 풀 리모델링', icon: '✨', max: 1, cost: 20000000, unlock: 7,
+  { id: 'dream_remodel', cat: 'dream', name: '매장 풀 리모델링', icon: '🛋️', max: 1, cost: 20000000, unlock: 7,
     effect: '손님 인내심 +50%', desc: '손님 인내심 +50% · 매장 전체 고급 인테리어 업그레이드!' },
   { id: 'dream_shop',    cat: 'dream', name: '내 상가 매입권', icon: '🏢', max: 1, cost: 50000000, unlock: 8,
     effect: '월세 0원 + 배당 +150만', desc: '월세 영구 0원 · 건물주 영구 소멸 · 매달 정산 임대수익 배당 +150만 · 👑 건물주 사장님 칭호!' },
@@ -3360,11 +3370,11 @@ const INTRO_SUMMARY = {
   may: ['🪑 테이블 4개 · 복합 2~3메뉴 주문', '🍢 5월부터 미스테리 진상 출몰! (떡볶이·라면·치킨?)', '✨ 카페에 없는 주문은 손님을 직접 톡! 퇴치!'],
   jun: ['🌧️ 장마 비 · 후반 주문표 흐려짐 (기억해서 서빙!)', '🧹 중간보스 구청 위생 점검단! (32초)', '✨ 주문 쳐내며 얼룩 문지르기 + 테이블 3초 안에 치우기'],
   jul: ['🌞 한여름 아이스 대란 · 아아 폭주!', '⏳ 손님 인내심이 살짝 짧아져요', '✨ 아아 주문이 쏟아진다 — 손은 빠르게!'],
-  aug: ['🔥 폭염 한복판 · 중간보스 📋 근로감독관! (36초)', '✨ 주문 쳐내며 쉬운 서류 6장 — 정상 ✓ / 위반 ✗ 분류!', '🤒 몸살·허리 삐끗 투병 → 쌍화탕 즉시 회복!'],
+  aug: ['🔥 폭염 한복판 · 중간보스 📋 근로감독관! (36초)', '✨ 주문 쳐내며 6장 — 착한 사장님 ⭕ / 나쁜 사장님 ❌!', '🤒 몸살·허리 삐끗 투병 → 쌍화탕 즉시 회복!'],
   sep: ['🌕 추석 명절 · 가족 단체 손님 러시', '⏳ 후반 주문표 흐려짐 (기억해서 서빙!) · 배달·진상 폭주', '✨ 9월은 보스 없이 러시로 승부!'],
-  oct: ['🍁 가을 단풍 · 중간보스 🏢 건물주 재계약! (38초)', '✕ 주문 쳐내며 독소조항 6개에 X 긋기 (10초 넘기면 서명!)', '🏢 내 상가 매입권 보유 시 → 🍂 가을 단체주문 대란!'],
+  oct: ['🍁 가을 단풍 · 중간보스 🏢 건물주 재계약! (38초)', '❌ 주문 쳐내며 독소조항 차단 — 괜찮은 약속은 ⭕! (7초 넘기면 서명!)', '🏢 내 상가 매입권 보유 시 → 🍂 가을 단체주문 대란!'],
   nov: ['🍂 쌀쌀한 늦가을 · 고지서·부가세 압박', '⏳ 후반 주문표 흐려짐 (기억해서 서빙!) · 빠른 손님 웨이브', '✨ 11월은 보스 없이 고지서·러시 압박으로 승부!'],
-  dec: ['❄️ 연말 대란 · 최종보스 🧾 국세청 세무조사! (55초)', '🧾 현금영수증 · 세금계산서 · 매입증빙 10건 맞추기!', '✨ 내 상가 보유와 무관하게 무조건 등장 — 스와이프/탭!'],
+  dec: ['❄️ 연말 대란 · 최종보스 🧾 국세청 세무조사! (55초)', '🧾 진짜 영수증 ⭕ / 가짜 영수증 ❌ 8장 + 연말 주문 4잔!', '✨ 내 상가 보유와 무관하게 무조건 등장 — 스와이프/탭!'],
 };
 
 /* ---- v4.5 레벨업 단계별 해금 배지 (v5.0 — 누적 Lv.20 확장) ---- */
@@ -3602,7 +3612,7 @@ const ART_BOSS_NIGHT_FUN = 'data:image/webp;base64,UklGRsw6AABXRUJQVlA4IMA6AADQ3
    사장님 살아남기 v4.1 — 아아 · 라떼 · 빵 3종 '완전 통일' 아이콘
    단일 원본(MENU_ICONS) 하나로 HTML용 SVG와 Canvas용 Path2D를 모두 그린다.
    → 손님 말풍선 · POS 레일 · 하단 버튼 · 카운터 라벨 · 배달 픽업 카드 ·
-     날아가는 투사체 · 튜토리얼/조작법까지 100% 똑같이 생긴 아이콘.
+     날아가는 음료 아이콘 · 튜토리얼/조작법까지 100% 똑같이 생긴 아이콘.
    viewBox 0 0 64 64 · 잉크 외곽선 #3A312A · 플랫 셀 셰이딩.
    ===================================================================== */
 
@@ -3735,6 +3745,81 @@ function menuWordHtml(id, size) {
   const art = MENU_ICONS[id];
   if (!art) return '';
   return `<span class="mword">${menuIconSvg(id, size || 18)}<b>${art.name}</b></span>`;
+}
+
+/* v5.6 — 상점 설비 전용 C+ 인라인 SVG 아이콘
+   · 차콜 브라운 #3A312A 굵은 잉크 외곽선 + 크림/실버 바디 (v5.5 C+ 캐릭터 화풍과 동일)
+   · machine       = 에스프레소 머신 (브러시드 크림/실버 바디 · 포타필터 손잡이 · 추출구 · 컵으로 떨어지는 샷 · 스팀 노즐 · 압력계)
+   · dream_machine = 이탈리아 하이엔드 머신 (크롬 + 골드 트림 · 3그룹 머신)
+   · pos           = 고급 POS 레일 (포스 모니터 + 카드 단말기 + 영수증)
+   ※ 이모지 필드(icon)는 하위 호환용으로 남겨 두고, 화면에는 이 SVG를 우선 표시한다. */
+const SHOP_SVG = {
+  machine: `<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g stroke="#3A312A" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M47 24 L52.5 41.5" fill="none" stroke-width="5.2"/>
+    <path d="M47 24 L52.5 41.5" fill="none" stroke="#D8D0BF" stroke-width="2.2"/>
+    <circle cx="52.8" cy="42.2" r="1.7" fill="#3A312A"/>
+    <path d="M56.2 45.6 q2.6 -2.1 0 -4.6" fill="none" stroke-width="1.8"/>
+    <path d="M58.4 50.4 q2.6 -2.1 0 -4.6" fill="none" stroke-width="1.8"/>
+    <rect x="6" y="6" width="42" height="32" rx="5.5" fill="#F4E9D2" stroke-width="3"/>
+    <rect x="10" y="10" width="34" height="10" rx="2.6" fill="#DAD2C0" stroke-width="2"/>
+    <path d="M13.5 13.4 H40.5" fill="none" stroke="#B9B09C" stroke-width="1.1"/>
+    <path d="M13.5 16.6 H40.5" fill="none" stroke="#B9B09C" stroke-width="1.1"/>
+    <circle cx="12.6" cy="27" r="1.8" fill="#E2574C" stroke-width="1.4"/>
+    <circle cx="38.4" cy="26.4" r="5.3" fill="#FFFDF4" stroke-width="2.2"/>
+    <path d="M38.4 26.4 L40.8 23.2" fill="none" stroke="#B03A2E" stroke-width="1.8"/>
+    <circle cx="38.4" cy="26.4" r="1.1" fill="#3A312A" stroke="none"/>
+    <rect x="17" y="38" width="14" height="4.2" rx="1.2" fill="#9A9182" stroke-width="2"/>
+    <path d="M32 44.4 L47 48.4" fill="none" stroke-width="6.4"/>
+    <path d="M32 44.4 L47 48.4" fill="none" stroke="#8B5A33" stroke-width="3.2"/>
+    <path d="M15.5 42 H32.5 L30.6 47 H17.4 Z" fill="#BDB4A4" stroke-width="2.1"/>
+    <path d="M21 47 V53" fill="none" stroke="#6E3B1C" stroke-width="2.2"/>
+    <path d="M27 47 V53" fill="none" stroke="#6E3B1C" stroke-width="2.2"/>
+    <path d="M17.5 52.4 H31 L29.4 57.6 Q29.2 58.4 28.3 58.4 H20.2 Q19.3 58.4 19.1 57.6 Z" fill="#FFFDF6" stroke-width="2.3"/>
+    <ellipse cx="24.2" cy="52.9" rx="5.4" ry="1.5" fill="#8B4A22" stroke-width="1.6"/>
+    <path d="M31 54 q3.6 -.3 3.4 2.2 q-.2 2 -3.4 2" fill="none" stroke-width="2.1"/>
+    <rect x="4" y="58.6" width="46" height="4.4" rx="2.2" fill="#C8BFAC" stroke-width="2.4"/>
+  </g></svg>`,
+  dream_machine: `<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g stroke="#3A312A" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M6 8 L2.5 2.6 M6 8 L10.5 3.2 M58 8 L61.5 2.6 M58 8 L53.5 3.2" fill="none" stroke="#F2C14E" stroke-width="2.2"/>
+    <path d="M58 21 L61 38.6" fill="none" stroke-width="4.8"/>
+    <path d="M58 21 L61 38.6" fill="none" stroke="#E9E6DF" stroke-width="2"/>
+    <rect x="5" y="7" width="54" height="29" rx="5" fill="#E9E6DF" stroke-width="3"/>
+    <rect x="8" y="10" width="48" height="6.4" rx="2.2" fill="#F2C14E" stroke-width="2"/>
+    <circle cx="32" cy="25.4" r="5" fill="#FFFDF4" stroke-width="2"/>
+    <path d="M32 25.4 L34.2 22.4" fill="none" stroke="#B03A2E" stroke-width="1.7"/>
+    <circle cx="32" cy="25.4" r="1" fill="#3A312A" stroke="none"/>
+    <rect x="10.5" y="36" width="10" height="3.6" rx="1" fill="#B9B3A6" stroke-width="1.8"/>
+    <rect x="27" y="36" width="10" height="3.6" rx="1" fill="#B9B3A6" stroke-width="1.8"/>
+    <rect x="43.5" y="36" width="10" height="3.6" rx="1" fill="#B9B3A6" stroke-width="1.8"/>
+    <path d="M10 44.5 H21 M26.5 44.5 H37.5 M43 44.5 H54" fill="none" stroke-width="4.6"/>
+    <path d="M10 44.5 H21 M26.5 44.5 H37.5 M43 44.5 H54" fill="none" stroke="#C8952A" stroke-width="2.2"/>
+    <path d="M11.6 42 H19.4 L18.4 46.4 H12.6 Z M28.1 42 H35.9 L34.9 46.4 H29.1 Z M44.6 42 H52.4 L51.4 46.4 H45.6 Z" fill="#FFFDF6" stroke-width="1.8"/>
+    <path d="M13.6 46.6 V51.6 M17.4 46.6 V51.6 M30.1 46.6 V51.6 M33.9 46.6 V51.6 M46.6 46.6 V51.6 M50.4 46.6 V51.6" fill="none" stroke="#6E3B1C" stroke-width="1.8"/>
+    <path d="M12.4 51.2 H18.6 L17.8 56 Q17.6 56.8 16.6 56.8 H14.4 Q13.4 56.8 13.2 56 Z M28.9 51.2 H35.1 L34.3 56 Q34.1 56.8 33.1 56.8 H30.9 Q29.9 56.8 29.7 56 Z M45.4 51.2 H51.6 L50.8 56 Q50.6 56.8 49.6 56.8 H47.4 Q46.4 56.8 46.2 56 Z" fill="#FFFDF6" stroke-width="1.9"/>
+    <rect x="3.4" y="57.6" width="50" height="4.4" rx="2.2" fill="#D9D4C8" stroke-width="2.2"/>
+    <path d="M56.4 40.2 q2.4 -1.9 0 -4.2 M58.6 44.6 q2.4 -1.9 0 -4.2" fill="none" stroke-width="1.7"/>
+  </g></svg>`,
+  pos: `<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g stroke="#3A312A" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M47.5 22 V14.6 Q47.5 13.4 48.7 13.4 H56.3 Q57.5 13.4 57.5 14.6 V22" fill="#FFFDF4" stroke-width="2.2"/>
+    <path d="M50 17 H55 M50 19.4 H54" fill="none" stroke-width="1.4"/>
+    <rect x="6" y="9" width="36" height="28" rx="4" fill="#F4E9D2" stroke-width="3"/>
+    <rect x="10" y="13" width="28" height="20" rx="2.2" fill="#D6ECF7" stroke-width="2"/>
+    <rect x="12.6" y="15.8" width="22.8" height="4.2" rx="1.4" fill="#FFD34D" stroke-width="1.5"/>
+    <path d="M14 24 H30 M14 27.4 H26" fill="none" stroke="#3A312A" stroke-width="1.7"/>
+    <rect x="20.5" y="37" width="7" height="6.4" fill="#D9D1BF" stroke-width="2"/>
+    <rect x="14" y="43.4" width="20" height="4.2" rx="1.8" fill="#D9D1BF" stroke-width="2.2"/>
+    <rect x="43" y="22" width="16" height="34" rx="3.4" fill="#EDE3CC" stroke-width="2.8"/>
+    <rect x="46" y="26" width="10" height="7.4" rx="1.4" fill="#CFEBD8" stroke-width="1.7"/>
+    <path d="M48 33.4 H54" fill="none" stroke="#1E7A58" stroke-width="1.5"/>
+    <circle cx="47.6" cy="38.4" r="1.25" fill="#3A312A" stroke="none"/><circle cx="51" cy="38.4" r="1.25" fill="#3A312A" stroke="none"/><circle cx="54.4" cy="38.4" r="1.25" fill="#3A312A" stroke="none"/>
+    <circle cx="47.6" cy="42.4" r="1.25" fill="#3A312A" stroke="none"/><circle cx="51" cy="42.4" r="1.25" fill="#3A312A" stroke="none"/><circle cx="54.4" cy="42.4" r="1.25" fill="#3A312A" stroke="none"/>
+    <circle cx="47.6" cy="46.4" r="1.25" fill="#3A312A" stroke="none"/><circle cx="51" cy="46.4" r="1.25" fill="#3A312A" stroke="none"/><circle cx="54.4" cy="46.4" r="1.25" fill="#3A312A" stroke="none"/>
+    <rect x="47" y="50.2" width="8" height="3" rx="1.2" fill="#F2C14E" stroke-width="1.5"/>
+  </g></svg>`,
+};
+function shopIconHtml(id, emoji) {
+  const svg = SHOP_SVG[id];
+  return svg ? `<span class="shop-ico-svg" data-ico="${id}">${svg}</span>` : emoji;
 }
 
 'use strict';
@@ -4057,7 +4142,7 @@ const Sound = (() => {
 'use strict';
 /* =====================================================================
    사장님 살아남기 v4.0 — 시뮬레이션 엔진
-   동시 웨이브 순서 타격(Wave Order Rush) · 테이블 2→3→4 확장 · 즉발 투사체 서빙 · 매출 단일 게이지
+   동시 웨이브 순서 타격(Wave Order Rush) · 테이블 2→3→4 확장 · 즉발 서빙 · 매출 단일 게이지
    주문 서빙 100% 사장님 전담 (직원 가로채기 OFF) · 알바/정직원 = 청소·진상·고지서 + 사장님 속도 버프
    POS 주문표 레일(FIFO) · 진상의 순서 교란 · 채용 게이지
    ===================================================================== */
@@ -4255,7 +4340,7 @@ function newGameState(stageIdx, demo) {
     comboFx: null, comboFxSeq: 0, comboGlowT: 0,
     wrongTaps: 0, wrongPulse: 0, lastTapMenu: null,
     orderSeqNext: 0, orderCombo: 0, bestOrderCombo: 0, noSeatAt: -99, waveWaitAt: -99,
-    /* v4.0 — 즉발 투사체 · 동시 웨이브 · 퍼펙트 · 진상 순서 교란 */
+    /* v4.0 — 즉발 서빙 · 동시 웨이브 · 퍼펙트 · 진상 순서 교란 */
     projectiles: [],
     wave: { active: false, id: 0, nextAt: 1.3, members: [], total: 0, done: 0, served: 0, lost: 0, mistakes: 0, revealIdx: 0, revealT: 0, bornT: 0, firstRevealAt: -1, fade: false, fadeK: 0 },
     waveSeq: 0, waveCount: 0, wavePerfectCount: 0, perfectPopSeq: 0, lastPerfectBonus: 0,
@@ -5098,7 +5183,7 @@ function tapMenu(menu) {
   }
   if (head.menu !== menu) return wrongOrderTap(menu, head, inTut);
 
-  // ---- 정답! 즉발 투사체 서빙 (사장님이 걸어가는 대기 시간 0!) ----
+  // ---- 정답! 즉발 서빙 (사장님이 걸어가는 대기 시간 0!) ----
   if (!inTut) G.stats.tapsOk = (G.stats.tapsOk || 0) + 1;
   G.orderCombo = Math.min(20, G.orderCombo + 1);
   if (G.orderCombo > G.bestOrderCombo) G.bestOrderCombo = G.orderCombo;
@@ -5165,7 +5250,7 @@ function wrongOrderTap(menu, head, inTut) {
   return { ok: false, reason: 'order', headMenu: head.menu, lost: amt };
 }
 
-/* ---------- 즉발 투사체 (카운터 → 손님/배달대, 0.18초 포물선 · 팡!) ---------- */
+/* ---------- 즉발 서빙 (카운터 → 손님/배달대, 0.18초 포물선 · 팡!) ---------- */
 function launchProjectile(menu, kind, cid, mul, ocombo, save) {
   const st = WORLD.stations[menu] || WORLD.stations.aia;
   const [sx, sy] = R.iso(st.spot.u, st.spot.v);
@@ -6271,9 +6356,9 @@ function leaveVillain(v) {
      · 3월 foodie    — 30초 버티기 + 🔴 REC 켜질 때만 스와이프(탭 3번 보조) 반격 · 분노 게이지 100% 미만
      · 4월 franchise — 전단지 정리(계속 새로 붙음 · 동시 최대 3장) + 단골 주문 4잔 동시 달성
      · 6월 hygiene   — 32초 위생 점수 유지 (얼룩 닦기 + 더러운 테이블 3초 이상 방치 금지)
-     · 8월 labor     — 정상 ✓ / 누락·오류 ✗ 서류 6장 정확 분류 (오판 3회면 실패)
-     · 10월 lease    — 독소조항 20종 + 정상 조항 10종 혼합 → 독소 X 5개 이상 차단 (오판 3회면 실패)
-     · 12월 tax      — 정상/허위 증빙 8건 정확 분류 + 연말 주문 4잔 (오판 3회면 실패)
+     · 8월 labor     — 착한 사장님 ⭕ 괜찮아! / 나쁜 사장님 ❌ 안 돼! 6장 고르기 (3번 틀리면 실패)
+     · 10월 lease    — 독소조항 20종(❌) + 괜찮은 약속 10종(⭕) 혼합 → 독소 5개 이상 차단 (3번 틀리면 실패)
+     · 12월 tax      — 진짜 영수증 ⭕ / 가짜 영수증 ❌ 8장 + 연말 주문 4잔 (3번 틀리면 실패)
    조작: 스와이프/드래그가 주, 짧은 탭(아래 버튼)은 보조.
    보스 판정은 '더러운 테이블 터치'를 절대 가로채지 않는다.
    ===================================================================== */
@@ -6310,7 +6395,8 @@ function bossH() {
 function bossHudRect() { return { x: 8, y: 158, w: 374, h: 46 }; }
 /* 판단형 카드(서류·조항·증빙) 중심 y — HUD 아래·버튼 위 */
 function bossCardY() { return Math.max(262, Math.round(bossH() * 0.5)); }
-/* 아래 ✓/✗ 버튼 (스와이프 보조) */
+/* 아래 ⭕ 괜찮아! / ❌ 안 돼! 버튼 (스와이프 보조) — v5.6 어린이 초직관 라벨 단일 원본 */
+const BOSS_JUDGE_BTN = { left: '❌ 안 돼!', right: '⭕ 괜찮아!' };
 function bossBtnY() { return Math.round(bossH() - 76); }
 function bossBtnRects() {
   const y = bossBtnY();
@@ -6442,7 +6528,7 @@ function buildBossDeck(pool) {
   }
   return out;
 }
-/* 10월 — 독소조항 20종(ok:false) + 정상 조항 10종(ok:true) */
+/* 10월 — 독소조항 20종(ok:false) + 괜찮은 약속 10종(ok:true) */
 function leasePool() {
   return LEASE_CLAUSES.map((text) => ({ text, ok: false })).concat(LEASE_FAIR_CLAUSES.map((text) => ({ text, ok: true })));
 }
@@ -6641,7 +6727,7 @@ function bossJudge(b, guessOk) {
     if (correct) {
       b.okN = (b.okN || 0) + 1; b.prog = b.okN; b.okFx = 0.3; b.lockT = 0.2; b.card = null;
       Sound.sfx.save(); sparks(195, cy - 30, '#8FE06A', 12);
-      addFloatS(195, cy + 72, '✓ 정확! ' + (c.ok ? '정상 ✓ 제출' : '위반 ✗ 보완') + ' ' + b.okN + '/' + b.need, '#B6F07A', 15, 1.15);
+      addFloatS(195, cy + 72, (c.ok ? '⭕ 괜찮아! 정답 ' : '❌ 안 돼! 정답 ') + b.okN + '/' + b.need, '#B6F07A', 15, 1.15);
       if (b.okN >= b.need) { bossSuccess('labor', v); return true; }
       nextBossCard(b); return true;
     }
@@ -6649,33 +6735,33 @@ function bossJudge(b, guessOk) {
     cashLoss(0.012, 'villain', 'villain_boss', true);
     G.lossPulse = 0.3; G.shake = Math.max(G.shake, 7); G.redFlash = Math.max(G.redFlash, 0.3);
     Sound.sfx.wrongOrder(); Sound.sfx.buzz();
-    addFloatS(195, cy + 72, '❌ 오판! ' + (c.ok ? '정상 서류를 거부' : '위반 서류를 제출') + ' (' + b.wrong + '/' + maxW + ')', '#FF8A8A', 15.5, 1.25);
-    addToastStage('삐빅! ' + c.icon + ' ' + c.title + ' · ' + c.state + ' — 오판 ' + b.wrong + '/' + maxW + '!');
+    addFloatS(195, cy + 72, '❌ 틀림! 이건 ' + (c.ok ? '⭕ 괜찮아!' : '❌ 안 돼!') + ' (' + b.wrong + '/' + maxW + ')', '#FF8A8A', 15.5, 1.25);
+    addToastStage('삐빅! ' + cardLabel(c) + ' — 이건 ' + (c.ok ? '⭕ 괜찮아!' : '❌ 안 돼!') + ' · 틀림 ' + b.wrong + '/' + maxW + '!');
     if (b.wrong >= maxW) { bossFail('labor', 'misjudge', v); return true; }
     nextBossCard(b); return true;
   }
   if (b.sub === 'lease') {
-    if (c.ok) {   // 정상(공정) 조항
+    if (c.ok) {   // 괜찮은 약속(공정 조항)
       if (guessOk) {
         b.fairPassed = (b.fairPassed || 0) + 1; b.okFx = 0.26; b.lockT = 0.18; b.card = null;
         Sound.sfx.tap();
-        addFloatS(195, cy + 72, '✓ 정상 조항 통과!', '#B6F07A', 15, 1.0);
+        addFloatS(195, cy + 72, '⭕ 괜찮아! 좋은 약속 통과', '#B6F07A', 15, 1.0);
         nextBossCard(b); return true;
       }
       b.wrong = (b.wrong || 0) + 1; b.badFx = 0.32; b.lockT = 0.2; b.card = null;
       cashLoss(0.015, 'villain', 'villain_boss', true);
       G.lossPulse = 0.3; G.shake = Math.max(G.shake, 7); G.redFlash = Math.max(G.redFlash, 0.3);
       Sound.sfx.wrongOrder(); Sound.sfx.buzz();
-      addFloatS(195, cy + 72, '❌ 정상 조항 거부! 오판 ' + b.wrong + '/' + maxW, '#FF8A8A', 16, 1.3);
-      addToastStage('삐빅! 정상 조항을 X로 지웠다 — "' + c.text + '" · 오판 ' + b.wrong + '/' + maxW);
+      addFloatS(195, cy + 72, '❌ 틀림! 이건 괜찮은 약속 (' + b.wrong + '/' + maxW + ')', '#FF8A8A', 16, 1.3);
+      addToastStage('삐빅! 괜찮은 약속을 ❌ 눌렀다 — "' + c.text + '" · 틀림 ' + b.wrong + '/' + maxW);
       if (b.wrong >= maxW) { bossFail('lease', 'misjudge', v); return true; }
       nextBossCard(b); return true;
     }
-    if (!guessOk) {   // 독소조항 X → 무효!
+    if (!guessOk) {   // 독소조항 ❌ 안 돼! → 무효!
       b.crossed = (b.crossed || 0) + 1; b.prog = b.crossed; b.xFx = 0.36; b.lockT = 0.18; b.card = null;
       Sound.sfx.save(); Sound.sfx.tap(); G.shake = Math.max(G.shake, 4);
       sparks(195, cy - 24, '#FFE878', 12);
-      addFloatS(195, cy + 72, '❌ 독소조항 무효! ' + b.crossed + '/' + b.need, '#FFE878', 16, 1.2);
+      addFloatS(195, cy + 72, '❌ 안 돼! 독소조항 차단! ' + b.crossed + '/' + b.need, '#FFE878', 16, 1.2);
       if (b.crossed >= b.need) { bossSuccess('lease', v); return true; }
       nextBossCard(b); return true;
     }
@@ -6683,8 +6769,8 @@ function bossJudge(b, guessOk) {
     cashLoss(0.02, 'villain', 'villain_boss', true);
     G.lossPulse = 0.3; G.shake = Math.max(G.shake, 7); G.redFlash = Math.max(G.redFlash, 0.3);
     Sound.sfx.wrongOrder(); Sound.sfx.buzz();
-    addFloatS(195, cy + 72, '❌ 독소조항을 통과?! 오판 ' + b.wrong + '/' + maxW, '#FF8A8A', 16, 1.3);
-    addToastStage('삐빅! 독소조항을 ✓ 통과시켰다 — "' + c.text + '" · 오판 ' + b.wrong + '/' + maxW);
+    addFloatS(195, cy + 72, '❌ 틀림! 이건 독소조항 (' + b.wrong + '/' + maxW + ')', '#FF8A8A', 16, 1.3);
+    addToastStage('삐빅! 독소조항을 ⭕ 괜찮아!로 통과시켰다 — "' + c.text + '" · 틀림 ' + b.wrong + '/' + maxW);
     if (b.wrong >= maxW) { bossFail('lease', 'misjudge', v); return true; }
     nextBossCard(b); return true;
   }
@@ -6692,7 +6778,7 @@ function bossJudge(b, guessOk) {
     if (correct) {
       b.okN = (b.okN || 0) + 1; b.prog = b.okN; b.okFx = 0.3; b.lockT = 0.2; b.card = null;
       Sound.sfx.save(); Sound.sfx.coin(); sparks(195, cy - 30, '#8FE06A', 12);
-      addFloatS(195, cy + 72, '✅ ' + (c.ok ? '정상 증빙' : '허위·누락 보정') + ' ' + b.okN + '/' + b.need, '#B6F07A', 15, 1.15);
+      addFloatS(195, cy + 72, (c.ok ? '⭕ 괜찮아! 정답 ' : '❌ 안 돼! 정답 ') + b.okN + '/' + b.need, '#B6F07A', 15, 1.15);
       if (taxClearCheck(b)) return true;
       nextBossCard(b); return true;
     }
@@ -6700,12 +6786,18 @@ function bossJudge(b, guessOk) {
     cashLoss(0.015, 'villain', 'villain_boss', true);
     G.lossPulse = 0.3; G.shake = Math.max(G.shake, 7); G.redFlash = Math.max(G.redFlash, 0.3);
     Sound.sfx.wrongOrder(); Sound.sfx.buzz();
-    addFloatS(195, cy + 72, '❌ 오판! ' + (c.ok ? '정상 증빙을 보정' : '허위 증빙을 제출') + ' (' + b.wrong + '/' + maxW + ')', '#FF8A8A', 15.5, 1.25);
-    addToastStage('삐빅! ' + c.icon + ' ' + c.title + ' · ' + c.state + ' — 오판 ' + b.wrong + '/' + maxW + '!');
+    addFloatS(195, cy + 72, '❌ 틀림! 이건 ' + (c.ok ? '⭕ 괜찮아!' : '❌ 안 돼!') + ' (' + b.wrong + '/' + maxW + ')', '#FF8A8A', 15.5, 1.25);
+    addToastStage('삐빅! ' + cardLabel(c) + ' — 이건 ' + (c.ok ? '⭕ 괜찮아!' : '❌ 안 돼!') + ' · 틀림 ' + b.wrong + '/' + maxW + '!');
     if (b.wrong >= maxW) { bossFail('tax', 'misjudge', v); return true; }
     nextBossCard(b); return true;
   }
   return false;
+}
+/* v5.6 — 판단형 카드 한 줄 표시 (LABOR_CARDS·TAX_EVIDENCE 는 title 하나, LEASE 는 text) */
+function cardLabel(c) {
+  if (!c) return '';
+  const main = c.title || c.text || '';
+  return ((c.icon ? c.icon + ' ' : '') + main + (c.state ? ' · ' + c.state : '')).trim();
 }
 
 function updateLease(b, dt, v) {
@@ -6720,19 +6812,19 @@ function updateLease(b, dt, v) {
     const c = b.card;
     const cy = bossCardY();
     if (!c) { nextBossCard(b); return; }
-    if (c.ok) {   // 정상 조항은 시간이 지나면 자동 통과 (무해)
+    if (c.ok) {   // 괜찮은 약속(공정 조항)은 시간이 지나면 자동 통과 (무해)
       b.fairPassed = (b.fairPassed || 0) + 1; b.card = null;
-      addFloatS(195, cy + 72, '✓ 정상 조항 자동 통과', '#B6F07A', 14.5, 1.0);
+      addFloatS(195, cy + 72, '⭕ 괜찮은 약속 자동 통과', '#B6F07A', 14.5, 1.0);
       nextBossCard(b); return;
     }
-    // 독소조항을 7초 안에 X 긋지 못하면 강제 서명 = 오판
+    // 독소조항을 7초 안에 ❌ 안 돼! 하지 못하면 강제 서명 = 틀림
     b.wrong = (b.wrong || 0) + 1; b.badFx = 0.34; b.card = null; b.lockT = 0.25;
     cashLoss(0.03, 'villain', 'villain_boss', true);
     G.lossPulse = 0.35; G.shake = Math.max(G.shake, 9); G.redFlash = Math.max(G.redFlash, 0.3);
     Sound.sfx.bad();
     addBanner('✍️ 독소조항 강제 서명! "' + c.text + '" (-3%)', 'alert', 2.0);
-    addFloatS(195, cy + 72, '✍️ 강제 서명! 오판 ' + b.wrong + '/' + (b.def.maxWrong || 3), '#FF8A8A', 16, 1.35);
-    addToastStage('✍️ 7초를 넘겨 독소조항에 강제 서명! -3% · 오판 ' + b.wrong + '/' + (b.def.maxWrong || 3));
+    addFloatS(195, cy + 72, '✍️ 강제 서명! 틀림 ' + b.wrong + '/' + (b.def.maxWrong || 3), '#FF8A8A', 16, 1.35);
+    addToastStage('✍️ 7초를 넘겨 독소조항에 강제 서명! -3% · 틀림 ' + b.wrong + '/' + (b.def.maxWrong || 3));
     if (b.wrong >= (b.def.maxWrong || 3)) { bossFail('lease', 'misjudge', v); return; }
     nextBossCard(b);
   }
@@ -6826,10 +6918,10 @@ function bossFail(sub, reason, v) {
   if (sub === 'hygiene') { badReview('clean_hygiene', TUNE.badReviewLoss, 195, 220); G.stampKind = 'fine'; G.stampT = 1.2; msg = (reason === 'trust' ? '🚨 위생 점수 0! 위생 지적! 과태료 -' : '🚨 위생 지적! 과태료 -') + fmtMan1(Math.round(G.goal * frac)); }
   else if (sub === 'foodie') { for (let i = 0; i < 3; i++) badReview('random_rage', TUNE.badReviewLoss, 195, 220 + i * 10); msg = '💀 악플 분노 100%! 먹튀단 폭로! 악플 폭탄 · 매출 -' + Math.round(frac * 100) + '%'; }
   else if (sub === 'franchise') { let n = 0; for (const c of G.customers) { if (c.state === 'waiting' && n < 2) { walkout(c); n++; } } msg = (reason === 'order' ? '🏪 단골 주문 부족! ' : '🏪 전단지 정리 실패! ') + '프랜차이즈에 단골 이탈! 손님 2명 이탈 · 매출 -' + Math.round(frac * 100) + '%'; }
-  else if (sub === 'labor') { badReview('villain_boss', TUNE.badReviewLoss, 195, 220); msg = (reason === 'misjudge' ? '📋 오판 3회! ' : '📋 서류 미완! ') + '근로감독 시정명령! 과태료 -' + fmtMan1(Math.round(G.goal * frac)); }
-  else if (sub === 'lease') { badReview('villain_boss', TUNE.badReviewLoss, 195, 220); msg = (reason === 'misjudge' ? '🏢 오판 3회! ' : '🏢 시간 초과! ') + '독소조항 강제 서명! 월세 인상 -' + Math.round(frac * 100) + '%'; }
+  else if (sub === 'labor') { badReview('villain_boss', TUNE.badReviewLoss, 195, 220); msg = (reason === 'misjudge' ? '📋 틀림 3번! ' : '📋 서류 미완! ') + '근로감독 과태료! 매출 -' + fmtMan1(Math.round(G.goal * frac)); }
+  else if (sub === 'lease') { badReview('villain_boss', TUNE.badReviewLoss, 195, 220); msg = (reason === 'misjudge' ? '🏢 틀림 3번! ' : '🏢 시간 초과! ') + '독소조항 강제 서명! 월세 인상 -' + Math.round(frac * 100) + '%'; }
   else if (sub === 'booked') { let n = 0; for (const c of G.customers) { if (c.state === 'waiting' && n < 3) { walkout(c); n++; } } badReview('wait_service', TUNE.badReviewLoss, 195, 220); msg = '🍂 가을 단체주문 미달! 손님 이탈 · 매출 -' + Math.round(frac * 100) + '%'; }
-  else if (sub === 'tax') { for (let i = 0; i < 2; i++) badReview('tax_bill', TUNE.badReviewLoss, 195, 220 + i * 10); msg = (reason === 'misjudge' ? '🧾 오판 3회! ' : reason === 'order' ? '🧾 연말 주문 미달! ' : '🧾 증빙 미완! ') + '세무조사 추징금! 매출 -' + Math.round(frac * 100) + '%'; }
+  else if (sub === 'tax') { for (let i = 0; i < 2; i++) badReview('tax_bill', TUNE.badReviewLoss, 195, 220 + i * 10); msg = (reason === 'misjudge' ? '🧾 틀림 3번! ' : reason === 'order' ? '🧾 연말 주문 미달! ' : '🧾 영수증 미완! ') + '세무조사 추징금! 매출 -' + Math.round(frac * 100) + '%'; }
   G.bossLast = { sub, result: 'fail', name: def.name, bonus: 0, loss: Math.round(G.goal * frac), reason };
   addBanner(msg, 'alert', 2.8);
   addToastStage(msg);
@@ -6896,7 +6988,7 @@ function bossPointerDown(x, y) {
   const b = G && G.boss;
   if (!G || G.state !== 'playing' || !b || b.phase !== 'active') return false;
   if (tableTapHitAt(x, y) >= 0) return false;
-  if (bossButtonHit(b, x, y)) return true;   // 아래 ✓/✗ 버튼 — pointerup의 bossPointerTap 에서 분류
+  if (bossButtonHit(b, x, y)) return true;   // 아래 ⭕/❌ 버튼 — pointerup의 bossPointerTap 에서 분류
   const hit = bossHitItem(x, y);
   if (!hit) return false;
   const it = hit.item;
@@ -7002,7 +7094,7 @@ function bossPointerTap(x, y) {
     return true;
   }
   if (b.sub === 'labor' || b.sub === 'lease' || b.sub === 'tax') {
-    addFloatS(195, bossCardY() + 72, '👆 좌우 스와이프 또는 아래 ✓/✗ 버튼!', '#FFE878', 13, 0.9);
+    addFloatS(195, bossCardY() + 72, '👆 좌우 스와이프 또는 아래 ⭕/❌ 버튼!', '#FFE878', 13, 0.9);
     return true;
   }
   return false;
@@ -7171,15 +7263,15 @@ const CRISIS_KINDS = [
   { kind: 'council', icon: '🚔', name: '단속', cls: 'council' },
   { kind: 'kid', icon: '🏃', name: '꼬마', cls: 'kid' },
 ];
-/* v5.2 — 위기 바 보스 칩 문구: 보스별 핵심 상태(분노/전단지·주문/위생/정확·오판/독소/증빙) */
+/* v5.2 — 위기 바 보스 칩 문구: 보스별 핵심 상태(분노/전단지·주문/위생/맞힘·틀림/독소/영수증) */
 function bossChipText(b) {
   if (!b) return '';
   if (b.sub === 'foodie') return (b.rec ? '🔴REC!' : 'REC대기') + ' 분노 ' + Math.round(b.rage || 0) + '%';
   if (b.sub === 'franchise') return '전단지 ' + Math.min(b.need, b.peeled || 0) + '/' + b.need + '·주문 ' + Math.min(b.orderNeed || 4, b.served || 0) + '/' + (b.orderNeed || 4);
   if (b.sub === 'hygiene') return '위생 ' + Math.round(b.trust == null ? 100 : b.trust) + '%';
-  if (b.sub === 'labor') return '정확 ' + (b.okN || 0) + '/' + b.need + '·오판 ' + (b.wrong || 0) + '/' + (b.def.maxWrong || 3);
-  if (b.sub === 'lease') return '독소 ' + (b.crossed || 0) + '/' + b.need + '·오판 ' + (b.wrong || 0) + '/' + (b.def.maxWrong || 3);
-  if (b.sub === 'tax') return '증빙 ' + (b.okN || 0) + '/' + b.need + '·주문 ' + Math.min(b.orderNeed || 4, b.served || 0) + '/' + (b.orderNeed || 4);
+  if (b.sub === 'labor') return '맞힘 ' + (b.okN || 0) + '/' + b.need + '·틀림 ' + (b.wrong || 0) + '/' + (b.def.maxWrong || 3);
+  if (b.sub === 'lease') return '독소 ' + (b.crossed || 0) + '/' + b.need + '·틀림 ' + (b.wrong || 0) + '/' + (b.def.maxWrong || 3);
+  if (b.sub === 'tax') return '영수증 ' + (b.okN || 0) + '/' + b.need + '·주문 ' + Math.min(b.orderNeed || 4, b.served || 0) + '/' + (b.orderNeed || 4);
   return (b.prog || 0) + '/' + b.need;
 }
 function crisisRemain(v) {
@@ -8202,6 +8294,8 @@ const Game = {
         rage: Math.round(G.boss.rage || 0), rec: !!G.boss.rec, recT: +(G.boss.recT || 0).toFixed(2), gapT: +(G.boss.gapT || 0).toFixed(2), recTotal: +(G.boss.recTotal || 0).toFixed(2),
         counterN: G.boss.counterN || 0, whiffN: G.boss.whiffN || 0, missN: G.boss.missN || 0, downT: +(G.boss.downT || 0).toFixed(2), whiffLock: +(G.boss.whiffLock || 0).toFixed(2),
         lockT: +(G.boss.lockT || 0).toFixed(2), maxWrong: G.boss.def.maxWrong || 0, bonusMul: G.boss.bonusMul || 1,
+        btnLeft: (G.boss.sub === 'labor' || G.boss.sub === 'lease' || G.boss.sub === 'tax') ? BOSS_JUDGE_BTN.left : '',
+        btnRight: (G.boss.sub === 'labor' || G.boss.sub === 'lease' || G.boss.sub === 'tax') ? BOSS_JUDGE_BTN.right : '',
         card: G.boss.card ? { id: G.boss.card.id, icon: G.boss.card.icon || '', title: G.boss.card.title || '', state: G.boss.card.state || '', text: G.boss.card.text || '', ok: !!G.boss.card.ok } : null,
         deck: G.boss.deck ? { n: G.boss.deck.length, ok: G.boss.deck.filter((x) => x.ok === true).length, bad: G.boss.deck.filter((x) => x.ok !== true).length, idx: G.boss.deckIdx || 0 } : null,
         demand: G.boss.demand ? { key: G.boss.demand.key, text: G.boss.demand.text } : null,
@@ -10801,7 +10895,7 @@ const R = {
     this.drawProjectiles(ctx, g);
   },
 
-  /* ---------- v4.0 발사된 메뉴가 슝! (포물선 투사체) ---------- */
+  /* ---------- v4.0 발사된 메뉴가 슝! (포물선 음료) ---------- */
   drawProjectiles(ctx, g) {
     for (const p of g.projectiles) {
       const t = Math.max(0, Math.min(1, p.t / p.dur));
@@ -12192,21 +12286,21 @@ const R = {
       ctx.textAlign = 'right'; ctx.fillStyle = tr >= 80 ? '#9BE8B8' : '#C9C0B0'; ctx.font = '10px Jua, Pretendard, sans-serif';
       ctx.fillText(tr >= 80 ? '보너스 ×1.5!' : '80%↑ 추가 보너스', x + w - 10, sy);
     } else if (b.sub === 'labor') {
-      this._hudChip(ctx, x + 10, sy, '✓ 정확 ' + (b.okN || 0) + '/' + b.need, (b.okN || 0) >= b.need, 98);
-      this._hudChip(ctx, x + 112, sy, '⚠ 오판 ' + (b.wrong || 0) + '/' + (b.def.maxWrong || 3), false, 92);
+      this._hudChip(ctx, x + 10, sy, '⭕ 맞힘 ' + (b.okN || 0) + '/' + b.need, (b.okN || 0) >= b.need, 98);
+      this._hudChip(ctx, x + 112, sy, '❌ 틀림 ' + (b.wrong || 0) + '/' + (b.def.maxWrong || 3), false, 92);
       ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#C9C0B0'; ctx.font = '10px Jua, Pretendard, sans-serif';
-      ctx.fillText('오판 3회면 시정명령!', x + w - 10, sy);
+      ctx.fillText('3번 틀리면 과태료!', x + w - 10, sy);
     } else if (b.sub === 'lease') {
-      this._hudChip(ctx, x + 10, sy, '❌ 독소 ' + (b.crossed || 0) + '/' + b.need, (b.crossed || 0) >= b.need, 94);
-      this._hudChip(ctx, x + 108, sy, '⚠ 오판 ' + (b.wrong || 0) + '/' + (b.def.maxWrong || 3), false, 92);
+      this._hudChip(ctx, x + 10, sy, '❌ 차단 ' + (b.crossed || 0) + '/' + b.need, (b.crossed || 0) >= b.need, 94);
+      this._hudChip(ctx, x + 108, sy, '틀림 ' + (b.wrong || 0) + '/' + (b.def.maxWrong || 3), false, 92);
       ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#C9C0B0'; ctx.font = '10px Jua, Pretendard, sans-serif';
       ctx.fillText('7초 넘으면 강제 서명!', x + w - 10, sy);
     } else if (b.sub === 'tax') {
-      this._hudChip(ctx, x + 10, sy, '🧾 증빙 ' + (b.okN || 0) + '/' + b.need, (b.okN || 0) >= b.need, 92);
+      this._hudChip(ctx, x + 10, sy, '⭕ 맞힘 ' + (b.okN || 0) + '/' + b.need, (b.okN || 0) >= b.need, 92);
       this._hudChip(ctx, x + 106, sy, '☕ 주문 ' + Math.min(b.orderNeed || 4, b.served || 0) + '/' + (b.orderNeed || 4), (b.served || 0) >= (b.orderNeed || 4), 90);
-      this._hudChip(ctx, x + 200, sy, '⚠ 오판 ' + (b.wrong || 0) + '/' + (b.def.maxWrong || 3), false, 86);
+      this._hudChip(ctx, x + 200, sy, '❌ 틀림 ' + (b.wrong || 0) + '/' + (b.def.maxWrong || 3), false, 86);
       ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#C9C0B0'; ctx.font = '10px Jua, Pretendard, sans-serif';
-      ctx.fillText('오판 3=추징금', x + w - 8, sy);
+      ctx.fillText('3번 틀리면 추징금!', x + w - 8, sy);
     } else if (b.sub === 'booked') {
       this._hudChip(ctx, x + 10, sy, '🍂 단체주문 ' + Math.min(b.need, b.prog || 0) + '/' + b.need, (b.prog || 0) >= b.need, 120);
     }
@@ -12357,18 +12451,36 @@ const R = {
     }
   },
 
-  /* ---------- v5.2 판단형 공용 카드 + 아래 ✓/✗ 버튼 ---------- */
+  /* ---------- v5.2 판단형 공용 카드 + 아래 ⭕ 괜찮아! / ❌ 안 돼! 버튼 (v5.6 어린이 초직관)
+     · 글씨 앞 ⭕/❌ 는 플랫폼(안드로이드·iOS 색 이모지)에 상관없이 또렷한 흰색 도형으로 직접 그린다 */
   _bossBtns(ctx, b, leftLabel, rightLabel) {
     const r = bossBtnRects();
-    const one = (q, label, border, bg) => {
+    const one = (q, label, border, bg, isBad) => {
       ctx.fillStyle = 'rgba(20,10,6,.45)'; rr(ctx, q.x + 2, q.y + 3, q.w, q.h, 14); ctx.fill();
       ctx.fillStyle = bg; rr(ctx, q.x, q.y, q.w, q.h, 14); ctx.fill();
-      ctx.strokeStyle = border; ctx.lineWidth = 2.6; rr(ctx, q.x, q.y, q.w, q.h, 14); ctx.stroke();
-      ctx.fillStyle = '#FFFDF4'; ctx.font = '15px Jua, Pretendard, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(label, q.x + q.w / 2, q.y + q.h / 2 + 1);
+      ctx.strokeStyle = border; ctx.lineWidth = 3; rr(ctx, q.x, q.y, q.w, q.h, 14); ctx.stroke();
+      ctx.save();
+      ctx.fillStyle = '#FFFDF4'; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+      ctx.font = '20px Jua, Pretendard, sans-serif';
+      const txt = String(label || '').replace(/^[❌⭕✕✓✗]\s*/, '');
+      const tw = ctx.measureText(txt).width;
+      const symW = 22, gap = 7;
+      const sx = q.x + (q.w - (symW + gap + tw)) / 2;
+      const cy = q.y + q.h / 2;
+      ctx.strokeStyle = '#FFFDF4'; ctx.lineWidth = 4.4; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      if (isBad) {
+        const cx = sx + symW / 2, s = 8.2;
+        ctx.beginPath(); ctx.moveTo(cx - s, cy - s); ctx.lineTo(cx + s, cy + s); ctx.moveTo(cx + s, cy - s); ctx.lineTo(cx - s, cy + s); ctx.stroke();
+      } else {
+        ctx.beginPath(); ctx.arc(sx + symW / 2, cy, 9.4, 0, Math.PI * 2); ctx.stroke();
+      }
+      ctx.fillStyle = '#FFFDF4';
+      ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 2;
+      ctx.fillText(txt, sx + symW + gap, cy + 2);
+      ctx.restore();
     };
-    one(r.left, leftLabel, '#FF5A6A', 'rgba(170,28,44,.94)');
-    one(r.right, rightLabel, '#4BE08E', 'rgba(20,110,72,.94)');
+    one(r.left, leftLabel, '#FF5A6A', 'rgba(196,32,50,.96)', true);
+    one(r.right, rightLabel, '#4BE08E', 'rgba(22,132,84,.96)', false);
   },
   _drawJudgeCard(ctx, b, opt) {
     const x = 195, y = bossCardY();
@@ -12397,12 +12509,21 @@ const R = {
       rr(ctx, x - w / 2 + 16, y + h / 2 - 24, (w - 32) * cf, 7, 3.5); ctx.fill();
       ctx.fillStyle = cf < 0.35 ? '#C42035' : '#6A5640'; ctx.font = '10.5px Jua, Pretendard, sans-serif'; ctx.textAlign = 'center';
       ctx.fillText('⏳ ' + ct.toFixed(1) + '초 남음' + (cf < 0.35 ? ' — 7초 넘기면 서명!' : ''), x, y + h / 2 - 12);
-    } else {
+    } else if (opt.state) {
       ctx.textAlign = 'left';
       ctx.font = '18px Jua, Pretendard, sans-serif'; ctx.fillStyle = '#2A211B';
       ctx.fillText((opt.icon || '') + ' ' + (opt.title || ''), x - w / 2 + 18, y - 8);
       ctx.font = '15px Jua, Pretendard, sans-serif'; ctx.fillStyle = '#5A4A3A';
       ctx.fillText('· ' + (opt.state || ''), x - w / 2 + 44, y + 17);
+    } else {
+      /* v5.6 — 한 줄 초간단 문구: 카드 가운데에 크게 (카드 폭 넘치면 자동 축소) */
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#2A211B';
+      let fs = 20;
+      ctx.font = fs + 'px Jua, Pretendard, sans-serif';
+      const bodyTxt = (opt.icon || '') + ' ' + (opt.title || '');
+      while (fs > 13 && ctx.measureText(bodyTxt).width > w - 30) { fs -= 0.5; ctx.font = fs + 'px Jua, Pretendard, sans-serif'; }
+      ctx.fillText(bodyTxt, x, y + 10);
     }
     /* 결과 플래시 */
     if (b.okFx > 0) { ctx.fillStyle = 'rgba(47,208,122,' + (0.32 * Math.min(1, b.okFx / 0.3)) + ')'; rr(ctx, x - w / 2, y - h / 2, w, h, 14); ctx.fill(); }
@@ -12419,22 +12540,22 @@ const R = {
     this._bossBtns(ctx, b, opt.leftLabel, opt.rightLabel);
   },
 
-  /* 8월 📋 근로감독관 — 정상 ✓ / 누락·오류 ✗ 6장 분류 */
+  /* 8월 📋 근로감독관 — 착한 사장님 ⭕ 괜찮아! / 나쁜 사장님 ❌ 안 돼! 6장 고르기 */
   drawLaborTask(ctx, b) {
     const c = b.card;
     this._drawJudgeCard(ctx, b, {
-      header: '📋 근로감독관 제출 서류', chip: '정확 ' + (b.okN || 0) + '/' + b.need,
-      icon: c ? c.icon : '', title: c ? c.title : '', state: c ? c.state : '',
-      leftLabel: '✕ 위반 (보완)', rightLabel: '✓ 정상 (제출)',
+      header: '📋 근로감독관 검사', chip: '맞힘 ' + (b.okN || 0) + '/' + b.need,
+      icon: c ? c.icon : '', title: c ? c.title : '', state: c ? (c.state || '') : '',
+      leftLabel: BOSS_JUDGE_BTN.left, rightLabel: BOSS_JUDGE_BTN.right,
     });
   },
-  /* 10월 🏢 건물주 재계약 — 독소조항 20종 + 정상 조항 10종 혼합, 7초 안에 X (스와이프/버튼) */
+  /* 10월 🏢 건물주 재계약 — 독소조항 20종 + 괜찮은 약속 10종, 7초 안에 ❌ 안 돼! (스와이프/버튼) */
   drawLeaseTask(ctx, b) {
     this._drawJudgeCard(ctx, b, {
-      header: '📜 재계약 특약사항', chip: '차단 ' + (b.crossed || 0) + '/' + b.need,
+      header: '📜 건물주 재계약서', chip: '차단 ' + (b.crossed || 0) + '/' + b.need,
       text: b.card ? b.card.text : '',
       timer: { t: b.clauseT || 0, max: b.clauseTMax || 7 },
-      leftLabel: '✕ X 긋기 (무효)', rightLabel: '✓ 통과 (승인)',
+      leftLabel: BOSS_JUDGE_BTN.left, rightLabel: BOSS_JUDGE_BTN.right,
     });
   },
   /* 10월 대체 🍂 가을 단체주문 대란 — 주문 쳐내기 진행 리본 */
@@ -12450,13 +12571,13 @@ const R = {
     ctx.fillText('주문표 순서대로 빠짐없이 쳐내기!', 195, y0 + 29);
     ctx.restore();
   },
-  /* 12월 최종보스 🧾 국세청 세무조사 — 정상 ✓ / 허위·누락 ✗ 8건 + 연말 주문 4잔 */
+  /* 12월 최종보스 🧾 국세청 세무조사 — 진짜 영수증 ⭕ 괜찮아! / 가짜 영수증 ❌ 안 돼! 8장 + 연말 주문 4잔 */
   drawTaxTask(ctx, b) {
     const c = b.card;
     this._drawJudgeCard(ctx, b, {
-      header: '🧾 국세청 제출 증빙', chip: '증빙 ' + (b.okN || 0) + '/' + b.need,
-      icon: c ? c.icon : '', title: c ? c.title : '', state: c ? c.state : '',
-      leftLabel: '✕ 보정·제외', rightLabel: '✓ 제출',
+      header: '🧾 국세청 영수증 검사', chip: '맞힘 ' + (b.okN || 0) + '/' + b.need,
+      icon: c ? c.icon : '', title: c ? c.title : '', state: c ? (c.state || '') : '',
+      leftLabel: BOSS_JUDGE_BTN.left, rightLabel: BOSS_JUDGE_BTN.right,
     });
   },
   /* ---------- 메뉴 아이콘 (v4.1: menu-icons.js 단일 원본 위임) ---------- */
@@ -12964,14 +13085,14 @@ const UI = {
       </div>`;
     }
     if (sub === 'labor' || sub === 'lease' || sub === 'tax') {
-      const bad = sub === 'lease' ? '독소' : sub === 'tax' ? '허위' : '위반';
-      const okW = sub === 'labor' ? '지급함' : '정상';
-      const badW = sub === 'labor' ? '안 줌!' : bad;
+      /* v5.6 — 어린이 초직관: 착한 사장님(⭕ 괜찮아!) → 오른쪽 / 나쁜 사장님·독소조항·가짜 영수증(❌ 안 돼!) → 왼쪽 */
+      const okCap = sub === 'lease' ? '좋은 약속' : sub === 'tax' ? '진짜 영수증' : '착한 사장님';
+      const badCap = sub === 'lease' ? '독소조항' : sub === 'tax' ? '가짜 영수증' : '나쁜 사장님';
       return `<div class="bc-demo demo-class" aria-hidden="true">
-        <span class="bd-zone l">✗</span><span class="bd-zone r">✓</span>
-        <span class="bd-card ok">✅ ${okW}</span><span class="bd-card bad">❌ ${badW}</span>
+        <span class="bd-zone l">❌</span><span class="bd-zone r">⭕</span>
+        <span class="bd-card ok">⭕ 괜찮아</span><span class="bd-card bad">❌ 안 돼</span>
         <span class="bd-finger f-ok">👆</span><span class="bd-finger f-bad">👆</span>
-        <span class="bd-cap">${sub === 'labor' ? '쉬운 말 그대로! 정상 → 오른쪽 ✓ · 위반 → 왼쪽 ✗' : `정상 → 오른쪽 ✓ · ${bad} → 왼쪽 ✗`}</span>
+        <span class="bd-cap">${okCap} → 오른쪽 ⭕ · ${badCap} → 왼쪽 ❌</span>
       </div>`;
     }
     return `<div class="bc-demo demo-booked" aria-hidden="true">
@@ -13016,24 +13137,24 @@ const UI = {
     const i = Math.max(0, Math.min(NIGHT_LINES.length - 1, Number(stageIdx) || 0));
     return NIGHT_LINES[i];
   },
-  /* v5.3 — 🌙 자영업자의 밤 일러스트 6종 (2개월 단위 계절 매칭: 1~2월 기존 · 3~4월 벚꽃 · 5~6월 장마 · 7~8월 폭염 · 9~10월 단풍 · 11~12월 눈) */
+  /* v5.6 — 🌙 자영업자의 밤 일러스트 6종 (2개월 단위 계절 매칭: 1~2월 기존 · 3~4월 벚꽃 · 5~6월 장마 · 7~8월 폭염 · 9~10월 단풍 · 11~12월 눈) — alt도 실제 그림 소품과 100% 일치 */
   _nightArtFor(stageIdx) {
     const arts = [
-      { key: 'janfeb', src: ART_BOSS_NIGHT, alt: '영업을 마친 밤, 밤하늘 창가 카운터에서 컵라면과 어묵탕, 노란 주전자, 캔커피를 앞에 두고 지친 얼굴로 한숨 쉬는 사장님' },
-      { key: 'spring', src: ART_BOSS_NIGHT_SPRING, alt: '벚꽃이 날리는 밤 가게 앞에서 전단지와 영수증 더미를 보며 먼 산을 바라보는 사장님' },
-      { key: 'rain', src: ART_BOSS_NIGHT_RAIN, alt: '장마 비가 쏟아지는 밤 창가에서 고무장갑과 걸레를 들고 비장하게 청소 마무리를 하는 사장님' },
-      { key: 'heat', src: ART_BOSS_NIGHT_HEAT, alt: '폭염 밤, 선풍기와 머리 위 얼음주머니, 미지근한 보리차 앞에서 영혼이 빠져나가는 사장님' },
-      { key: 'autumn', src: ART_BOSS_NIGHT_AUTUMN, alt: '단풍 지는 밤 골목 벤치에 앉아 두꺼운 계약서와 장부를 보며 한숨 쉬는 사장님' },
-      { key: 'winter', src: ART_BOSS_NIGHT_WINTER, alt: '눈 오는 밤 창가에서 영수증 산더미와 계산기 앞에 눈물을 글썽이며 뿌듯해하는 사장님' },
+      { key: 'janfeb', src: ART_BOSS_NIGHT, alt: '영업을 마친 밤, 보름달과 별이 뜬 창가 카운터에서 컵라면과 어묵 꼬치 한 그릇, 노란 주전자, 캔커피, CLOSED 팻말을 앞에 두고 지친 얼굴로 한숨 쉬는 사장님' },
+      { key: 'spring', src: ART_BOSS_NIGHT_SPRING, alt: '벚꽃잎이 날리는 밤 가게 앞에서 영수증 뭉치를 한가득 들고 한숨 쉬는 사장님 — 보름달과 등불, 화분' },
+      { key: 'rain', src: ART_BOSS_NIGHT_RAIN, alt: '장마 비가 쏟아지는 밤 창가에서 고무장갑을 끼고 대걸레와 젖은 걸레, 물 양동이를 들고 청소 마무리를 하는 사장님' },
+      { key: 'heat', src: ART_BOSS_NIGHT_HEAT, alt: '폭염 밤, 이마에 얼음주머니를 얹고 선풍기 바람에 혼이 빠져나가는 사장님 — 카운터엔 보리차 한 병' },
+      { key: 'autumn', src: ART_BOSS_NIGHT_AUTUMN, alt: '단풍 낙엽 지는 밤 가로등 아래 벤치에 앉아 계약서 뭉치와 두꺼운 장부를 보며 한숨 쉬는 사장님' },
+      { key: 'winter', src: ART_BOSS_NIGHT_WINTER, alt: '눈 오는 밤 창가에서 영수증 산더미와 계산기, 김 나는 머그컵 앞에 눈물을 글썽이며 뿌듯해하는 사장님' },
     ];
     const i = Math.max(0, Math.min(11, Number(stageIdx) || 0));
     return arts[Math.floor(i / 2)];
   },
   /* v5.4 — 🌙 자영업자의 밤 희로애락 4무드: 무드별 일러스트(희=joy · 노=anger · 락=fun · 애=계절 6종 유지) */
   _nightMoodArt(mood, stageIdx) {
-    if (mood === 'joy') return { key: 'joy', src: ART_BOSS_NIGHT_JOY, alt: '황금 노을이 쏟아지는 카페에서 두 주먹을 번쩍 들고 환하게 웃는 사장님 — 대박 마감' };
-    if (mood === 'anger') return { key: 'anger', src: ART_BOSS_NIGHT_ANGER, alt: '붉은 번개가 일는 배경에서 머리 위로 김이 활활 오르는 통쾌한 사장님 — 보스 격파' };
-    if (mood === 'fun') return { key: 'fun', src: ART_BOSS_NIGHT_FUN, alt: '아늑한 카페 조명 아래 알바와 하이파이브하며 캔커피로 건배하는 웃음 가득한 사장님' };
+    if (mood === 'joy') return { key: 'joy', src: ART_BOSS_NIGHT_JOY, alt: '황금 노을이 쏟아지는 카페에서 두 주먹을 번쩍 들고 환하게 웃는 사장님 — 카운터엔 영수증 더미와 노란 주전자' };
+    if (mood === 'anger') return { key: 'anger', src: ART_BOSS_NIGHT_ANGER, alt: '붉은 번개와 불꽃이 타오르는 배경에서 머리 위로 김이 활활 오르는 통쾌한 사장님 — 카운터엔 컵라면·어묵 꼬치·노란 주전자' };
+    if (mood === 'fun') return { key: 'fun', src: ART_BOSS_NIGHT_FUN, alt: '전구가 반짝이는 아늑한 카페에서 알바와 하이파이브하며 둘 다 캔커피를 든 웃음 가득한 사장님 — 달빛 아래 어묵 한 그릇' };
     return this._nightArtFor(stageIdx);
   },
   showNightScene(res) {
@@ -13289,8 +13410,9 @@ const UI = {
   recCalloutHtml(res) {
     const rec = recommendFor(res);
     if (!rec) return '';
+    const recIco = rec.iconHtml || rec.icon;
     return `<div class="rec-callout" role="note" data-rec="${rec.id}">
-      <div class="rc-line">💡 다음 판은 <b>${rec.icon} ${rec.name}</b> 챙기면 클리어 훨씬 쉬워요!</div>
+      <div class="rc-line">💡 다음 판은 <b>${recIco} ${rec.name}</b> 챙기면 클리어 훨씬 쉬워요!</div>
       <div class="rc-why">${rec.why}</div>
       <button class="btn small blue rc-btn" data-act="market" data-from="result" data-tab="${rec.tab}" data-item="${rec.id}">🏪 상점에서 보러 가기</button>
     </div>`;
@@ -13862,7 +13984,7 @@ const UI = {
         const effNow = lv > 0 ? shopEffectTxt(it, lv) : '없음';
         const effNext = shopEffectTxt(it, lv + 1);
         return `<div class="shop-row mk-row ${unlocked ? '' : 'locked'}">
-        <span class="sr-ico">${it.icon}</span>
+        <span class="sr-ico">${shopIconHtml(it.id, it.icon)}</span>
         <span class="sr-body">
           <span class="sr-name">${it.name} <small class="mk-lv">Lv.${lv}/${it.max}</small>${tierNow ? `<small class="mk-tier">${tierNow}</small>` : ''}</span>
           <div class="sr-desc">${it.desc}</div>
@@ -13877,7 +13999,7 @@ const UI = {
         const n = SHOP_STATE[it.id] || 0;
         const unlocked = shopItemUnlocked(it);
         return `<div class="shop-row mk-row ${unlocked ? '' : 'locked'}">
-        <span class="sr-ico">${it.icon}</span>
+        <span class="sr-ico">${shopIconHtml(it.id, it.icon)}</span>
         <span class="sr-body">
           <span class="sr-name">${it.name} <small class="mk-own">보유 ${n}개</small></span>
           <div class="sr-desc">${it.desc}</div>
@@ -13891,7 +14013,7 @@ const UI = {
         const own = (SHOP_STATE[it.id] || 0) >= 1;
         const unlocked = shopItemUnlocked(it);
         return `<div class="shop-row mk-row dream-row ${own ? 'owned' : ''} ${unlocked ? '' : 'locked'}">
-        <span class="sr-ico">${it.icon}</span>
+        <span class="sr-ico">${shopIconHtml(it.id, it.icon)}</span>
         <span class="sr-body">
           <span class="sr-name">${it.name} ${own ? '<small class="mk-own">보유 ✓</small>' : ''}</span>
           <div class="sr-desc">${it.desc}</div>
@@ -13901,7 +14023,7 @@ const UI = {
       </div>`;
       }).join('');
     }
-    const secTxt = curTab === 'perm' ? '⚙️ 영구 설비 <small>산 순간부터 계속 적용 · 단계가 오를수록 가격이 계단식으로 오릅니다</small>'
+    const secTxt = curTab === 'perm' ? '🧰 영구 설비 <small>산 순간부터 계속 적용 · 단계가 오를수록 가격이 계단식으로 오릅니다</small>'
       : curTab === 'use' ? '🎒 소모품 <small>사면 인게임 아이템 3칸에 자동 배치 — 언제 눌러도 즉시 발동!</small>'
       : '💎 드림 아이템 <small>장기 목표! 한 번 사면 영구 적용되는 압도적 성능!</small>';
     const back = this._marketFrom === 'settle' ? `<button class="btn green" data-act="backSettle">← 정산 화면으로</button>`
@@ -13913,7 +14035,7 @@ const UI = {
         <div class="market-wallet">💰 내 지갑 <b>${fmtMan(wallet)}</b></div>
       </div>
       <div class="market-tabs" role="tablist">
-        <button class="mtab ${curTab === 'perm' ? 'on' : ''}" data-act="mtab" data-tab="perm" role="tab" aria-selected="${curTab === 'perm'}">⚙️ 설비</button>
+        <button class="mtab ${curTab === 'perm' ? 'on' : ''}" data-act="mtab" data-tab="perm" role="tab" aria-selected="${curTab === 'perm'}">🧰 설비</button>
         <button class="mtab ${curTab === 'use' ? 'on' : ''}" data-act="mtab" data-tab="use" role="tab" aria-selected="${curTab === 'use'}">🎒 소모품</button>
         <button class="mtab ${curTab === 'dream' ? 'on' : ''}" data-act="mtab" data-tab="dream" role="tab" aria-selected="${curTab === 'dream'}">💎 드림</button>
       </div>
@@ -13960,8 +14082,8 @@ const UI = {
         <div class="how-item">⚡ <b>순서대로 타격!</b> 아래 ${menuWordHtml('aia', 18)} ${menuWordHtml('latte', 18)} ${menuWordHtml('bread', 18)} 버튼은 말풍선·주문표와 <b>똑같은 아이콘</b>! 맨 앞 주문의 메뉴를 누르면 음료가 <b>슝! → 팡!</b> 0.18초 즉발 서빙! 웨이브를 <b>실수 0회</b>로 끝내면 <b>🎉 퍼펙트 보너스</b>, 틀리면 <b>즉시 감점</b>·콤보 리셋!</div>
         <div class="how-item">⚠️ <b>보스전 = 주문 병행 멀티태스킹!</b> 보스가 나타나면 화면이 <b>멈추고 WARNING 룰 카드</b>가 떠요. 카드 안의 <b>움직이는 미니 데모</b>로 조작을 미리 보고, <b>[계속하기 ▶]</b>를 눌러야 보스전이 시작돼요(화면 다른 곳을 눌러도 닫히지 않아요!). 시작하면 <b>본편 2:30 타이머는 멈춘 채</b> 별도 보스 타이머로 진행! 주문·손님은 계속 오니 <b>주문을 쳐내며</b> 보스 손동작을 동시에 해내세요. 조작은 <b>드래그/스와이프가 주</b>, 짧은 탭은 보조!</div>
         <div class="how-item">🎬 <b>3월 악명 유튜버 먹튀단</b> — 카메라 앵글 6번 밀어내기 (카메라를 크게 스와이프 · 탭 4번 보조) / 🏪 <b>4월 옆집 프랜차이즈</b> — 전단지 7장 떼어내기 (길게 누르기 · 끌기 · 탭 5번 보조) / 🧹 <b>6월 구청 위생 점검단</b> — 얼룩 4곳 문지르기 (얼룩 위를 드래그 · 탭 5번 보조)</div>
-        <div class="how-item">📋 <b>8월 근로감독관</b> — 근로계약서·주휴수당·연장수당·급여명세서 6장에 ✓ 체크 (카드 스와이프 · 탭 3번 보조 · 1차 4장 + 추가 확인 2장) / 🏢 <b>10월 건물주 재계약</b> — 독소조항 6개에 X 긋기 (계약서를 스와이프 · 탭 4번 보조 · 조항마다 10초, 넘기면 서명 -3%!) / 🍂 <b>10월 내 상가 매입권 보유 시</b> — 🍂 가을 단체주문 대란(36초 안에 주문 9개 쳐내기)으로 대체!</div>
-        <div class="how-item">🧾 <b>12월 최종보스 국세청 세무조사</b> — <b>내 상가 보유와 무관하게 무조건 등장!</b> 55초 안에 현금영수증 · 세금계산서 · 매입증빙 10건 맞추기 (요청에 맞는 서류 카드를 위로 스와이프 · 탭 보조). 성공하면 <b>보너스 순수익 + 강력한 버프</b>, 실패하면 추징금!</div>
+        <div class="how-item">📋 <b>8월 근로감독관</b> — 6장을 보고 착한 사장님이면 <b>⭕ 괜찮아!</b>(오른쪽 스와이프·초록 버튼), 나쁜 사장님이면 <b>❌ 안 돼!</b>(왼쪽 스와이프·빨강 버튼) · 3번 틀리면 과태료! / 🏢 <b>10월 건물주 재계약</b> — 독소조항은 <b>❌ 안 돼!</b>, 괜찮은 약속은 <b>⭕ 괜찮아!</b> (7초 넘기면 서명 -3%!) / 🍂 <b>10월 내 상가 매입권 보유 시</b> — 🍂 가을 단체주문 대란(36초 안에 주문 9개 쳐내기)으로 대체!</div>
+        <div class="how-item">🧾 <b>12월 최종보스 국세청 세무조사</b> — <b>내 상가 보유와 무관하게 무조건 등장!</b> 45초 안에 영수증 8장 분류(진짜 영수증 <b>⭕ 괜찮아!</b> / 가짜 영수증 <b>❌ 안 돼!</b>) + 연말 주문 4잔! 성공하면 <b>보너스 순수익 + 강력한 버프</b>, 3번 틀리면 추징금!</div>
         <div class="how-item">🍢 <b>5월부터 미스테리 진상!</b> 일반 손님인 척 앉아 카페에 없는 메뉴(떡볶이 · 라면 · 치킨 등)를 주문해요. 진상 배지·위기 바 예고는 없어요 — <b>오직 사장님만!</b> 그 손님이나 주문표 티켓을 직접 <b>톡!</b> 퇴치하면 보너스 팁 + 콤보 유지! 방치하면 삐빅! 감점 + 일반 진상으로 돌변!</div>
         <div class="how-item">😤 <b>진상 멀티탭!</b> 진상 2톡 · 개진상 3톡. 정직원·특급은 0.6~0.8초씩 씨름하며 HP를 깎아요. 진상이 있으면 주문표 순번이 <b>?</b>로 흔들리고, 퇴장하면 <b>✨ 순서 복구!</b> 진상을 <b>2연속 놓치면</b> 구청 단속반 출동 → 1차 과태료 / 2차 영업정지(매출 -50%)!</div>
         <div class="how-item">🏢 <b>건물주</b>(2월~): “월세 올릴까요?” 2~3톡 달래면 “그래, 다음 달에 보자~”. 방치하면 6초마다 압박이 세지고 <b>💸 월세 인상</b>으로 매출이 깎여요. 📸 <b>인플루언서</b>: 주문을 서빙하면 <b>떡상 보너스</b> + <b>6초 바이럴 매출 ×1.8</b>!</div>
@@ -13969,7 +14091,7 @@ const UI = {
         <div class="how-item">👆 <b>진상·고지서·청소는 톡 탭!</b> 바깥 우편배달부(고지서)를 미리 톡, 청소 톡! 버블이 뜬 더러운 테이블을 톡! 더러운 테이블은 청소 전엔 새 손님이 못 앉아요. (보스 태스크가 더러운 테이블 터치를 가로채지 않아요!)</div>
         <div class="how-item">👔 <b>채용 — 주문은 100% 사장님 몫!</b> 월마감에 <b>인건비</b>가 나가요 — 알바 <b>70만</b> · 정직원 <b>115만</b>! <b>알바(1P)</b> = 자동 청소·배달 픽업·질주 꼬마 제지 + 속도 +18%·팁 +8% / <b>정직원(2P)</b> = +진상·건물주·구청·고지서 자동 방어 + 속도 +22%·팁 +12% / <b>특급</b> = 약 1.9배 초고속 + 매출 +20% + 27초마다 🍰 디저트 무료 생성 (직접 톡!)</div>
         <div class="how-item">⚡ <b>매출</b> — 제한 시간 안에 목표를 돌파하면 클리어, 0이면 폐업. 콤보 8이면 <b>피크타임 10초</b>(속도·매출 상승)! 레벨업 정상화면에서 성장 카드를 골라요. 📈 <b>누적 레벨(Lv.1~20)</b>과 경험치는 달이 바뀌어도 <b>이어서 누적</b>돼요.</div>
-        <div class="how-item">🌙 <b>자영업자의 밤</b> — 달을 클리어하면 영수증 전에 오늘의 한탄 한 줄(컵라면·어묵탕 + 따뜻한 보리차)이 나와요. [정산하러 가기 ▶]를 누르면 영수증으로!</div>
+        <div class="how-item">🌙 <b>자영업자의 밤</b> — 달을 클리어하면 영수증 전에 그날 그림에 꼭 맞는 한탄 한 줄(컵라면·어묵 꼬치·머그컵·대걸레·선풍기 등)이 나와요. [정산하러 가기 ▶]를 누르면 영수증으로!</div>
         <div class="how-item">🏆 <b>닉네임 · 누적 매출 카드 · 도전장!</b> 첫 시작 때 별명(최대 12자, 기본 ‘사장님’)을 정해요. 실패하면 <b>[🏆 최종 점수 보기]</b>로 별명·도달 월·<b>누적 매출</b>·등급 칭호 도장(폐업 위기 → 동네 버팀목 → 줄 서는 맛집 → 상권 포식자 → 전설의 갓물주)을 확인! <b>[📤 도전장 보내기]</b>로 <code>?chal=이름:누적매출</code> 링크를 복사해 보내면, 친구 화면 상단에 <b>“🔥 OOO님의 누적 매출 5,101만! 이겨 보실래요?”</b>가 떠요. 플레이 중 상단 <b>BEST / 🚩 도전장 목표선</b>을 돌파하면 <b>NEW RECORD! 🏆</b>!</div>
         <div class="how-item">⭐ <b>리뷰 별점 & 영구 강화 · 가게 상점!</b> 클리어하면 <b>리뷰 별점(★)</b>을 얻어요(보스 성공 시 +1★). 🔧 영구 강화(Lv.10까지 계단식 비용) · 🏪 가게 상점(설비 5/2/3단계 · 소모품 7종 · 💎 드림 아이템 3종)은 결과·정산 화면에서 <b>구매 가능 개수</b> 배지로 바로 안내해요. 실패해도 <b>장비 업그레이드하고 다시 도전!</b></div>
       </div>
@@ -14797,9 +14919,9 @@ window.__SB = {
   bossPointerMove(x, y, dx, dy) { return Game.bossPointerMove(x, y, dx, dy); },
   bossPointerUp(x, y) { Game.bossPointerUp(x, y); return true; },
   bossPointerTap(x, y) { return Game.bossPointerTap(x, y); },
-  bossTargets() { const b = G && G.boss; if (!b) return []; const out = (b.items || []).map((it) => ({ id: it.id, kind: it.kind, x: Math.round(it.x), y: Math.round(it.y), w: it.w || 0, h: it.h || 0, r: it.r || 0, key: it.key || '', name: it.name || '', hp: it.hp, pull: it.pull, holdT: it.holdT, held: !!it.held, dragging: !!it.dragging, checked: !!it.checked, taps: it.taps || 0, recheck: !!it.recheck, dragX: it.dragX || 0, dragY: it.dragY || 0 })); if (b.card && (b.sub === 'labor' || b.sub === 'lease' || b.sub === 'tax')) { const hw = b.sub === 'lease' ? 166 : 150, hh = b.sub === 'lease' ? 54 : 46; out.push({ id: b.card.id, kind: 'card', x: 195, y: bossCardY(), w: hw * 2, h: hh * 2, r: 0, key: '', name: (b.card.title || '') + ' · ' + (b.card.state || b.card.text || ''), checked: false }); } return out; },
+  bossTargets() { const b = G && G.boss; if (!b) return []; const out = (b.items || []).map((it) => ({ id: it.id, kind: it.kind, x: Math.round(it.x), y: Math.round(it.y), w: it.w || 0, h: it.h || 0, r: it.r || 0, key: it.key || '', name: it.name || '', hp: it.hp, pull: it.pull, holdT: it.holdT, held: !!it.held, dragging: !!it.dragging, checked: !!it.checked, taps: it.taps || 0, recheck: !!it.recheck, dragX: it.dragX || 0, dragY: it.dragY || 0 })); if (b.card && (b.sub === 'labor' || b.sub === 'lease' || b.sub === 'tax')) { const hw = b.sub === 'lease' ? 166 : 150, hh = b.sub === 'lease' ? 54 : 46; out.push({ id: b.card.id, kind: 'card', x: 195, y: bossCardY(), w: hw * 2, h: hh * 2, r: 0, key: '', name: (b.card.title || b.card.text || '') + (b.card.state ? ' · ' + b.card.state : ''), checked: false }); } return out; },
   /* v5.2 테스트/디버그 훅 — 보스 HUD·카드·버튼 레이아웃 */
-  bossLayout() { return { h: bossH(), hud: bossHudRect(), cardY: bossCardY(), btn: bossBtnRects(), cards: { labor: LABOR_CARDS.length, laborOk: LABOR_CARDS.filter((c) => c.ok).length, lease: LEASE_CLAUSES.length, leaseFair: LEASE_FAIR_CLAUSES.length, tax: TAX_EVIDENCE.length, taxOk: TAX_EVIDENCE.filter((c) => c.ok).length } }; },
+  bossLayout() { return { h: bossH(), hud: bossHudRect(), cardY: bossCardY(), btn: bossBtnRects(), labels: Object.assign({}, BOSS_JUDGE_BTN), cards: { labor: LABOR_CARDS.length, laborOk: LABOR_CARDS.filter((c) => c.ok).length, lease: LEASE_CLAUSES.length, leaseFair: LEASE_FAIR_CLAUSES.length, tax: TAX_EVIDENCE.length, taxOk: TAX_EVIDENCE.filter((c) => c.ok).length } }; },
   nightInfo() { const ov = document.getElementById('overlay'); const c = ov ? ov.querySelector('.night-card') : null; if (!c) return null; const img = ov.querySelector('.night-art'); return { cls: ov.className, text: c.textContent.replace(/\s+/g, ' ').trim(), stage: (ov.querySelector('.nc-stage') || {}).textContent || '', line: ((ov.querySelector('.nc-line') || {}).textContent || '').replace(/[“”"]/g, ''), hasGo: !!ov.querySelector('[data-act="nightGo"]'), hasImg: !!img, imgSrc: img ? img.getAttribute('src').slice(0, 30) : '', imgKey: img ? (img.getAttribute('data-art') || '') : '', imgSrcFull: img ? img.getAttribute('src') : '', imgW: img ? Math.round(img.getBoundingClientRect().width) : 0, imgH: img ? Math.round(img.getBoundingClientRect().height) : 0, imgOk: img ? (img.complete && img.naturalWidth > 0) : false, svgGone: !ov.querySelector('.night-svg') && !ov.querySelector('.nc-emoji'), nightN: NIGHT_LINES.length, mood: c.getAttribute('data-mood') || '', badge: (ov.querySelector('.nc-mood') || {}).textContent || '', hanja: (ov.querySelector('.nc-hanja') || {}).textContent || '', cardBg: getComputedStyle(c).backgroundImage.slice(0, 80) }; },
   /* v5.4 테스트/디버그 훅 — 맞춤 추천 · 상점 포커스 · 양해 안내판 배지 */
   recInfo() { const ov = document.getElementById('overlay'); const c = ov ? ov.querySelector('.rec-callout') : null; if (!c) return null; const r = c.getBoundingClientRect(); const btn = c.querySelector('.rc-btn'); return { rec: c.getAttribute('data-rec'), text: c.textContent.replace(/\s+/g, ' ').trim(), line: (c.querySelector('.rc-line') || {}).textContent || '', why: (c.querySelector('.rc-why') || {}).textContent || '', btnTab: btn ? btn.getAttribute('data-tab') : '', btnItem: btn ? btn.getAttribute('data-item') : '', btnText: btn ? btn.textContent : '', right: Math.round(r.right), docW: document.documentElement.scrollWidth, expected: recommendFor(UI._result) }; },
