@@ -157,6 +157,12 @@ button:active { transform: translateY(2px); }
 .pill.combo { background: #4A2C10; color: #FFD98A; opacity: .55; transition: transform .15s; }
 .pill.combo.on { opacity: 1; background: linear-gradient(180deg, #FF8A3C, #E0480F); color: #fff; border-color: #FFD34D; }
 .pill.combo.pop { animation: pill_pop .25s ease-out; }
+/* v5.7.1 — 20콤보+ 단계별 콤보 칩 강조: 20+ 골드+핑크 · 25+ 시안+골드 · 30+ 에메랄드+골드 · 40+ 퍼플+레인보우 · 50+ 화이트골드 */
+.pill.combo.t20 { background: linear-gradient(180deg, #FF6AD5, #B92A79); color: #FFF6C8; border-color: #FFE14D; box-shadow: 0 0 9px rgba(255,106,213,.8); }
+.pill.combo.t25 { background: linear-gradient(180deg, #5CE1FF, #1E86C8); color: #FFFBE0; border-color: #FFE14D; box-shadow: 0 0 10px rgba(92,225,255,.85); }
+.pill.combo.t30 { background: linear-gradient(180deg, #46E69B, #128A57); color: #FFFDE6; border-color: #FFE14D; box-shadow: 0 0 11px rgba(47,224,138,.9); }
+.pill.combo.t40 { background: linear-gradient(90deg, #8A5CFF, #FF6AD5 50%, #5CE1FF); color: #FFFFFF; border-color: #FFE14D; box-shadow: 0 0 12px rgba(176,124,255,.95); }
+.pill.combo.t50 { background: linear-gradient(180deg, #FFFFFF, #FFE9A0 55%, #FFC83D); color: #4A3000; border-color: #FFFFFF; box-shadow: 0 0 13px rgba(255,244,200,.95); }
 .pill.order { background: #1E3A5A; color: #CFE8FF; border: 1px solid #3D7BFF; opacity: .5; transition: transform .15s; }
 .pill.order.on { opacity: 1; background: linear-gradient(180deg, #4C9BFF, #1F56C4); color: #fff; border-color: #BFE0FF; }
 .pill.order.pop { animation: pill_pop .25s ease-out; }
@@ -310,8 +316,9 @@ button:active { transform: translateY(2px); }
 .rail-more { flex: none; align-self: center; font-family: var(--f-num); font-size: 13px; color: #FFE9A6; padding: 0 3px; text-shadow: 0 1px 0 #000; }
 
 /* ============ v3.2 콤보 마일스톤 팝 텍스트 (중앙/상단, 0.5초에 터지는 맛) ============ */
+/* v5.7.1 — 상단 피버/알림 배너(top 78px)와 겹치지 않게 31% → 40% 로 내림 (20콤보+ 팝·배지가 배너에 가려지지 않도록) */
 .combo-pop {
-  position: absolute; left: 50%; top: 31%; z-index: 5; pointer-events: none;
+  position: absolute; left: 50%; top: 40%; z-index: 5; pointer-events: none;
   transform: translate(-50%, -50%) scale(.4); opacity: 0;
   display: flex; flex-direction: column; align-items: center; gap: 3px; white-space: nowrap; text-align: center;
 }
@@ -325,6 +332,7 @@ button:active { transform: translateY(2px); }
   100% { transform: translate(-50%, -78%) scale(1.06); opacity: 0; }
 }
 .combo-pop .cp-main {
+  display: inline-block;
   font-family: var(--f-heavy); font-weight: 400; font-size: 42px; line-height: 1; letter-spacing: 1.5px;
   color: var(--cp-col, #FFC83D);
   -webkit-text-stroke: 2.2px #3A1B00; paint-order: stroke fill;
@@ -351,8 +359,42 @@ button:active { transform: translateY(2px); }
 .combo-pop.n10 .cp-sub { border-color: #FFB055; color: #FFE6C8; font-size: 17px; }
 .combo-pop.n15 .cp-main { font-size: 52px; color: #FFE14D; -webkit-text-stroke: 3px #5A2A00; text-shadow: 0 5px 0 #7A5200, 0 0 30px rgba(255,220,80,1), 0 0 60px rgba(255,170,30,.85); animation: cpShake .34s linear infinite; }
 .combo-pop.n15 .cp-sub { border-color: #FFE14D; background: linear-gradient(180deg, #7A5200, #4A2E00); color: #FFFBE0; font-size: 18px; box-shadow: 0 0 16px rgba(255,220,80,.85); }
-.combo-pop.legend20 .cp-main { font-size: 56px; color: #FFE14D; -webkit-text-stroke: 3px #5A1A3A; text-shadow: 5px 0 0 rgba(255,225,77,.6), 10px 0 0 rgba(255,140,74,.42), 15px 0 0 rgba(255,106,213,.3), 0 5px 0 #6B2E00, 0 0 34px rgba(255,120,220,.9); filter: drop-shadow(0 0 14px rgba(255,200,80,.9)); animation: cpShake .26s linear infinite; }
+/* v5.7.1 — 20콤보+ 단계별 전설 팝 (색·크기·테두리·배지·애니메이션 전부 다르게):
+   20+ 골드+핑크 / 25+ 시안+골드 / 30+ 에메랄드+골드 / 40+ 퍼플+레인보우 / 50+ 화이트골드 */
+.combo-pop .cp-badge { order: 3; font-family: var(--f-title); font-size: 15px; line-height: 1; padding: 4px 11px 3px; border-radius: 999px; letter-spacing: .6px;
+  border: 1.5px solid #FFE14D; background: #5A1A3A; color: #FFF6C8; box-shadow: 0 0 14px rgba(255,106,213,.85); }
+.combo-pop.legend20 .cp-main { font-size: min(44px, 11.0vw); letter-spacing: 0; color: #FFE14D; -webkit-text-stroke: 3px #5A1A3A; text-shadow: 5px 0 0 rgba(255,225,77,.6), 10px 0 0 rgba(255,140,74,.42), 15px 0 0 rgba(255,106,213,.3), 0 5px 0 #6B2E00, 0 0 34px rgba(255,120,220,.9); filter: drop-shadow(0 0 14px rgba(255,200,80,.9)); animation: cpShake .26s linear infinite; }
 .combo-pop.legend20 .cp-sub { border-color: #FF6AD5; background: linear-gradient(90deg, #5A1A3A, #4A2E00); color: #FFF6C8; font-size: 19px; box-shadow: 0 0 18px rgba(255,106,213,.85); }
+.combo-pop.legend20 .cp-badge { border-color: #FF6AD5; background: linear-gradient(90deg, #5A1A3A, #7A3A00); }
+.combo-pop.legend20.show { animation-duration: .92s; }
+
+.combo-pop.legend25 .cp-main { font-size: min(46px, 11.6vw); letter-spacing: 0; color: #DFF9FF; -webkit-text-stroke: 3.2px #0B3A55; text-shadow: 5px 0 0 rgba(92,225,255,.7), 10px 0 0 rgba(255,225,77,.55), 15px 0 0 rgba(255,150,60,.35), 0 5px 0 #0C3E57, 0 0 36px rgba(92,225,255,.95); filter: drop-shadow(0 0 16px rgba(255,224,90,.85)); animation: cpPulseGlow .42s ease-in-out infinite, cpShake .3s linear infinite; }
+.combo-pop.legend25 .cp-sub { border-color: #5CE1FF; background: linear-gradient(90deg, #0B3A55, #14506B); color: #FFF6C8; font-size: 20px; box-shadow: 0 0 20px rgba(92,225,255,.9); }
+.combo-pop.legend25 .cp-badge { border-color: #5CE1FF; background: linear-gradient(90deg, #0B3A55, #1A6A8C); color: #FFF6C8; box-shadow: 0 0 16px rgba(92,225,255,.9); }
+.combo-pop.legend25.show { animation-duration: .98s; }
+
+.combo-pop.legend30 .cp-main { font-size: min(48px, 12.0vw); letter-spacing: 0; color: #5CF2AC; -webkit-text-stroke: 3.4px #063A25; text-shadow: 6px 0 0 rgba(47,224,138,.6), 12px 0 0 rgba(255,225,77,.55), 18px 0 0 rgba(255,120,60,.35), 0 6px 0 #073E27, 0 0 42px rgba(47,224,138,.95); filter: drop-shadow(0 0 18px rgba(255,220,80,.9)); animation: cpPulseGrow .38s ease-in-out infinite, cpShake .24s linear infinite; }
+.combo-pop.legend30 .cp-sub { border-color: #37E08A; background: linear-gradient(90deg, #063A25, #0F5A3A); color: #FFFBE0; font-size: 21px; box-shadow: 0 0 22px rgba(47,224,138,.9); }
+.combo-pop.legend30 .cp-badge { border-color: #37E08A; background: linear-gradient(90deg, #063A25, #166B45); color: #FFFBE0; box-shadow: 0 0 18px rgba(47,224,138,.9); }
+.combo-pop.legend30.show { animation-duration: 1.04s; }
+
+.combo-pop.legend40 .cp-main { font-size: min(48px, 12.3vw); letter-spacing: 0; color: #C9A6FF; -webkit-text-stroke: 3.6px #2A0F52; text-shadow: 7px 0 0 rgba(176,124,255,.7), 14px 0 0 rgba(255,106,213,.6), 21px 0 0 rgba(92,225,255,.5), 28px 0 0 rgba(255,225,77,.45), 0 6px 0 #2E1258, 0 0 48px rgba(180,120,255,1); filter: drop-shadow(0 0 20px rgba(255,120,220,.95)); animation: cpHueSpin 1.1s linear infinite, cpShake .22s linear infinite; }
+.combo-pop.legend40.rainbow .cp-main { background: linear-gradient(90deg, #C9A6FF 0%, #FF6AD5 22%, #FFE14D 44%, #5CE1FF 66%, #8CFF8A 84%, #C9A6FF 100%); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; text-shadow: none; animation: cpRainbowSlide 1.1s linear infinite, cpShake .22s linear infinite; }
+.combo-pop.legend40 .cp-sub { border-color: #C9A6FF; background: linear-gradient(90deg, #2A0F52, #5B1F7A, #14506B); color: #FFFBE6; font-size: 22px; box-shadow: 0 0 24px rgba(176,124,255,.95); }
+.combo-pop.legend40 .cp-badge { border-color: #FF6AD5; background: linear-gradient(90deg, #5A2C9E, #C2177A); color: #FFFBE6; box-shadow: 0 0 18px rgba(255,106,213,.95); }
+.combo-pop.legend40.show { animation-duration: 1.12s; }
+
+.combo-pop.legend50 .cp-main { font-size: min(49px, 12.5vw); letter-spacing: 0; color: #FFFFFF; -webkit-text-stroke: 3.8px #6B4A00; text-shadow: 8px 0 0 rgba(255,255,255,.75), 16px 0 0 rgba(255,236,150,.7), 24px 0 0 rgba(255,225,77,.6), 32px 0 0 rgba(255,190,60,.45), 40px 0 0 rgba(255,120,220,.3), 0 7px 0 #7A5600, 0 0 60px rgba(255,246,200,1); filter: drop-shadow(0 0 24px rgba(255,240,180,1)); animation: cpLegend50Flare .5s ease-in-out infinite, cpShake .2s linear infinite; }
+.combo-pop.legend50.rainbow .cp-main { background: linear-gradient(90deg, #FFFFFF 0%, #FFF6D8 20%, #FFE14D 40%, #FFFFFF 60%, #FFE9A0 80%, #FFFFFF 100%); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; text-shadow: none; animation: cpGoldSlide 1.0s linear infinite, cpShake .2s linear infinite; }
+@keyframes cpGoldSlide { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+.combo-pop.legend50 .cp-sub { border-color: #FFF6D8; background: linear-gradient(90deg, #7A5600, #B8860B, #7A5600); color: #FFFFFF; font-size: 23px; box-shadow: 0 0 26px rgba(255,246,200,.95); }
+.combo-pop.legend50 .cp-badge { border-color: #FFFFFF; background: linear-gradient(90deg, #B8860B, #FFE14D, #B8860B); color: #4A3000; box-shadow: 0 0 20px rgba(255,246,200,1); }
+.combo-pop.legend50.show { animation-duration: 1.2s; }
+@keyframes cpPulseGlow { 0%, 100% { filter: drop-shadow(0 0 10px rgba(92,225,255,.8)); } 50% { filter: drop-shadow(0 0 24px rgba(255,225,77,.95)); } }
+@keyframes cpPulseGrow { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+@keyframes cpRainbowSlide { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+@keyframes cpHueSpin { 0% { filter: hue-rotate(0deg) drop-shadow(0 0 16px rgba(176,124,255,.95)); } 100% { filter: hue-rotate(360deg) drop-shadow(0 0 16px rgba(176,124,255,.95)); } }
+@keyframes cpLegend50Flare { 0%, 100% { transform: scale(1); filter: drop-shadow(0 0 16px rgba(255,246,200,.95)); } 50% { transform: scale(1.09); filter: drop-shadow(0 0 34px rgba(255,255,255,1)); } }
 @keyframes cpShake { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 25% { transform: translate(-1.5px, 1px) rotate(-1deg); } 50% { transform: translate(1.5px, -1px) rotate(.8deg); } 75% { transform: translate(-1px, -1px) rotate(-.5deg); } }
 
 /* 사장님 회전력 버프 표시 (하단 인원 표시 옆) */
@@ -695,7 +737,7 @@ button:active { transform: translateY(2px); }
 
 .up-suggest { width: 100%; background: var(--cream); color: var(--ink); border-radius: 16px; padding: 10px 12px; border: 2px solid #B99A6B;
   box-shadow: 0 4px 0 #6B4B24; text-align: center; }
-.up-suggest .us-title { font-family: var(--f-title); font-size: 13px; color: #6A5640; }
+.up-suggest .us-title { font-family: var(--f-title); font-size: 13px; color: #6A5640; word-break: keep-all; text-wrap: balance; }
 .up-suggest .us-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; }
 .up-suggest .us-name { font-family: var(--f-title); font-size: 16px; }
 .up-suggest .us-desc { font-size: 11.5px; color: #6A5640; font-weight: 600; }
@@ -2060,11 +2102,7 @@ button:active { transform: translateY(2px); }
 /* 1월 초보자 HUD 다이어트 — 값이 없는 부가 요소는 감추고, 값이 생기면 즉시 노출 */
 .diet-hide { display: none !important; }
 
-/* 20콤보+ 전설 콤보 단계별 잔상 (25·30·40·50·60…) */
-.combo-pop.legend25 .cp-main { font-size: 60px; color: #FFE87A; }
-.combo-pop.legend30 .cp-main { font-size: 64px; color: #FFD14D; text-shadow: 6px 0 0 rgba(255,190,60,.6), 12px 0 0 rgba(255,120,60,.45), 18px 0 0 rgba(255,90,180,.32), 0 6px 0 #6B2E00, 0 0 40px rgba(255,150,220,.95); }
-.combo-pop.legend40 .cp-main { font-size: 68px; color: #FFC93D; text-shadow: 7px 0 0 rgba(255,225,77,.7), 14px 0 0 rgba(255,140,74,.55), 21px 0 0 rgba(255,106,213,.42), 28px 0 0 rgba(120,200,255,.35), 0 6px 0 #6B2E00, 0 0 46px rgba(255,210,90,1); }
-.combo-pop.legend50 .cp-main { font-size: 72px; color: #FFF27A; text-shadow: 8px 0 0 rgba(255,225,77,.8), 16px 0 0 rgba(255,140,74,.65), 24px 0 0 rgba(255,106,213,.5), 32px 0 0 rgba(120,200,255,.45), 0 7px 0 #6B2E00, 0 0 54px rgba(255,230,120,1); }
+/* v5.7.1 — 전설 단계별 잔상 스타일은 .combo-pop.legend20/25/30/40/50 블록으로 통합 */
 @media (max-height: 760px) {
   .fail-insight { padding: 6px 8px; gap: 3px; }
   .fail-insight .fi-item { font-size: 11.5px; }
@@ -2079,7 +2117,7 @@ button:active { transform: translateY(2px); }
 <div id="app">
   <header id="hud">
     <div class="hud-top">
-      <div class="cash-title"><span class="bolt">⚡</span>운영자금 <span id="cashPct">30%</span></div>
+      <div class="cash-title"><span class="bolt">⚡</span>매출 <span id="cashPct">30%</span></div>
       <div class="hud-right">
         <span id="timer" class="timer">2:30</span>
         <span id="weather" class="weather">☀️</span>
@@ -2091,7 +2129,7 @@ button:active { transform: translateY(2px); }
       <div id="cashBar" class="cashbar">
         <div id="cashFill" class="cashfill"><span class="cf-flash"></span></div>
         <div class="cash-ticks"></div>
-        <div id="cashLabel" class="cash-label">운영자금 90만 / 300만</div>
+        <div id="cashLabel" class="cash-label">매출 90만 / 300만</div>
       </div>
       <div id="cashFx" class="cash-fx" aria-hidden="true"></div>
     </div>
@@ -3526,7 +3564,7 @@ const INTRO_SUMMARY = {
 const LV_UNLOCK = {
   2: { icon: '🔓', text: 'Lv.2 해금 · 속도·효율 강화' },
   3: { icon: '🔓', text: 'Lv.3 해금 · 진상·고지서 방어' },
-  4: { icon: '🔓', text: 'Lv.4 해금 · 운영자금·피크타임 폭발' },
+  4: { icon: '🔓', text: 'Lv.4 해금 · 매출·피크타임 폭발' },
   5: { icon: '👑', text: 'Lv.5 돌파 · 전설의 사장님' },
 };
 function lvUnlockInfo(lv) {
@@ -3979,8 +4017,10 @@ try {
   }
 } catch (e) { /* 구버전/iOS 외 브라우저 */ }
 
-/* v5.7 — 20콤보+ 전설 콤보 효과음 계단: 20~24 아르페지오 → 25~29 한 키 상승+스파클 차임 → 30~39 옥타브 확장+팡파르
-   → 40~49 초고속 상승 아르페지오+더블 차임 → 50+ 최강 전설 팡파르(매 10콤보마다 레이어 변주). 음역 상한 3136Hz 유지 */
+/* v5.7 — 20콤보+ 전설 콤보 효과음 계단: 20~24 → 25~29 → 30~39 → 40~49 → 50+ (매 10콤보 레이어 변주)
+   v5.7.1 — 단계마다 조성(루트 키) · 리듬(스텝) · 리드 음색 · 반주/차임 레이어가 확연히 다른 별도 악보로 교체:
+   20 C장조(골드+핑크) · 25 E장조(시안+골드) · 30 F장조(에메랄드+골드) · 40 E♭장조(퍼플+레인보우) · 50+ D장조(화이트 골드)
+   음역 상한 3136Hz 유지 */
 function comboLegendTier(n) {
   const c = Math.max(0, n || 20);
   if (c >= 50) return 50 + Math.floor((c - 50) / 10) * 10;
@@ -3989,13 +4029,66 @@ function comboLegendTier(n) {
   if (c >= 25) return 25;
   return 20;
 }
-const COMBO_LEGEND_NOTES = {
-  20: [523, 659, 784, 1047, 1319, 1568, 2093, 2637],
-  25: [587, 740, 880, 1175, 1480, 1760, 2349, 2960],
-  30: [262, 330, 392, 523, 659, 784, 1047, 1319, 1568, 2093, 2637],
-  40: [523, 587, 659, 784, 880, 1047, 1175, 1319, 1568, 1760, 2093, 2637],
-  50: [523, 659, 784, 1047, 1319, 1568, 2093, 2637, 3136],
+const COMBO_LEGEND_SCORES = {
+  20: {   /* C장조 · 밝은 트라이앵글 아르페지오 (골드+핑크) */
+    key: 'C', root: 523.25, leadType: 'triangle', step: 0.035, leadDur: 0.24, leadVol: 0.34,
+    notes: [523.25, 659.25, 783.99, 1046.50, 1318.51, 1567.98, 2093.00, 2637.00],
+    chord: { type: 'square', step: 0.035, vol: 0.15, dur: 0.18, notes: [261.63, 392.00, 523.25, 783.99] },
+    bass: { type: 'sine', from: 130.81, to: 65.41, dur: 0.5, vol: 0.48 },
+    chimes: { type: 'sine', at: 0.34, step: 0.06, vol: 0.17, dur: 0.10, notes: [2637.00, 3136.00] },
+    sparkles: { at: 0.40, step: 0.045, n: 10, vol: 0.15, notes: [2637.00, 3136.00] },
+    noise: { freq: 7600, freq2: 400, dur: 0.60, vol: 0.28 },
+    tail: { type: 'triangle', at: 0.86, step: 0.05, vol: 0.28, dur: 0.26, notes: [1318.51, 1567.98, 2093.00, 2637.00] },
+  },
+  25: {   /* E장조 · 부드러운 사인 리드 + 6연발 크리스탈 차임 (시안+골드) */
+    key: 'E', root: 329.63, leadType: 'sine', step: 0.03, leadDur: 0.22, leadVol: 0.36,
+    notes: [329.63, 415.30, 493.88, 659.25, 830.61, 987.77, 1318.51, 1661.22],
+    chord: { type: 'triangle', step: 0.03, vol: 0.16, dur: 0.20, notes: [164.81, 207.65, 246.94, 329.63, 493.88, 659.25] },
+    bass: { type: 'sine', from: 82.41, to: 41.20, dur: 0.45, vol: 0.50 },
+    chimes: { type: 'sine', at: 0.30, step: 0.045, vol: 0.19, dur: 0.11, notes: [1661.22, 1975.53, 2637.02, 1975.53, 1661.22, 2637.02] },
+    sparkles: { at: 0.42, step: 0.04, n: 10, vol: 0.16, notes: [1975.53, 2637.02, 3136.00] },
+    noise: { freq: 8200, freq2: 600, dur: 0.55, vol: 0.26 },
+    tail: { type: 'sine', at: 0.84, step: 0.045, vol: 0.26, dur: 0.22, notes: [659.25, 830.61, 987.77, 1318.51, 1661.22, 2637.02] },
+  },
+  30: {   /* F장조 · 묵직한 쏘우 리드 + 저음 옥타브 반주 (에메랄드+골드) */
+    key: 'F', root: 349.23, leadType: 'sawtooth', step: 0.045, leadDur: 0.26, leadVol: 0.24,
+    notes: [349.23, 440.00, 523.25, 698.46, 880.00, 1046.50, 1396.91, 1760.00, 2093.00],
+    chord: { type: 'triangle', step: 0.045, vol: 0.17, dur: 0.22, notes: [174.61, 261.63, 349.23, 523.25, 698.46, 1046.50, 1396.91] },
+    octave: { type: 'sine', step: 0.045, shift: 0.012, vol: 0.19, dur: 0.20, notes: [87.31, 130.81, 174.61, 261.63, 349.23, 523.25, 698.46] },
+    bass: { type: 'sine', from: 87.31, to: 43.65, dur: 0.6, vol: 0.52 },
+    chimes: { type: 'triangle', at: 0.40, step: 0.055, vol: 0.20, dur: 0.13, notes: [1760.00, 2093.00, 2637.00, 3136.00, 2637.00] },
+    sparkles: { at: 0.50, step: 0.04, n: 12, vol: 0.15, notes: [2093.00, 2637.00] },
+    noise: { freq: 7200, freq2: 350, dur: 0.70, vol: 0.30 },
+    tail: { type: 'triangle', at: 0.98, step: 0.03, vol: 0.26, dur: 0.34, notes: [698.46, 1046.50, 1396.91, 2093.00] },
+  },
+  40: {   /* E♭장조 · 초고속(0.02s) 스퀘어 우주 아르페지오 + 8연발 차임·더블 차임 (퍼플+레인보우) */
+    key: 'Eb', root: 311.13, leadType: 'square', step: 0.02, leadDur: 0.16, leadVol: 0.22,
+    notes: [311.13, 392.00, 466.16, 622.25, 783.99, 932.33, 1244.51, 1555.63, 1864.66, 2489.02, 3136.00],
+    chord: { type: 'sawtooth', step: 0.02, vol: 0.14, dur: 0.16, notes: [155.56, 233.08, 311.13, 466.16, 622.25, 932.33, 1244.51, 1864.66] },
+    bass: { type: 'sawtooth', from: 77.78, to: 38.89, dur: 0.4, vol: 0.40 },
+    chimes: { type: 'sine', at: 0.28, step: 0.04, vol: 0.18, dur: 0.10, notes: [1864.66, 2349.32, 2489.02, 3136.00, 2489.02, 2349.32, 3136.00, 2489.02] },
+    doubleChime: { at: 0.30, step: 0.05, vol: 0.19, dur: 0.12, notes: [1244.51, 1555.63, 1864.66, 2349.32] },
+    sparkles: { at: 0.40, step: 0.03, n: 14, vol: 0.15, notes: [3136.00, 2489.02] },
+    noise: { freq: 8600, freq2: 500, dur: 0.75, vol: 0.30 },
+    tail: { type: 'square', at: 0.90, step: 0.04, vol: 0.26, dur: 0.24, notes: [622.25, 932.33, 1244.51, 1864.66, 2489.02, 3136.00] },
+  },
+  50: {   /* D장조 · 화이트 골드 대팡파르: 트라이앵글+스퀘어+저음 반주 + 홀드 화음 + 7연발 차임 (50+ 화이트 골드) */
+    key: 'D', root: 587.33, leadType: 'triangle', step: 0.04, leadDur: 0.28, leadVol: 0.34,
+    notes: [587.33, 739.99, 880.00, 1174.66, 1479.98, 1760.00, 2349.32, 2637.02, 2960.00],
+    chord: { type: 'square', step: 0.04, vol: 0.16, dur: 0.20, notes: [293.66, 369.99, 440.00, 587.33, 739.99, 880.00, 1174.66, 1479.98] },
+    octave: { type: 'triangle', step: 0.04, shift: 0.01, vol: 0.20, dur: 0.22, notes: [146.83, 185.00, 220.00, 293.66, 369.99, 440.00, 587.33, 739.99] },
+    bass: { type: 'sine', from: 73.42, to: 36.71, dur: 0.7, vol: 0.54 },
+    chimes: { type: 'sine', at: 0.34, step: 0.05, vol: 0.20, dur: 0.12, notes: [2349.32, 2637.02, 2960.00, 2349.32, 2637.02, 2960.00, 2349.32] },
+    doubleChime: { at: 0.36, step: 0.055, vol: 0.17, dur: 0.12, notes: [1760.00, 2349.32, 2960.00] },
+    sparkles: { at: 0.42, step: 0.032, n: 16, vol: 0.17, notes: [2349.32, 2637.02, 2960.00] },
+    held: { at: 1.15, dur: 0.6, vol: 0.24, notes: [587.33, 739.99, 880.00, 1174.66], type: 'triangle' },
+    heldHi: { at: 1.15, dur: 0.5, vol: 0.20, notes: [1174.66, 1479.98, 1760.00, 2349.32], type: 'sine' },
+    noise: { freq: 8400, freq2: 380, dur: 0.85, vol: 0.32 },
+    tail: { type: 'triangle', at: 0.92, step: 0.045, vol: 0.28, dur: 0.30, notes: [1174.66, 1479.98, 1760.00, 2349.32, 2960.00] },
+  },
 };
+/* v5.7.1 — 20콤보+ 매 콤보 기본 서빙음에 붙는 고조 스파클 순환 (한 옥타브 위 보조 차임 · 상한 2637Hz) */
+const COMBO_SPARKLE_NOTES = [2093, 2349, 2489, 2349, 2637];
 
 const Sound = (() => {
   const MASTER_VOL = 0.9;   // 전체 볼륨 (폰 스피커에서도 또렷하게)
@@ -4004,7 +4097,8 @@ const Sound = (() => {
   let ctx = null, master = null, bgmBus = null, sfxBus = null;
   let muted = false, unlocked = false;
   let mode = 'off', stepIdx = 0, nextNoteT = 0, schedTimer = null;
-  const stats = { osc: 0, noise: 0, silent: 0, unlockCalls: 0, combo: 0, comboLast: '', comboTier: 0, payLast: 0, popLast: 0 };
+  const stats = { osc: 0, noise: 0, silent: 0, unlockCalls: 0, combo: 0, comboLast: '', comboTier: 0, payLast: 0, popLast: 0,
+    paySpark: false, popSpark: false, payFreqs: [], popFreqs: [], legendFreqs: [], legendSig: null, cur: null };
   const MODES = {
     title:  { bpm: 96,  lead: [72, 0, 76, 0, 79, 0, 76, 0, 74, 0, 77, 0, 79, 0, 0, 0], bass: [48, 0, 0, 0, 55, 0, 0, 0, 50, 0, 0, 0, 55, 0, 0, 0], vol: 0.55, hat: 0 },
     calm:   { bpm: 108, lead: [72, 76, 79, 76, 74, 77, 81, 77, 72, 76, 79, 84, 81, 79, 76, 0], bass: [48, 0, 55, 0, 48, 0, 55, 0, 45, 0, 52, 0, 45, 0, 52, 0], vol: 0.6, hat: 0 },
@@ -4112,6 +4206,7 @@ const Sound = (() => {
       osc.connect(g); g.connect(o.bus || sfxBus);
       osc.start(t0); osc.stop(t0 + o.dur + 0.03);
       stats.osc += 1;
+      if (stats.cur) stats.cur.push(Math.round(o.freq));   // v5.7.1 — 효과음 계측(주파수 배열 기록)
     } catch (e) {}
   }
   function noise(o) {
@@ -4147,8 +4242,18 @@ const Sound = (() => {
       const q = p * Math.pow(2, v / 12);
       const f1 = Math.min(2637, 880 * q), f2 = Math.min(2637, 1318 * q);
       stats.payLast = Math.round(f1);
+      stats.cur = [];
       tone({ freq: f1, type: 'triangle', dur: 0.12, vol: 0.4 });
       tone({ freq: f2, type: 'triangle', dur: 0.16, vol: 0.34, delay: 0.06 });
+      /* v5.7.1 — 20콤보+ 매 콤보(21·22·23·24…)마다 한 옥타브 위 고조 스파클 + 하모닉스 보조 차임 (낮은 볼륨 · 상한 2637Hz) */
+      stats.paySpark = c >= 20;
+      if (c >= 20) {
+        const sp = COMBO_SPARKLE_NOTES[(c - 20) % COMBO_SPARKLE_NOTES.length];
+        const h3 = Math.min(2637, Math.round(f2 * 1.5));
+        tone({ freq: sp, type: 'sine', dur: 0.10, vol: 0.16, delay: 0.025 });
+        tone({ freq: h3, type: 'sine', dur: 0.14, vol: 0.10, delay: 0.085 });
+      }
+      stats.payFreqs = stats.cur.slice(); stats.cur = null;
     },
     coin() { tone({ freq: 1568, freq2: 2093, type: 'square', dur: 0.07, vol: 0.16 }); },
     /* v4.7 — 지갑 적립 황금 팝: 반짝이는 코인 아르페지오 */
@@ -4210,39 +4315,35 @@ const Sound = (() => {
       tone({ freq: 98, freq2: 49, type: 'sine', dur: 0.38, vol: 0.36 });
       [1568, 1976, 2349, 2637].forEach((f, i) => tone({ freq: f, type: 'sine', dur: 0.12, vol: 0.18, delay: 0.52 + i * 0.05 }));
     },
-    /* v5.7 — 20콤보+ 전설 콤보: 20~24 아르페지오 · 25~29 한 키 상승+스파클 차임 · 30~39 옥타브 확장+팡파르 ·
-       40~49 초고속 상승 아르페지오+더블 차임 · 50+ 최강 전설 팡파르(매 10콤보마다 레이어 변주) */
+    /* v5.7.1 — 20콤보+ 전설 콤보: 티어마다 조성(루트 키)·리듬(스텝)·리드 음색·반주/차임 레이어가 다르다 (COMBO_LEGEND_SCORES)
+       20 C장조 · 25 E장조 · 30 F장조 · 40 E♭장조 · 50+ D장조(매 10콤보마다 팡파르 한 겹 더). 음역 상한 3136Hz 유지 */
     comboLegend(n) {
       const c = Math.max(20, n || 20);
       const tier = comboLegendTier(c);
+      const S = COMBO_LEGEND_SCORES[tier] || COMBO_LEGEND_SCORES[50];
       stats.combo += 1; stats.comboLast = 'legend' + tier; stats.comboTier = tier;
-      const F = COMBO_LEGEND_NOTES[tier] || COMBO_LEGEND_NOTES[20];
-      const step = tier === 40 ? 0.022 : tier >= 50 ? 0.028 : 0.035;
+      stats.cur = [];
       const extra = tier >= 50 ? Math.min(3, Math.floor((tier - 50) / 10)) : 0;
-      tone({ freq: tier >= 30 ? 98 : 131, freq2: tier >= 30 ? 49 : 55, type: 'sine', dur: 0.5, vol: 0.5 });
-      F.forEach((f, i) => tone({ freq: f, type: 'triangle', dur: tier === 40 ? 0.2 : 0.24, vol: 0.34, delay: i * step }));
-      const brass = tier >= 50 ? [196, 262, 392, 523, 784, 1047, 1568] : tier >= 30 ? [196, 262, 392, 523, 784, 1047] : [262, 523, 784, 1047];
-      brass.forEach((f, i) => tone({ freq: f, type: 'square', dur: 0.18, vol: 0.15, delay: i * step }));
-      if (tier >= 30) {   // 옥타브 확장 반주
-        [131, 165, 196, 262, 330, 392, 523, 659].forEach((f, i) => tone({ freq: f, type: 'triangle', dur: 0.2, vol: 0.2, delay: i * step + 0.01 }));
-      }
-      if (tier >= 25) {   // 스파클 차임 (25+)
-        const ch = tier >= 40 ? [2349, 2637, 3136, 2349, 2637, 3136] : [2349, 2637, 3136];
-        ch.forEach((f, i) => tone({ freq: f, type: 'sine', dur: 0.1, vol: 0.18, delay: 0.36 + i * 0.05 }));
-      }
-      if (tier >= 40) {   // 더블 차임 (40+)
-        [1568, 2093, 2637].forEach((f, i) => {
-          tone({ freq: f, type: 'triangle', dur: 0.12, vol: 0.2, delay: 0.3 + i * 0.06 });
-          tone({ freq: f, type: 'sine', dur: 0.12, vol: 0.16, delay: 0.36 + i * 0.06 });
-        });
-      }
-      for (let i = 0; i < (tier >= 50 ? 14 : 10); i++) tone({ freq: i % 2 ? 2637 : 3136, type: 'sine', dur: 0.07, vol: 0.16 * (1 - i / 16), delay: 0.4 + i * (tier === 40 ? 0.03 : tier >= 50 ? 0.034 : 0.045) });
-      noise({ freq: tier >= 50 ? 8000 : 7600, freq2: 400, dur: 0.6 + extra * 0.05, vol: 0.3 });
-      const tail = tier >= 50 ? [1047, 1319, 1568, 2093, 2637, 3136] : [1319, 1568, 2093, 2637, 3136];
-      tail.forEach((f, i) => tone({ freq: f, type: 'triangle', dur: 0.26, vol: 0.3, delay: 0.86 + i * 0.05 }));
+      tone({ freq: S.bass.from, freq2: S.bass.to, type: S.bass.type, dur: S.bass.dur, vol: S.bass.vol });
+      S.notes.forEach((f, i) => tone({ freq: f, type: S.leadType, dur: S.leadDur, vol: S.leadVol, delay: i * S.step }));
+      S.chord.notes.forEach((f, i) => tone({ freq: f, type: S.chord.type, dur: S.chord.dur, vol: S.chord.vol, delay: i * S.chord.step }));
+      if (S.octave) S.octave.notes.forEach((f, i) => tone({ freq: f, type: S.octave.type, dur: S.octave.dur, vol: S.octave.vol, delay: i * S.octave.step + S.octave.shift }));
+      S.chimes.notes.forEach((f, i) => tone({ freq: f, type: S.chimes.type, dur: S.chimes.dur, vol: S.chimes.vol, delay: S.chimes.at + i * S.chimes.step }));
+      if (S.doubleChime) S.doubleChime.notes.forEach((f, i) => {
+        tone({ freq: f, type: 'triangle', dur: S.doubleChime.dur, vol: S.doubleChime.vol, delay: S.doubleChime.at + i * S.doubleChime.step });
+        tone({ freq: f, type: 'sine', dur: S.doubleChime.dur, vol: S.doubleChime.vol * 0.8, delay: S.doubleChime.at + 0.02 + i * S.doubleChime.step });
+      });
+      for (let i = 0; i < S.sparkles.n; i++) tone({ freq: S.sparkles.notes[i % S.sparkles.notes.length], type: 'sine', dur: 0.07, vol: S.sparkles.vol * (1 - i / (S.sparkles.n + 6)), delay: S.sparkles.at + i * S.sparkles.step });
+      if (S.held) S.held.notes.forEach((f, i) => tone({ freq: f, type: S.held.type, dur: S.held.dur, vol: S.held.vol, delay: S.held.at + i * 0.012 }));
+      if (S.heldHi) S.heldHi.notes.forEach((f, i) => tone({ freq: f, type: S.heldHi.type, dur: S.heldHi.dur, vol: S.heldHi.vol, delay: S.heldHi.at + i * 0.012 }));
+      noise({ freq: S.noise.freq, freq2: S.noise.freq2, dur: S.noise.dur + extra * 0.05, vol: S.noise.vol });
+      S.tail.notes.forEach((f, i) => tone({ freq: f, type: S.tail.type, dur: S.tail.dur, vol: S.tail.vol, delay: S.tail.at + i * S.tail.step }));
       for (let k = 0; k < extra; k++) {   // 50+ 매 10콤보마다 팡파르 한 겹 더
-        [784, 1047, 1319, 1568].forEach((f, i) => tone({ freq: f, type: 'square', dur: 0.16, vol: 0.12, delay: 1.18 + k * 0.12 + i * 0.04 }));
+        [S.notes[0] * 2, S.notes[2] * 2, S.notes[3] * 2, S.notes[4] * 2].forEach((f, i) => tone({ freq: Math.min(3136, f), type: 'square', dur: 0.16, vol: 0.12, delay: 1.55 + k * 0.12 + i * 0.04 }));
       }
+      stats.legendFreqs = stats.cur.slice();
+      stats.legendSig = { tier, key: S.key, root: S.root, step: S.step, leadType: S.leadType, chimeType: S.chimes.type, notes: S.notes.slice() };
+      stats.cur = null;
     },
     comboSmall() { stats.combo += 1; stats.comboLast = 'small3'; tone({ freq: 880, freq2: 1320, type: 'triangle', dur: 0.12, vol: 0.34 }); tone({ freq: 1320, type: 'triangle', dur: 0.16, vol: 0.26, delay: 0.05 }); noise({ freq: 3800, freq2: 1400, dur: 0.1, vol: 0.14 }); },
     comboMid() { return sfx.comboSweet(); },
@@ -4251,7 +4352,20 @@ const Sound = (() => {
     /* v4.0 웨이브 입장 탁! 탁! / 슝-팡! / 웨이브 퍼펙트 팡파르 / 진상 교란·복구 */
     waveSeat(k) { const p = 1 + Math.min(3, (k || 1) - 1) * 0.09; tone({ freq: 680 * p, freq2: 520 * p, type: 'triangle', dur: 0.07, vol: 0.34 }); noise({ freq: 2600, freq2: 900, dur: 0.045, vol: 0.14 }); },
     launch() { noise({ freq: 900, freq2: 3600, dur: 0.11, vol: 0.2, ftype: 'bandpass', q: 0.9 }); tone({ freq: 620, freq2: 1240, type: 'triangle', dur: 0.1, vol: 0.26 }); },
-    pop(combo) { const c = Math.max(0, combo || 0); const p = Math.pow(2, Math.min(c, 16) / 24); const v = c >= 20 ? [0, 2, -2, 3, -3][Math.floor((c - 20) / 5) % 5] : 0; const q = p * Math.pow(2, v / 12); const f1 = Math.min(2637, 1180 * q), f2 = Math.min(2637, 1760 * q); stats.popLast = Math.round(f1); tone({ freq: f1, freq2: f2, type: 'triangle', dur: 0.12, vol: 0.36 }); tone({ freq: f2, type: 'triangle', dur: 0.14, vol: 0.24, delay: 0.035 }); noise({ freq: 5200, freq2: 1200, dur: 0.13, vol: 0.2 }); },
+    pop(combo) {
+      const c = Math.max(0, combo || 0); const p = Math.pow(2, Math.min(c, 16) / 24); const v = c >= 20 ? [0, 2, -2, 3, -3][Math.floor((c - 20) / 5) % 5] : 0; const q = p * Math.pow(2, v / 12);
+      const f1 = Math.min(2637, 1180 * q), f2 = Math.min(2637, 1760 * q); stats.popLast = Math.round(f1);
+      stats.cur = [];
+      tone({ freq: f1, freq2: f2, type: 'triangle', dur: 0.12, vol: 0.36 }); tone({ freq: f2, type: 'triangle', dur: 0.14, vol: 0.24, delay: 0.035 }); noise({ freq: 5200, freq2: 1200, dur: 0.13, vol: 0.2 });
+      /* v5.7.1 — 20콤보+ 매 콤보 팝에도 한 옥타브 위 스파클 보조 차임 (낮은 볼륨 · 상한 2637Hz) */
+      stats.popSpark = c >= 20;
+      if (c >= 20) {
+        const sp = COMBO_SPARKLE_NOTES[(c - 20) % COMBO_SPARKLE_NOTES.length];
+        tone({ freq: sp, type: 'sine', dur: 0.09, vol: 0.15, delay: 0.02 });
+        tone({ freq: Math.min(2637, Math.round(f1 * 1.5)), type: 'sine', dur: 0.12, vol: 0.10, delay: 0.07 });
+      }
+      stats.popFreqs = stats.cur.slice(); stats.cur = null;
+    },
     perfect() { [784, 988, 1175, 1568, 1976].forEach((f, i) => tone({ freq: f, type: 'triangle', dur: 0.2, vol: 0.32, delay: i * 0.055 })); noise({ freq: 6400, freq2: 900, dur: 0.32, vol: 0.2 }); tone({ freq: 1568, type: 'sine', dur: 0.3, vol: 0.18, delay: 0.24 }); },
     scrambleOn() { tone({ freq: 520, freq2: 360, type: 'square', dur: 0.1, vol: 0.2 }); tone({ freq: 420, freq2: 300, type: 'square', dur: 0.12, vol: 0.2, delay: 0.1 }); noise({ freq: 1400, freq2: 500, dur: 0.16, vol: 0.16 }); },
     restore() { [660, 880, 1320].forEach((f, i) => tone({ freq: f, type: 'triangle', dur: 0.12, vol: 0.3, delay: i * 0.045 })); noise({ freq: 5200, freq2: 1800, dur: 0.12, vol: 0.14 }); },
@@ -4531,7 +4645,7 @@ function newGameState(stageIdx, demo) {
     lost: { badReview: 0, bill: 0, villain: 0, other: 0, wrong: 0 },
     failCauses: { delivery: 0, wait_service: 0, clean_hygiene: 0, villain_boss: 0, tax_bill: 0, random_rage: 0 },
     combo: 0, comboT: 0, bestCombo: 0, feverT: 0, comboDrinkGiven: false, feverCount: 0,
-    comboFx: null, comboFxSeq: 0, comboGlowT: 0,
+    comboFx: null, comboFxSeq: 0, comboGlowT: 0, comboGlowCol: '',
     wrongTaps: 0, wrongPulse: 0, lastTapMenu: null,
     orderSeqNext: 0, orderCombo: 0, bestOrderCombo: 0, noSeatAt: -99, waveWaitAt: -99,
     /* v4.0 — 즉발 서빙 · 동시 웨이브 · 퍼펙트 · 진상 순서 교란 */
@@ -4685,11 +4799,11 @@ function bumpCombo() {
     G.comboDrinkGiven = true;
     grantServiceDrink();
   }
-  if (G.combo >= TUNE.feverAt && G.feverT <= 0) {
-    startFever();
-  } else {
-    comboMilestone('combo', G.combo);
-  }
+  /* v5.7.1 — 피버 발동과 20콤보+ 마일스톤이 겹쳐도 마일스톤 연출·효과음이 절대 누락되지 않게 분리.
+     같은 순간에 겹치면(10콤보+) 시끄러워지지 않게 피버 징글만 양보하고 배너·연출은 그대로 낸다. */
+  const milestoneTier = comboFxTier(G.combo);
+  if (milestoneTier) comboMilestone('combo', G.combo);
+  if (G.combo >= TUNE.feverAt && G.feverT <= 0) startFever(!!milestoneTier && G.combo >= 10);
 }
 /* ---------- v3.2 콤보 마일스톤 특수효과 (3 / 5 / 8 / 10·15·20… · 0.5초 안에 터지는 맛)
    v5.3 — 연속 콤보 도파민 연출: 1~4 상승 핑 → 5 좋아요! → 10 대박! → 15 미쳤다!! + 골드 플래시 → 20+ 전설의 손놀림!! + 골드 폭죽 */
@@ -4700,7 +4814,20 @@ function comboFxTier(n) {
   if (n > 8 && n % 5 === 0) return 'huge';
   return null;
 }
+/* v5.7.1 — 20콤보+ 단계별 문구·색·배지: 20~24 전설의 손놀림(골드+핑크) · 25~29 신들린 손(시안+골드) ·
+   30~39 카페의 신(에메랄드+골드) · 40~49 우주급 장사(퍼플+레인보우) · 50+ 살아있는 전설(화이트 골드) */
+function comboLegendStyle(n) {
+  if (n >= 50) return { tier: 50, cls: 'legend50', col: '#FFF6D8', rgb: '255,246,216', chip: '50+', badge: '👑 50+' };
+  if (n >= 40) return { tier: 40, cls: 'legend40', col: '#B07CFF', rgb: '176,124,255', chip: '40+', badge: '🌌 40+' };
+  if (n >= 30) return { tier: 30, cls: 'legend30', col: '#2FE08A', rgb: '47,224,138', chip: '30+', badge: '♛ 30+' };
+  if (n >= 25) return { tier: 25, cls: 'legend25', col: '#5CE1FF', rgb: '92,225,255', chip: '25+', badge: '✦ 25+' };
+  return { tier: 20, cls: 'legend20', col: '#FF6AD5', rgb: '255,106,213', chip: '20+', badge: '★ 20+' };
+}
 function comboFxLabel(n) {
+  if (n >= 50) return '살아있는 전설!!';
+  if (n >= 40) return '우주급 장사!!';
+  if (n >= 30) return '카페의 신!!';
+  if (n >= 25) return '신들린 손!!';
   if (n >= 20) return '전설의 손놀림!!';
   if (n >= 15) return '미쳤다!!';
   if (n >= 10) return '대박!';
@@ -4709,7 +4836,7 @@ function comboFxLabel(n) {
   return '';
 }
 function comboColor(n) {
-  if (n >= 20) return '#FF6AD5';
+  if (n >= 20) return comboLegendStyle(n).col;
   if (n >= 10) return '#FF8A4A';   // 코랄
   return '#FFC83D';                // 골드
 }
@@ -4724,8 +4851,8 @@ function spawnStarRain(n, colors) {
   }
 }
 /* v5.3 — 20콤보+ 황금 폭죽: 황금 스파크 폭발 + 황금 색종이 비 */
-function spawnGoldFireworks(n) {
-  const cols = ['#FFE14D', '#FFC83D', '#FFF3B0', '#FFB020', '#FF8A4A'];
+function spawnGoldFireworks(n, cols) {
+  cols = cols || ['#FFE14D', '#FFC83D', '#FFF3B0', '#FFB020', '#FF8A4A'];
   for (let i = 0; i < (n || 18); i++) {
     const cx = pick([70, 195, 320]), cy = rand(90, 250);
     const a = Math.random() * Math.PI * 2, sp = rand(60, 210);
@@ -4742,7 +4869,8 @@ function comboMilestone(kind, n) {
   const ox = o ? R.iso(o.u, o.v)[0] : 195, oy = o ? R.iso(o.u, o.v)[1] : 330;
   const col = comboColor(n);
   const label = comboFxLabel(n);
-  G.comboFx = { kind, n, tier, label, col, rainbow: n >= 20, t: 0, dur: tier === 'small' ? 0.45 : n >= 20 ? 1.0 : n >= 15 ? 0.95 : 0.85 };
+  if (n < 20) G.comboGlowCol = '';
+  G.comboFx = { kind, n, tier, label, col, rainbow: n >= 40, t: 0, dur: tier === 'small' ? 0.45 : n >= 20 ? 1.0 : n >= 15 ? 0.95 : 0.85 };
   G.comboFxSeq = (G.comboFxSeq || 0) + 1;
   if (tier === 'small') {
     // 3콤보: 사장님 주변 작은 황금 스파크 + 가벼운 팡!
@@ -4770,17 +4898,31 @@ function comboMilestone(kind, n) {
     G.shake = Math.max(G.shake, 9);
     Sound.sfx.comboBig();
   } else if (n >= 20) {
-    // 20콤보+ · '전설의 손놀림!!' — 미세 화면 셰이크 + 황금 폭죽 + 강한 잔상 + 대폭발 축하 차임·트릴
-    G.hitstop = Math.max(G.hitstop, 0.09);
-    G.goldFlash = Math.max(G.goldFlash || 0, 0.55);
-    G.comboGlowT = 1.3;
-    G.rings.push({ x: 195, y: 300, r0: 18, r1: 330, color: col, t: 0, life: 0.66, w: 16 });
-    G.rings.push({ x: 195, y: 300, r0: 10, r1: 240, color: '#FFE14D', t: 0, life: 0.52, w: 9 });
-    G.rings.push({ x: 195, y: 300, r0: 6, r1: 170, color: '#FFF3B0', t: 0, life: 0.44, w: 6 });
-    G.rings.push({ x: ox, y: oy - 22, r0: 12, r1: 150, color: col, t: 0, life: 0.48, w: 8 });
-    spawnCoinRain(26); spawnStarRain(34, ['#FFE14D', '#FFC83D', '#FFF3B0', '#FFB020']); spawnGoldFireworks(20);
-    sparks(ox, oy - 30, '#FFE14D', 18);
-    G.shake = Math.max(G.shake, 15);
+    /* v5.7.1 — 20콤보+ 단계별 연출: 20 골드+핑크 / 25 시안+골드 / 30 에메랄드+골드(확장 링·스파크) / 40 퍼플+레인보우 / 50+ 화이트 골드 풀폭죽 */
+    const st = comboLegendStyle(n);
+    const t = st.tier;
+    const rainbowCols = ['#B07CFF', '#FF6AD5', '#5CE1FF', '#FFE14D', '#8CFF8A'];
+    const whiteGold = ['#FFFFFF', '#FFF6D8', '#FFE14D', '#FFD77A', '#FFFBE6'];
+    const ringMax = t >= 50 ? 440 : t >= 40 ? 400 : t >= 30 ? 380 : t >= 25 ? 360 : 330;
+    const ringW = t >= 50 ? 22 : t >= 40 ? 20 : t >= 30 ? 19 : t >= 25 ? 18 : 16;
+    const nCoin = t >= 50 ? 42 : t >= 40 ? 36 : t >= 30 ? 32 : t >= 25 ? 29 : 26;
+    const nStar = t >= 50 ? 52 : t >= 40 ? 46 : t >= 30 ? 42 : t >= 25 ? 38 : 34;
+    const nFire = t >= 50 ? 46 : t >= 40 ? 38 : t >= 30 ? 32 : t >= 25 ? 26 : 20;
+    const starCols = t >= 50 ? whiteGold : t >= 40 ? rainbowCols : t >= 30 ? ['#46E69B', '#FFE14D', '#FFF3B0', '#FFD77A'] : t >= 25 ? ['#5CE1FF', '#FFE14D', '#FFF3B0', '#9FF0FF'] : ['#FFE14D', '#FFC83D', '#FFF3B0', '#FF8AC8'];
+    const fireCols = t >= 50 ? whiteGold : t >= 40 ? rainbowCols : t >= 30 ? ['#46E69B', '#FFE14D', '#FFF3B0', '#2FE08A', '#FFD77A'] : t >= 25 ? ['#5CE1FF', '#FFE14D', '#FFF3B0', '#BFF6FF', '#FFB020'] : ['#FFE14D', '#FFC83D', '#FFF3B0', '#FF6AD5', '#FF8A4A'];
+    G.hitstop = Math.max(G.hitstop, 0.1);
+    G.goldFlash = Math.max(G.goldFlash || 0, t >= 30 ? 0.75 : 0.55);
+    G.comboGlowT = t >= 50 ? 1.7 : t >= 40 ? 1.6 : t >= 30 ? 1.5 : t >= 25 ? 1.4 : 1.3;
+    G.comboGlowCol = st.rgb;   // v5.7.1 — 화면 가장자리 글로우 색도 단계별 (render.js)
+    G.rings.push({ x: 195, y: 300, r0: 18, r1: ringMax, color: col, t: 0, life: 0.66, w: ringW });
+    G.rings.push({ x: 195, y: 300, r0: 10, r1: Math.round(ringMax * 0.73), color: '#FFE14D', t: 0, life: 0.52, w: 9 });
+    G.rings.push({ x: 195, y: 300, r0: 6, r1: Math.round(ringMax * 0.52), color: '#FFF3B0', t: 0, life: 0.44, w: 6 });
+    if (t >= 30) G.rings.push({ x: 195, y: 300, r0: 4, r1: Math.round(ringMax * 1.08), color: t >= 50 ? '#FFFFFF' : t >= 40 ? '#FF6AD5' : '#46E69B', t: 0, life: 0.72, w: 8 });
+    if (t >= 50) G.rings.push({ x: 195, y: 300, r0: 2, r1: Math.round(ringMax * 1.2), color: '#FFFBE6', t: 0, life: 0.8, w: 5 });
+    G.rings.push({ x: ox, y: oy - 22, r0: 12, r1: 150 + (t >= 30 ? 30 : 0), color: col, t: 0, life: 0.48, w: 8 });
+    spawnCoinRain(nCoin); spawnStarRain(nStar, starCols); spawnGoldFireworks(nFire, fireCols);
+    sparks(ox, oy - 30, col, 18 + (t >= 30 ? 6 : 0)); sparks(ox, oy - 36, '#FFE14D', t >= 40 ? 14 : 8);
+    G.shake = Math.max(G.shake, t >= 50 ? 20 : t >= 40 ? 19 : t >= 30 ? 18 : t >= 25 ? 17 : 15);
     Sound.sfx.comboLegend(n);
   } else if (n >= 15) {
     // 15콤보 · '미쳤다!!' — 골드 플래시 + 강한 충격파 + 신스 스웰·팡파르
@@ -4808,11 +4950,12 @@ function comboMilestone(kind, n) {
   }
   return true;
 }
-function startFever() {
+function startFever(skipSfx) {
   G.feverT = TUNE.feverDur;
   G.feverCount += 1;
-  comboMilestone('combo', G.combo);   // ×8 COMBO! 팝 + 히트스톱 + 황금 충격파 + 별·코인 폭우
-  Sound.sfx.fever();
+  /* v5.7.1 — 콤보 마일스톤 연출·효과음은 bumpCombo가 항상 따로 처리한다(여기서 comboMilestone을 부르지 않음 → 누락·중복 0).
+     skipSfx=true 면 같은 순간 터진 10콤보+ 마일스톤 효과음과 겹치지 않게 피버 징글만 생략(배너·연출은 유지). */
+  if (!skipSfx) Sound.sfx.fever();
   addBanner('🔥 피크타임! 매출 2배!', 'gold', 2.0);
   addToastStage('⚡ 피크타임! 10초간 속도 1.7배 · 매출 2배!');
   spawnCoinRain(26);
@@ -4895,7 +5038,7 @@ function badReview(cause, frac, x, y) {
   G.shake = Math.max(G.shake, 8);
   addFloatS(x, y - 52, '💔 악플 ★1 -' + fmtMan1(amt), '#FF6A78', 14, 1.2);
   Sound.sfx.bad();
-  addBanner('★1 악플! 운영자금 하락', 'alert', 2.2);
+  addBanner('★1 악플! 매출 하락', 'alert', 2.2);
 }
 
 function niceSaveFx(x, y, bonusCash) {
@@ -6116,12 +6259,8 @@ function applyItem(id) {
     const bonus = ws.length ? Math.round(G.goal * TUNE.serviceTip * TUNE.dessertMul) : 0;
     if (bonus > 0) addCash(bonus, 'dessert');
     if (ws.length) {
-      for (let k = 0; k < 2; k++) {
-        G.combo += 1; G.comboPop = 0.26;
-        if (G.combo > G.bestCombo) G.bestCombo = G.combo;
-        if (G.combo >= TUNE.feverAt && G.feverT <= 0) startFever();
-      }
-      G.comboT = TUNE.comboWindow;
+      /* v5.7.1 — 아이템으로 오른 콤보도 마일스톤·피버 효과음이 누락되지 않게 bumpCombo 경로로 */
+      bumpCombo(); bumpCombo();
     }
     G.buffs.dessertT = COOKIE_BUFF_T;
     spawnHeartRain(16); spawnCoinRain(22);
@@ -6232,9 +6371,8 @@ function applyItem(id) {
   }
   if (id === 'coupon_sticker') {
     G.buffs.couponT = 12;
-    G.combo += 2; G.comboPop = 0.26; G.comboT = TUNE.comboWindow;
-    if (G.combo > G.bestCombo) G.bestCombo = G.combo;
-    if (G.combo >= TUNE.feverAt && G.feverT <= 0) startFever();
+    /* v5.7.1 — 쿠폰 스티커 콤보 +2도 마일스톤·피버 효과음 누락 없이 bumpCombo 경로로 */
+    bumpCombo(); bumpCombo();
     G.orderCombo = Math.min(20, G.orderCombo + 2);
     Sound.sfx.cheer();
     addFloatS(195, 238, '🏷️ 쿠폰 스티커! 콤보 +2 · 12초 매출 +15%', '#FFD08A', 16, 1.4);
@@ -7146,12 +7284,12 @@ function bossFail(sub, reason, v) {
   Sound.sfx.bossFail();
   let msg = '';
   if (sub === 'hygiene') { badReview('clean_hygiene', TUNE.badReviewLoss, 195, 220); G.stampKind = 'fine'; G.stampT = 1.2; msg = (reason === 'trust' ? '🚨 위생 점수 0! 위생 지적! 과태료 -' : '🚨 위생 지적! 과태료 -') + fmtMan1(Math.round(G.goal * frac)); }
-  else if (sub === 'foodie') { for (let i = 0; i < 3; i++) badReview('random_rage', TUNE.badReviewLoss, 195, 220 + i * 10); msg = '💀 악플 분노 100%! 먹튀단 폭로! 악플 폭탄 · 운영자금 -' + Math.round(frac * 100) + '%'; }
-  else if (sub === 'franchise') { let n = 0; for (const c of G.customers) { if (c.state === 'waiting' && n < 2) { walkout(c); n++; } } msg = (reason === 'order' ? '🏪 단골 주문 부족! ' : '🏪 전단지 정리 실패! ') + '프랜차이즈에 단골 이탈! 손님 2명 이탈 · 운영자금 -' + Math.round(frac * 100) + '%'; }
-  else if (sub === 'labor') { badReview('villain_boss', TUNE.badReviewLoss, 195, 220); msg = (reason === 'misjudge' ? '📋 틀림 3번! ' : '📋 서류 미완! ') + '근로감독 과태료! 운영자금 -' + fmtMan1(Math.round(G.goal * frac)); }
+  else if (sub === 'foodie') { for (let i = 0; i < 3; i++) badReview('random_rage', TUNE.badReviewLoss, 195, 220 + i * 10); msg = '💀 악플 분노 100%! 먹튀단 폭로! 악플 폭탄 · 매출 -' + Math.round(frac * 100) + '%'; }
+  else if (sub === 'franchise') { let n = 0; for (const c of G.customers) { if (c.state === 'waiting' && n < 2) { walkout(c); n++; } } msg = (reason === 'order' ? '🏪 단골 주문 부족! ' : '🏪 전단지 정리 실패! ') + '프랜차이즈에 단골 이탈! 손님 2명 이탈 · 매출 -' + Math.round(frac * 100) + '%'; }
+  else if (sub === 'labor') { badReview('villain_boss', TUNE.badReviewLoss, 195, 220); msg = (reason === 'misjudge' ? '📋 틀림 3번! ' : '📋 서류 미완! ') + '근로감독 과태료! 매출 -' + fmtMan1(Math.round(G.goal * frac)); }
   else if (sub === 'lease') { badReview('villain_boss', TUNE.badReviewLoss, 195, 220); msg = (reason === 'misjudge' ? '🏢 틀림 3번! ' : '🏢 시간 초과! ') + '독소조항 강제 서명! 월세 인상 -' + Math.round(frac * 100) + '%'; }
-  else if (sub === 'booked') { let n = 0; for (const c of G.customers) { if (c.state === 'waiting' && n < 3) { walkout(c); n++; } } badReview('wait_service', TUNE.badReviewLoss, 195, 220); msg = '🍂 가을 단체주문 미달! 손님 이탈 · 운영자금 -' + Math.round(frac * 100) + '%'; }
-  else if (sub === 'tax') { for (let i = 0; i < 2; i++) badReview('tax_bill', TUNE.badReviewLoss, 195, 220 + i * 10); msg = (reason === 'misjudge' ? '🧾 틀림 3번! ' : reason === 'order' ? '🧾 연말 주문 미달! ' : '🧾 영수증 미완! ') + '세무조사 추징금! 운영자금 -' + Math.round(frac * 100) + '%'; }
+  else if (sub === 'booked') { let n = 0; for (const c of G.customers) { if (c.state === 'waiting' && n < 3) { walkout(c); n++; } } badReview('wait_service', TUNE.badReviewLoss, 195, 220); msg = '🍂 가을 단체주문 미달! 손님 이탈 · 매출 -' + Math.round(frac * 100) + '%'; }
+  else if (sub === 'tax') { for (let i = 0; i < 2; i++) badReview('tax_bill', TUNE.badReviewLoss, 195, 220 + i * 10); msg = (reason === 'misjudge' ? '🧾 틀림 3번! ' : reason === 'order' ? '🧾 연말 주문 미달! ' : '🧾 영수증 미완! ') + '세무조사 추징금! 매출 -' + Math.round(frac * 100) + '%'; }
   G.bossLast = { sub, result: 'fail', name: def.name, bonus: 0, loss: Math.round(G.goal * frac), reason };
   addBanner(msg, 'alert', 2.8);
   addToastStage(msg);
@@ -7410,13 +7548,13 @@ function onCouncilArrive(v) {
     G.suspendT = 1.4;
     G.stampKind = 'stop'; G.stampT = 1.5;
     Sound.sfx.siren(); Sound.sfx.thud();
-    addBanner('⛔ 구청 2차 방문! 영업정지 — 운영자금 -50%!', 'alert', 2.8);
-    addFloatS(sx, sy - 66, '-' + fmtMan1(cut) + '!! 운영자금 반토막!', '#FF5A6A', 22, 1.6);
+    addBanner('⛔ 구청 2차 방문! 영업정지 — 매출 -50%!', 'alert', 2.8);
+    addFloatS(sx, sy - 66, '-' + fmtMan1(cut) + '!! 매출 반토막!', '#FF5A6A', 22, 1.6);
     // 매출 게이지 반토막 충격 — 유리 파편 + 충격 링
     for (let i = 0; i < 26; i++) { const a = Math.random() * Math.PI * 2, sp = rand(60, 260); G.parts.push({ kind: 'shard', x: 195 + rand(-30, 30), y: 58 + rand(-12, 12), vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 60, t: 0, life: rand(0.6, 1.1), rot: rand(0, 6), size: rand(4, 9), color: pick(['#FFE0E0', '#FF9AA8', '#FFFFFF', '#FF4757']) }); }
     G.rings.push({ x: 195, y: 58, r0: 10, r1: 190, color: '#FF4757', t: 0, life: 0.5, w: 10 });
     G.rings.push({ x: 195, y: 58, r0: 6, r1: 120, color: '#FFE878', t: 0, life: 0.4, w: 5 });
-    addToastStage('⛔ 구청 2차 방문 — 영업정지! 운영자금 50%가 날아갔어요!');
+    addToastStage('⛔ 구청 2차 방문 — 영업정지! 매출 50%가 날아갔어요!');
   }
   G.rings.push({ x: sx, y: sy - 20, r0: 12, r1: 80, color: '#3D7BFF', t: 0, life: 0.5, w: 6 });
   sparks(sx, sy - 30, '#FF4757', 10);
@@ -7785,9 +7923,9 @@ function kidSpill(k) {
     const t = G.tables[ti]; t.state = 'dirty'; t.dirtyT = 0; t.dirtyAcc = 0; t.claim = null; t.flashT = 0.4;
     const [tx, ty] = R.iso(WORLD.tables[ti].u, WORLD.tables[ti].v);
     sparks(tx, ty - 4, '#9BE8FF', 10);
-    addToastStage('🧒 앗! 컵 쏟았어요! 운영자금 -' + fmtMan1(G.goal * loss) + ' · 더러운 테이블 → 청소 톡!');
+    addToastStage('🧒 앗! 컵 쏟았어요! 매출 -' + fmtMan1(G.goal * loss) + ' · 더러운 테이블 → 청소 톡!');
   } else {
-    addToastStage('🧒 앗! 컵 쏟았어요! 운영자금 -' + fmtMan1(G.goal * loss));
+    addToastStage('🧒 앗! 컵 쏟았어요! 매출 -' + fmtMan1(G.goal * loss));
   }
   Sound.sfx.buzz();
   k.state = 'leaving'; k.happy = false; k.wp = null; k.claim = null; k.say = ''; k.sayT = 0;
@@ -8310,7 +8448,7 @@ function simulate(dt) {
   if (G.cash < G.goal * 0.25) {
     G.hbT = (G.hbT || 0) - dt;
     if (G.hbT <= 0) { G.hbT = 0.85; Sound.sfx.heartbeat(); }
-    if (!G.warnLow) { G.warnLow = true; addToastStage('💸 운영자금 25% 이하! 적자 폐업 직전 — 서둘러요!'); }
+    if (!G.warnLow) { G.warnLow = true; addToastStage('💸 매출 25% 이하! 적자 폐업 직전 — 서둘러요!'); }
   } else { G.hbT = 0; G.warnLow = false; }
 
   if (G.cash >= G.goal) { finish(true); return; }
@@ -12390,10 +12528,11 @@ const R = {
       ctx.fillStyle = gr; ctx.fillRect(0, 0, 390, H);
     }
     if (g.comboGlowT > 0) {
-      // v3.2 콤보 마일스톤: 캔버스 가장자리 은은한 앰버 글로우 (0.6초)
+      // v3.2 콤보 마일스톤: 캔버스 가장자리 은은한 글로우 (0.6초) — v5.7.1: 20콤보+는 단계별 색(핑크·시안·에메랄드·퍼플·화이트골드)
       const k = Math.min(1, g.comboGlowT / 0.6);
+      const gc = g.comboGlowCol || '255,170,40';
       const gr = ctx.createRadialGradient(195, H * 0.5, H * 0.24, 195, H * 0.5, H * 0.74);
-      gr.addColorStop(0, 'rgba(255,190,60,0)'); gr.addColorStop(0.62, `rgba(255,170,40,${0.10 * k})`); gr.addColorStop(1, `rgba(255,140,20,${0.48 * k})`);
+      gr.addColorStop(0, `rgba(${gc},0)`); gr.addColorStop(0.62, `rgba(${gc},${0.10 * k})`); gr.addColorStop(1, `rgba(${gc},${0.48 * k})`);
       ctx.fillStyle = gr; ctx.fillRect(0, 0, 390, H);
     }
     if (g.feverT > 0) {
@@ -13547,7 +13686,7 @@ const UI = {
         <div class="intro-tier t-${st.theme}">
           <span class="it-stars">${st.stars}</span><span class="it-name">${st.month} · ${st.name}</span>
         </div>
-        <div class="intro-goal">${fmtTime(st.duration)} 안에 <b>운영자금 ${fmtMan(st.goal)}</b> 돌파!<small>시작 운영자금 ${fmtMan(startCash)} · 누적 Lv.${cum}</small></div>
+        <div class="intro-goal">${fmtTime(st.duration)} 안에 <b>매출 ${fmtMan(st.goal)}</b> 돌파!<small>시작 운영자금 ${fmtMan(startCash)}에서 출발 · 누적 Lv.${cum}</small></div>
         <ul class="intro-lines">
           ${lines.map((t) => `<li>${t}</li>`).join('')}
         </ul>
@@ -13600,7 +13739,7 @@ const UI = {
         <div class="lvup-art"><span class="lv-rays" aria-hidden="true"></span><div class="lv-frame"><img class="lv-owner-img" src="${ART_BOSS_HYPE}" alt="야심 폭발한 사장님 극화체 일러스트" draggable="false"></div></div>
         <div class="lvup-quote">“${quote}”</div>
         <div class="lvup-metrics">
-          <div class="lv-m m-cash"><span class="lm-l">현재 운영자금</span><span class="lm-v">${m.cash}</span><i>/ ${m.goal}</i></div>
+          <div class="lv-m m-cash"><span class="lm-l">현재 매출</span><span class="lm-v">${m.cash}</span><i>/ ${m.goal}</i></div>
           <div class="lv-m m-acc"><span class="lm-l">순서 정확도</span><span class="lm-v">${m.acc}</span></div>
           <div class="lv-m m-combo"><span class="lm-l">최고 콤보</span><span class="lm-v">${m.combo}</span></div>
           <div class="lv-m m-perf"><span class="lm-l">퍼펙트 웨이브</span><span class="lm-v">${m.perfect}</span></div>
@@ -13617,7 +13756,7 @@ const UI = {
     Sound.sfx.click();
     this.setOverlay(`<div class="ov ov-dim"><div class="pause-card">
       <div class="pause-title">잠깐 쉬는 중</div>
-      <div class="pause-sub">${G.st.month} · ${G.st.name} — 운영자금 ${fmtMan(G.cash)} / ${fmtMan(G.goal)}</div>
+      <div class="pause-sub">${G.st.month} · ${G.st.name} — 매출 ${fmtMan(G.cash)} / ${fmtMan(G.goal)}</div>
       <button class="btn green" data-act="resume">계속하기 ▶</button>
       <button class="btn" data-act="restart">이 달 처음부터</button>
       <button class="btn small ghost" data-act="retryTut" style="width:100%">❓ 게임 방법 다시 보기</button>
@@ -13714,7 +13853,7 @@ const UI = {
     const needMore = Math.max(0, up.cost - PERM_STATE.fame);
     const title = anyCan
       ? `${r.cleared ? '영구 강화' : '바로 해금 가능한 업그레이드'} · ⭐ 리뷰 별점 <b>${PERM_STATE.fame}</b>`
-      : `다음 목표 업그레이드 · ⭐ 리뷰 별점 <b>${PERM_STATE.fame}</b> — ⭐${up.cost}개 모이면 강화 가능!`;
+      : `다음 목표 업그레이드 · ⭐${up.cost}개 모이면 강화 가능!`;
     return `<div class="up-suggest${anyCan ? '' : ' next-goal'}" data-next="${anyCan ? '0' : '1'}">
       <div class="us-title">${title}</div>
       <div class="us-row">
@@ -13780,7 +13919,7 @@ const UI = {
           ${praiseHtml}
           ${this.receiptLines(res)}
           <div class="r-sep"></div>
-          <div class="r-total"><span class="rl">최종 운영자금</span><span class="rv">${fmtMan(res.cash)}</span></div>
+          <div class="r-total"><span class="rl">최종 매출</span><span class="rv">${fmtMan(res.cash)}</span></div>
           <div class="r-goal">목표 ${fmtMan(res.goal)} 돌파! <b>${Math.round(res.pct)}%</b> 달성</div>
           ${this.bossResultChip(res)}
           ${isWeakClear(res) ? this.recCalloutHtml(res) : ''}
@@ -13820,7 +13959,7 @@ const UI = {
     /* v4.6 — 실패 사유 1줄 배지: 왜 졌는지 헤더(fail-hero) 안에 큼직하게 */
     const fr = res.failReason || (res.cash <= 0 ? 'broke' : 'time');
     const reasonHtml = fr === 'broke'
-      ? `<div class="fail-reason broke" role="status">💸 운영자금 바닥! 적자 폐업</div>`
+      ? `<div class="fail-reason broke" role="status">💸 매출 바닥! 적자 폐업</div>`
       : `<div class="fail-reason time" role="status">⏰ 영업 시간 종료! 목표 대비 <b>${fmtMan(res.shortfall || Math.max(0, res.goal - res.cash))}</b> 부족</div>`;
     /* v5.7 — 실패 화면 상단 3줄: 유지되는 진전 · 가장 큰 손실 · 다음 도전 한 줄 팁 (별점 0·구매 가능 0을 먼저 보여 주지 않는다) */
     const ins = failInsightFor(res);
@@ -13853,7 +13992,7 @@ const UI = {
         <div class="r-head"><div class="r-brand">사장님 살아남기</div><div class="r-kind">${spicy ? '영 업 정 산 · 매 운 맛' : '영 업 정 산 영 수 증'}</div></div>
         ${this.receiptLines(res)}
         <div class="r-sep"></div>
-        <div class="r-total"><span class="rl">최종 운영자금</span><span class="rv">${fmtMan(res.cash)}</span></div>
+        <div class="r-total"><span class="rl">최종 매출</span><span class="rv">${fmtMan(res.cash)}</span></div>
         <div class="r-goal short">목표 ${fmtMan(res.goal)} · <b>${pctR}%</b> 달성</div>
         <div class="r-short">부족 금액 <b>${fmtMan(res.shortfall)}</b></div>
         ${cleanNote}
@@ -14190,10 +14329,10 @@ const UI = {
           <div class="st-brand">🧾 월마감 정산</div>
           <div class="st-stage">${res.month} · ${res.name} <span class="r-stars">${res.stars || ''} ${res.tier || ''}</span></div>
         </div>
-        <div class="st-row st-rev" data-srow="rev"><span class="st-l">마감 운영자금</span><span class="st-v plus">${fmtMan(b.revenue)}</span></div>
+        <div class="st-row st-rev" data-srow="rev"><span class="st-l">마감 매출</span><span class="st-v plus">${fmtMan(b.revenue)}</span></div>
         ${rentRow}
         <div class="st-row st-ded" data-srow="labor"><span class="st-l">− 인건비<small>알바 ${b.hiresPart}명×${Math.round(SETTLE.laborPart / 10000)}만 · 정직원 ${b.hiresFull}명×${Math.round(SETTLE.laborFull / 10000)}만</small></span><span class="st-v minus">-${fmtMan(b.labor)}</span><i class="st-snap">찰칵!</i></div>
-        <div class="st-row st-ded" data-srow="material"><span class="st-l">− 재료비(원가)<small>운영자금의 ${Math.round(b.rate * 100)}%</small></span><span class="st-v minus">-${fmtMan(b.material)}</span><i class="st-snap">찰칵!</i></div>
+        <div class="st-row st-ded" data-srow="material"><span class="st-l">− 재료비(원가)<small>매출의 ${Math.round(b.rate * 100)}%</small></span><span class="st-v minus">-${fmtMan(b.material)}</span><i class="st-snap">찰칵!</i></div>
         ${bossRow}
         ${divRow}
         ${supRow}
@@ -14368,12 +14507,12 @@ const UI = {
         <div class="how-item">📋 <b>8월 근로감독관</b> — 6장을 보고 착한 사장님이면 <b>⭕ 괜찮아!</b>(오른쪽 스와이프·초록 버튼), 나쁜 사장님이면 <b>❌ 안 돼!</b>(왼쪽 스와이프·빨강 버튼) · 3번 틀리면 과태료! / 🏢 <b>10월 건물주 재계약</b> — 독소조항은 <b>❌ 안 돼!</b>, 괜찮은 약속은 <b>⭕ 괜찮아!</b> (7초 넘기면 서명 -3%!) / 🍂 <b>10월 내 상가 매입권 보유 시</b> — 🍂 가을 단체주문 대란(36초 안에 주문 9개 쳐내기)으로 대체!</div>
         <div class="how-item">🧾 <b>12월 최종보스 국세청 세무조사</b> — <b>내 상가 보유와 무관하게 무조건 등장!</b> 45초 안에 영수증 8장 분류(진짜 영수증 <b>⭕ 괜찮아!</b> / 가짜 영수증 <b>❌ 안 돼!</b>) + 연말 주문 4잔! 성공하면 <b>보너스 순수익 + 강력한 버프</b>, 3번 틀리면 추징금!</div>
         <div class="how-item">🍢 <b>5월부터 미스테리 진상!</b> 일반 손님인 척 앉아 카페에 없는 메뉴(떡볶이 · 라면 · 치킨 등)를 주문해요. 진상 배지·위기 바 예고는 없어요 — <b>오직 사장님만!</b> 그 손님이나 주문표 티켓을 직접 <b>톡!</b> 퇴치하면 보너스 팁 + 콤보 유지! 방치하면 삐빅! 감점 + 일반 진상으로 돌변!</div>
-        <div class="how-item">😤 <b>진상 멀티탭!</b> 진상 2톡 · 개진상 3톡. 정직원·특급은 0.6~0.8초씩 씨름하며 HP를 깎아요. 진상이 있으면 주문표 순번이 <b>?</b>로 흔들리고, 퇴장하면 <b>✨ 순서 복구!</b> 진상을 <b>2연속 놓치면</b> 구청 단속반 출동 → 1차 과태료 / 2차 영업정지(운영자금 -50%)!</div>
-        <div class="how-item">🏢 <b>건물주</b>(2월~): “월세 올릴까요?” 2~3톡 달래면 “그래, 다음 달에 보자~”. 방치하면 6초마다 압박이 세지고 <b>💸 월세 인상</b>으로 운영자금이 깎여요. 📸 <b>인플루언서</b>: 주문을 서빙하면 <b>떡상 보너스</b> + <b>6초 바이럴 매출 ×1.8</b>!</div>
+        <div class="how-item">😤 <b>진상 멀티탭!</b> 진상 2톡 · 개진상 3톡. 정직원·특급은 0.6~0.8초씩 씨름하며 HP를 깎아요. 진상이 있으면 주문표 순번이 <b>?</b>로 흔들리고, 퇴장하면 <b>✨ 순서 복구!</b> 진상을 <b>2연속 놓치면</b> 구청 단속반 출동 → 1차 과태료 / 2차 영업정지(매출 -50%)!</div>
+        <div class="how-item">🏢 <b>건물주</b>(2월~): “월세 올릴까요?” 2~3톡 달래면 “그래, 다음 달에 보자~”. 방치하면 6초마다 압박이 세지고 <b>💸 월세 인상</b>으로 매출이 깎여요. 📸 <b>인플루언서</b>: 주문을 서빙하면 <b>떡상 보너스</b> + <b>6초 바이럴 매출 ×1.8</b>!</div>
         <div class="how-item">🤒 <b>8월 사장님 투병!</b> 몸살·허리 삐끗으로 잠시 속도·효율·매출이 떨어져요. <b>🍵 쌍화탕/비타민</b>으로 즉시 회복하거나, 정직원·특급 직원 버프로 버텨요(디버프 절반!).</div>
         <div class="how-item">👆 <b>진상·고지서·청소는 톡 탭!</b> 바깥 우편배달부(고지서)를 미리 톡, 청소 톡! 버블이 뜬 더러운 테이블을 톡! 더러운 테이블은 청소 전엔 새 손님이 못 앉아요. (보스 태스크가 더러운 테이블 터치를 가로채지 않아요!)</div>
         <div class="how-item">👔 <b>채용 — 주문은 100% 사장님 몫!</b> 월마감에 <b>인건비</b>가 나가요 — 알바 <b>70만</b> · 정직원 <b>115만</b>! <b>알바(1P)</b> = 자동 청소·배달 픽업·질주 꼬마 제지 + 속도 +18%·팁 +8% / <b>정직원(2P)</b> = +진상·건물주·구청·고지서 자동 방어 + 속도 +22%·팁 +12% / <b>특급</b> = 약 1.9배 초고속 + 매출 +20% + 27초마다 🍰 디저트 무료 생성 (직접 톡!)</div>
-        <div class="how-item">⚡ <b>운영자금</b> — 시작 운영자금(예: 1월 90만)으로 출발! 주문·배달로 <b>매출</b>이 들어오면 불어나고, 실수·과태료·악플에 깎여요. 제한 시간 안에 <b>목표 운영자금</b>을 돌파하면 클리어, 0이면 폐업. 실제로 벌어들인 돈은 <b>누적 매출</b>로 쌓여 최종 점수 카드에 나와요! 콤보 8이면 <b>피크타임 10초</b>(속도·매출 상승)! 레벨업 정상화면에서 성장 카드를 골라요. 📈 <b>누적 레벨(Lv.1~20)</b>과 경험치는 달이 바뀌어도 <b>이어서 누적</b>돼요.</div>
+        <div class="how-item">⚡ <b>매출</b> — <b>시작 운영자금</b>(예: 1월 90만)에서 출발! 주문·배달로 <b>매출</b>이 들어오면 불어나고, 실수·과태료·악플에 깎여요. 제한 시간 안에 <b>목표 매출</b>을 돌파하면 클리어, 0이면 폐업. 실제로 벌어들인 돈은 <b>누적 매출</b>로 쌓여 최종 점수 카드에 나와요! 콤보 8이면 <b>피크타임 10초</b>(속도·매출 상승)! 레벨업 정상화면에서 성장 카드를 골라요. 📈 <b>누적 레벨(Lv.1~20)</b>과 경험치는 달이 바뀌어도 <b>이어서 누적</b>돼요.</div>
         <div class="how-item">🌙 <b>자영업자의 밤</b> — 달을 클리어하면 영수증 전에 그날 그림에 꼭 맞는 한탄 한 줄(컵라면·어묵 꼬치·머그컵·대걸레·선풍기 등)이 나와요. [정산하러 가기 ▶]를 누르면 영수증으로!</div>
         <div class="how-item">🏆 <b>닉네임 · 누적 매출 카드 · 도전장!</b> 첫 시작 때 별명(최대 12자, 기본 ‘사장님’)을 정해요. 실패하면 <b>[🏆 최종 점수 보기]</b>로 별명·도달 월·<b>누적 매출</b>·등급 칭호 도장(폐업 위기 → 동네 버팀목 → 줄 서는 맛집 → 상권 포식자 → 전설의 갓물주)을 확인! <b>[📤 도전장 보내기]</b>로 <code>?chal=이름:누적매출</code> 링크를 복사해 보내면, 친구 화면 상단에 <b>“🔥 OOO님의 누적 매출 5,101만! 이겨 보실래요?”</b>가 떠요. 플레이 중 상단 <b>BEST / 🚩 도전장 목표선</b>을 돌파하면 <b>NEW RECORD! 🏆</b>!</div>
         <div class="how-item">⭐ <b>리뷰 별점 & 영구 강화 · 가게 상점!</b> 클리어하면 <b>리뷰 별점(★)</b>을 얻어요(보스 성공 시 +1★). 🔧 영구 강화(Lv.10까지 계단식 비용) · 🏪 가게 상점(설비 5/2/3단계 · 소모품 7종 · 💎 드림 아이템 3종)은 결과·정산 화면에서 <b>구매 가능 개수</b> 배지로 바로 안내해요. 실패해도 <b>장비 업그레이드하고 다시 도전!</b></div>
@@ -14546,7 +14685,7 @@ const UI = {
 
     set('pct', Math.round(pct) + '%', (v) => { el.cashPct.textContent = v; });
     set('fill', Math.max(0, Math.min(100, pct)).toFixed(1), (v) => { el.cashFill.style.width = v + '%'; });
-    set('label', g.state === 'title' ? '영업 준비' : `운영자금 ${fmtMan(cash)} / ${fmtMan(goal)}`, (v) => { el.cashLabel.textContent = v; });
+    set('label', g.state === 'title' ? '영업 준비' : `매출 ${fmtMan(cash)} / ${fmtMan(goal)}`, (v) => { el.cashLabel.textContent = v; });
     const low = g.state === 'playing' && pct < 25;
     set('low', low, (v) => el.cashBar.classList.toggle('low', v));
     // 매출 팝/균열 애니 — v4.8: 상승은 gainFxQ 큐로 받아 황금 플래시·바운스·팝업·스파크까지 (아래 _gainFx)
@@ -14563,9 +14702,14 @@ const UI = {
     set('weather', g.st ? g.st.weatherIcon : '☀️', (v) => { el.weather.textContent = v; });
 
     // 콤보 / 피버 / 상태
+    /* v5.7.1 — 20콤보+ 단계별 콤보 칩 색·강조 (20+ / 25+ / 30+ / 40+ / 50+) */
     set('combo', g.combo, (v) => {
-      el.comboPill.textContent = v > 0 ? `🔥 콤보 ${v}` : '🔥 콤보 0';
+      const st = v >= 20 ? comboLegendStyle(v) : null;
+      el.comboPill.textContent = v > 0 ? (st ? `🔥 콤보 ${v} · ${st.chip}` : `🔥 콤보 ${v}`) : '🔥 콤보 0';
       el.comboPill.classList.toggle('on', v > 0);
+      el.comboPill.classList.remove('t20', 't25', 't30', 't40', 't50');
+      if (st) el.comboPill.classList.add('t' + st.tier);
+      el.comboPill.setAttribute('data-tier', st ? st.chip : '');
     });
     if (g.comboPop > 0.2 && !L.comboPop) { L.comboPop = true; el.comboPill.classList.remove('pop'); void el.comboPill.offsetWidth; el.comboPill.classList.add('pop'); }
     if (g.comboPop <= 0.01) { L.comboPop = false; el.comboPill.classList.remove('pop'); }
@@ -14677,7 +14821,7 @@ const UI = {
       const s = el.stopStamp; if (!s) return;
       if (!v) { s.className = 'stop-stamp'; s.innerHTML = ''; return; }
       s.innerHTML = v === 'stop'
-        ? '<div class="ss-inner"><span class="ss-ico">⛔</span><span class="ss-txt">영업정지</span><span class="ss-sub">운영자금 -50%!</span></div>'
+        ? '<div class="ss-inner"><span class="ss-ico">⛔</span><span class="ss-txt">영업정지</span><span class="ss-sub">매출 -50%!</span></div>'
         : '<div class="ss-inner fine"><span class="ss-ico">📋</span><span class="ss-txt">과태료</span></div>';
       s.className = 'stop-stamp';
       void s.offsetWidth;
@@ -14731,14 +14875,19 @@ const UI = {
       if (cf) {
         el.rail.classList.remove('rail-pop'); void el.rail.offsetWidth; el.rail.classList.add('rail-pop');
         if (cf.tier !== 'small') {
-          /* v5.3 — 연속 콤보 도파민 티어 문구: 5 좋아요! · 8 피크타임! · 10 대박! · 15 미쳤다!! · 20+ 전설의 손놀림!! */
+          /* v5.3 — 연속 콤보 도파민 티어 문구: 5 좋아요! · 8 피크타임! · 10 대박! · 15 미쳤다!! · 20+ 단계별 문구 (v5.7.1) */
           const lab = cf.label || (cf.tier === 'mid' ? '좋아요!' : cf.tier === 'big' ? '피크타임!' : cf.n >= 20 ? '전설의 손놀림!!' : cf.n >= 15 ? '미쳤다!!' : '대박!');
           const sub = cf.kind === 'order' ? '순서 콤보 · ' + lab : lab;
-          /* v5.7 — 20콤보+ 단계별 잔상 클래스: legend20 + legend25/30/40/50/60… (콤보가 쌓일수록 연출 단계 상승) */
+          /* v5.7.1 — 20콤보+ 단계별 잔상: legend20 + legend25/30/40/50 (50+는 legend50) + 단계 배지 */
           let tierCls = cf.n >= 15 ? ' n15' : cf.n >= 10 ? ' n10' : cf.tier === 'big' ? ' n8' : ' n5';
-          if (cf.n >= 20) { const lt = comboLegendTier(cf.n); tierCls = ' legend20' + (lt > 20 ? ' legend' + lt : ''); }
-          const popMs = cf.n >= 40 ? 1450 : cf.n >= 30 ? 1350 : cf.n >= 20 ? 1250 : 1000;
-          this._showPop(`<span class="cp-main">×${cf.n} COMBO!</span><span class="cp-sub">${sub}</span>`, 'combo-pop show tier-' + cf.tier + tierCls + (cf.kind === 'order' ? ' order' : '') + (cf.rainbow ? ' rainbow' : ''), cf.col || '#FFC83D', popMs);
+          let badge = '';
+          if (cf.n >= 20) {
+            const st = comboLegendStyle(cf.n);
+            tierCls = ' legend20' + (st.tier > 20 ? ' ' + st.cls : '');
+            badge = `<span class="cp-badge">${st.badge}</span>`;
+          }
+          const popMs = cf.n >= 50 ? 1650 : cf.n >= 40 ? 1500 : cf.n >= 30 ? 1400 : cf.n >= 25 ? 1350 : cf.n >= 20 ? 1250 : 1000;
+          this._showPop(`${badge}<span class="cp-main">×${cf.n} COMBO!</span><span class="cp-sub">${sub}</span>`, 'combo-pop show tier-' + cf.tier + tierCls + (cf.kind === 'order' ? ' order' : '') + (cf.rainbow ? ' rainbow' : ''), cf.col || '#FFC83D', popMs);
         }
       }
     }
