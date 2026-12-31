@@ -1712,6 +1712,13 @@ button:active { transform: translateY(2px); }
 
 /* ---- v5.0 12월 완주 엔딩 영수증 · 보스 결과 칩 · 정산 보너스 행 ---- */
 .receipt.clear.ending { border-top-color: #E0A030; box-shadow: 0 0 0 3px #FFC83D, 0 8px 0 #6B4B24, 0 0 34px rgba(255,200,61,.55); }
+/* ---- v5.7.3 12월 완주 축포(꽃가루 리본 + 반짝 스파크) 캔버스 오버레이 ----
+   화면 좌·우 하단에서 팡!! 하고 솟구치는 파티클 — 영수증·버튼 위에 그리되 pointer-events: none 으로 클릭·스크롤을 막지 않는다.
+   3.9초 뒤 JS가 스스로 정지하고 .off 로 다시 숨긴다. */
+.fx-confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 60; }
+.fx-confetti.off { display: none; }
+.fx-confetti canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+@media (prefers-reduced-motion: reduce) { .fx-confetti { display: none; } }
 /* ---- v5.7.2 12월 완주 축하 멘트 카드 (엔딩 영수증 헤더 바로 아래 · 딥그린 + 노란 테두리 · CSS 경량 컨페티) ---- */
 .end-congrats { position: relative; overflow: hidden; text-align: center; margin: 6px 0 8px; padding: 12px 12px 11px; border-radius: 16px;
   background: linear-gradient(180deg, #256B58 0%, #1E5A4B 55%, #154438 100%);
@@ -2268,6 +2275,8 @@ button:active { transform: translateY(2px); }
   <svg id="tutSpot" class="tut-spot hidden" aria-hidden="true" focusable="false"><path id="tutSpotDim" class="tut-spot-dim" fill-rule="evenodd" d=""></path><g id="tutSpotRings"></g></svg>
 
   <div id="overlay" class="hidden"></div>
+  <!-- v5.7.3 — 12월 완주 축포 캔버스 (pointer-events none · overflow hidden · 3.9초 뒤 자동 종료) -->
+  <div id="fxConfetti" class="fx-confetti off" aria-hidden="true"><canvas id="fxConfettiCanvas"></canvas></div>
 </div>
 <script>
 
@@ -4146,7 +4155,8 @@ const Sound = (() => {
   let muted = false, unlocked = false;
   let mode = 'off', stepIdx = 0, nextNoteT = 0, schedTimer = null;
   const stats = { osc: 0, noise: 0, silent: 0, unlockCalls: 0, combo: 0, comboLast: '', comboTier: 0, payLast: 0, popLast: 0,
-    paySpark: false, popSpark: false, payFreqs: [], popFreqs: [], legendFreqs: [], legendSig: null, cur: null };
+    paySpark: false, popSpark: false, payFreqs: [], popFreqs: [], legendFreqs: [], legendSig: null, cur: null,
+    fanfareCalls: 0, fanfareFreqs: [] };
   const MODES = {
     title:  { bpm: 96,  lead: [72, 0, 76, 0, 79, 0, 76, 0, 74, 0, 77, 0, 79, 0, 0, 0], bass: [48, 0, 0, 0, 55, 0, 0, 0, 50, 0, 0, 0, 55, 0, 0, 0], vol: 0.55, hat: 0 },
     calm:   { bpm: 108, lead: [72, 76, 79, 76, 74, 77, 81, 77, 72, 76, 79, 84, 81, 79, 76, 0], bass: [48, 0, 55, 0, 48, 0, 55, 0, 45, 0, 52, 0, 45, 0, 52, 0], vol: 0.6, hat: 0 },
@@ -4439,6 +4449,33 @@ const Sound = (() => {
     /* v5.1 — 보스전 시작! / NEW RECORD! 🏆 황금 팡파르 */
     bossGo() { tone({ freq: 220, freq2: 880, type: 'sawtooth', dur: 0.22, vol: 0.3 }); noise({ freq: 800, freq2: 4000, dur: 0.18, vol: 0.24 }); tone({ freq: 110, freq2: 55, type: 'sine', dur: 0.3, vol: 0.42, delay: 0.12 }); },
     newRecord() { [659, 784, 988, 1319, 1568, 2093].forEach((f, i) => tone({ freq: f, type: 'triangle', dur: 0.24, vol: 0.34, delay: i * 0.055 })); noise({ freq: 6000, freq2: 900, dur: 0.45, vol: 0.26 }); tone({ freq: 131, freq2: 65, type: 'sine', dur: 0.35, vol: 0.34 }); },
+    /* v5.7.3 — 12월 완주 팡파르: ① 축포 발사·터짐 팝 2연타(필터드 노이즈 + 로우 펀치) + ② 승전 브라스/차임 아르페지오 C5→E5→G5→C6 + 홀드 화음·따뜻한 잔향 (총 ~2.1초 · 외부 음원 0 · 음소거/볼륨 설정 그대로) */
+    fanfare() {
+      stats.fanfareCalls = (stats.fanfareCalls || 0) + 1;
+      stats.cur = [];
+      /* ① 축포 2연타 팝 */
+      noise({ freq: 2400, freq2: 360, dur: 0.16, vol: 0.40, ftype: 'bandpass', q: 0.6 });
+      tone({ freq: 165, freq2: 52, type: 'sine', dur: 0.24, vol: 0.58 });
+      noise({ freq: 3200, freq2: 520, dur: 0.14, vol: 0.32, ftype: 'bandpass', q: 0.7, delay: 0.15 });
+      tone({ freq: 190, freq2: 58, type: 'sine', dur: 0.22, vol: 0.46, delay: 0.15 });
+      noise({ freq: 6800, freq2: 1600, dur: 0.62, vol: 0.16, delay: 0.06 });   // 반짝 잔불
+      /* ② 승전 멜로디 — C5→E5→G5→C6→G5→C6(홀드): 트라이앵글 + 쏘우 브라스 질감 + 한 옥타브 아래 웅장함 */
+      const mel = [[523.25, 0.16, 0.16], [659.25, 0.30, 0.16], [783.99, 0.44, 0.16], [1046.50, 0.58, 0.22], [783.99, 0.82, 0.14], [1046.50, 0.96, 0.92]];
+      mel.forEach(([f, at, dur]) => {
+        tone({ freq: f, type: 'triangle', dur: dur + 0.06, vol: 0.34, delay: at, attack: 0.008 });
+        tone({ freq: f, type: 'sawtooth', dur: dur, vol: 0.13, delay: at });
+        tone({ freq: f * 0.5, type: 'triangle', dur: dur + 0.04, vol: 0.14, delay: at + 0.008 });
+      });
+      /* ③ 최종 화음 C장조(C-E-G-C) 홀드 + 저음 베이스 */
+      [523.25, 659.25, 783.99, 1046.50].forEach((f, i) => tone({ freq: f, type: 'triangle', dur: 1.0, vol: 0.17, delay: 0.98 + i * 0.012 }));
+      tone({ freq: 130.81, type: 'sine', dur: 1.02, vol: 0.34, delay: 0.98 });
+      tone({ freq: 196.00, type: 'triangle', dur: 0.92, vol: 0.15, delay: 0.98 });
+      /* ④ 반짝이는 차임 아르페지오 + 따뜻한 잔향 에코 */
+      [1046.50, 1318.51, 1567.98, 2093.00].forEach((f, i) => tone({ freq: f, type: 'sine', dur: 0.22, vol: 0.17 - i * 0.02, delay: 1.10 + i * 0.075 }));
+      [523.25, 659.25, 783.99, 1046.50].forEach((f, i) => tone({ freq: f, type: 'sine', dur: 0.58, vol: 0.09, delay: 1.06 + i * 0.16 }));
+      stats.fanfareFreqs = stats.cur.slice();
+      stats.cur = null;
+    },
   };
 
   /* ---------- BGM 스케줄러 (v5.1 — 보스 모드의 kick · snare · pulse · leadType/bassType 확장) ---------- */
@@ -13170,6 +13207,141 @@ function tutRoundRectPath(x, y, w, h, r) {
 
 /* v4.2 — 레벨업 사장님 일러스트는 art.gen.js 의 ART_BOSS_HYPE(병맛 극화체)로 교체 (기존 SVG 포트레이트 제거) */
 
+/* =====================================================================
+   v5.7.3 — 12월 완주 축포 (경량 Canvas 파티클 · 외부 라이브러리 0)
+   화면 좌·우 하단에서 팡!! 하고 솟구쳐 포물선으로 떨어지는 색종이 리본 + 반짝 스파크.
+   · 3.9초 뒤 자동 종료 (raf 정지 · 캔버스 비움 · .off 로 다시 숨김) — 계속 돌며 CPU 먹지 않는다
+   · pointer-events: none · overflow: hidden — 버튼 클릭·스크롤·가로 오버플로 방해 0
+   · prefers-reduced-motion: reduce 면 재생하지 않는다
+   ===================================================================== */
+const END_FX_COLORS = ['#FFC83D', '#FFE878', '#FF6B5E', '#FF4757', '#5FE3A1', '#1E8A6E', '#FFF6E0', '#5BC8FF', '#FF8AC0'];
+const END_FX_SPARKS = ['#FFF6E0', '#FFE878', '#FFC83D', '#FFFFFF', '#9BE8FF'];
+const END_FX = (() => {
+  const DURATION = 3900;
+  let wrap = null, cv = null, cx = null, raf = 0, parts = [], t0 = 0, lastT = 0, running = false, fired = 0, reduced = false, runId = 0;
+  let W = 390, H = 844;
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+  const isReduced = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  function ensure() {
+    if (cv && cv.isConnected) return true;
+    wrap = document.getElementById('fxConfetti');
+    cv = document.getElementById('fxConfettiCanvas');
+    cx = cv ? cv.getContext('2d') : null;
+    return !!(wrap && cv && cx);
+  }
+  function fit() {
+    W = wrap.clientWidth || window.innerWidth || 390;
+    H = wrap.clientHeight || window.innerHeight || 844;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  /* 한 발 — side: -1 왼쪽 하단 · +1 오른쪽 하단 · 0 가운데 */
+  function volley(side, power) {
+    const ox = side < 0 ? W * 0.06 : side > 0 ? W * 0.94 : W * 0.5;
+    const oy = side === 0 ? H * 0.74 : H * 0.98;
+    const aim = side < 0 ? -Math.PI / 2 + 0.42 : side > 0 ? -Math.PI / 2 - 0.42 : -Math.PI / 2;
+    const nPaper = Math.round(58 * power), nSpark = Math.round(20 * power);
+    for (let i = 0; i < nPaper; i++) {
+      const a = aim + rand(-0.42, 0.42);
+      const sp = rand(860, 1520) * (0.84 + 0.16 * power);
+      parts.push({ k: 'paper', x: ox + rand(-10, 10), y: oy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+        g: rand(900, 1100), w: rand(5, 9), h: rand(10, 17), color: pick(END_FX_COLORS), round: Math.random() < 0.16,
+        rot: rand(0, 6.283), vr: rand(-6, 6), flip: rand(0, 6.283), vf: rand(4.5, 10), life: rand(2.7, 3.85), age: 0 });
+    }
+    for (let i = 0; i < nSpark; i++) {
+      const a = aim + rand(-0.62, 0.62);
+      const sp = rand(460, 1180) * (0.84 + 0.16 * power);
+      parts.push({ k: 'spark', x: ox, y: oy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+        g: rand(150, 320), size: rand(1.5, 3.2), color: pick(END_FX_SPARKS), flip: rand(0, 6.283), life: rand(0.55, 1.25), age: 0 });
+    }
+  }
+  function stop() {
+    running = false; runId += 1;
+    if (raf) { cancelAnimationFrame(raf); raf = 0; }
+    parts = [];
+    if (cx) { try { cx.clearRect(0, 0, W, H); } catch (e) {} }
+    if (!wrap) wrap = document.getElementById('fxConfetti');
+    if (wrap) wrap.classList.add('off');
+  }
+  function step(ts) {
+    if (!running) return;
+    const dt = Math.min(0.05, Math.max(0.001, (ts - lastT) / 1000));
+    lastT = ts;
+    const el = ts - t0;
+    cx.clearRect(0, 0, W, H);
+    const tail = Math.min(1, Math.max(0, (DURATION - el) / 500));   // 마지막 0.5초 동안 서서히 옅어짐
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const p = parts[i];
+      p.age += dt;
+      if (p.age >= p.life) { parts.splice(i, 1); continue; }
+      p.vy += p.g * dt;
+      if (p.k === 'paper') {
+        /* 상승할 땐 쭉 올라가고, 떨어질 때만 종잇조각처럼 공기 저항으로 천천히 흩날린다 */
+        const dg = Math.pow(p.vy > 0 ? 0.952 : 0.995, dt * 60);
+        p.vx *= dg; if (p.vy > 0) p.vy *= dg;
+        p.x += p.vx * dt + Math.sin(p.age * 5.2 + p.flip) * 34 * dt;
+        p.y += p.vy * dt;
+        p.rot += p.vr * dt;
+        if (p.y > H + 40 || p.x < -50 || p.x > W + 50) { parts.splice(i, 1); continue; }
+        const fade = Math.min(1, (p.life - p.age) / 0.45);
+        cx.save();
+        cx.translate(p.x, p.y);
+        cx.rotate(p.rot + Math.sin(p.age * p.vf) * 0.55);
+        cx.scale(0.35 + 0.65 * Math.abs(Math.cos(p.flip + p.age * p.vf)), 1);   // 리본이 뒤집히는 느낌
+        cx.globalAlpha = Math.max(0, Math.min(1, fade * tail));
+        cx.fillStyle = p.color;
+        if (p.round) { cx.beginPath(); cx.arc(0, 0, p.w * 0.55, 0, 6.283); cx.fill(); }
+        else cx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        cx.restore();
+      } else {
+        const dg = Math.pow(0.972, dt * 60); p.vx *= dg; p.vy *= dg;
+        p.x += p.vx * dt; p.y += p.vy * dt;
+        if (p.y > H + 30) { parts.splice(i, 1); continue; }
+        const a = Math.max(0, 1 - p.age / p.life);
+        const tw = 0.65 + 0.35 * Math.sin(p.age * 32 + p.flip);   // 반짝임
+        const s = p.size * (0.55 + 0.7 * a);
+        cx.globalAlpha = Math.max(0, Math.min(1, a * tw * tail));
+        cx.fillStyle = p.color;
+        cx.beginPath(); cx.moveTo(0, -s * 2.4); cx.lineTo(s * 0.55, 0); cx.lineTo(0, s * 2.4); cx.lineTo(-s * 0.55, 0); cx.closePath(); cx.fill();
+        cx.beginPath(); cx.moveTo(-s * 2.4, 0); cx.lineTo(0, s * 0.55); cx.lineTo(s * 2.4, 0); cx.lineTo(0, -s * 0.55); cx.closePath(); cx.fill();
+        cx.beginPath(); cx.arc(0, 0, s * 0.72, 0, 6.283); cx.fill();
+      }
+    }
+    cx.globalAlpha = 1;
+    if (el >= DURATION || parts.length === 0) { stop(); return; }
+    raf = requestAnimationFrame(step);
+  }
+  function fire() {
+    if (isReduced()) { reduced = true; stop(); return false; }
+    reduced = false;
+    if (!ensure()) return false;
+    if (raf) { cancelAnimationFrame(raf); raf = 0; }
+    parts = [];
+    wrap.classList.remove('off');
+    fit();
+    runId += 1;
+    const my = runId;
+    t0 = performance.now(); lastT = t0; running = true; fired += 1;
+    volley(-1, 1.0); volley(1, 1.0);                       // 좌·우 하단에서 팡!!
+    setTimeout(() => { if (running && my === runId) { volley(-1, 0.72); volley(1, 0.72); } }, 170);   // 2연타
+    setTimeout(() => { if (running && my === runId) volley(0, 0.55); }, 430);                       // 가운데 한 방
+    cx.clearRect(0, 0, W, H);
+    raf = requestAnimationFrame(step);
+    return true;
+  }
+  function info() {
+    if (!wrap) wrap = document.getElementById('fxConfetti');
+    return { running, count: parts.length, fired, reduced, duration: DURATION,
+      hidden: wrap ? wrap.classList.contains('off') : true,
+      pointerEvents: wrap ? getComputedStyle(wrap).pointerEvents : '', overflow: wrap ? getComputedStyle(wrap).overflow : '',
+      zIndex: wrap ? getComputedStyle(wrap).zIndex : '', canvasW: cv ? cv.width : 0, canvasH: cv ? cv.height : 0 };
+  }
+  return { fire, stop, info };
+})();
+
 const UI = {
   el: {}, _last: {}, _slotSig: '---', _cards: [], _result: null, _returnTo: 'title', _toastT: 0, _lastStage: 0,
 
@@ -13993,6 +14165,13 @@ const UI = {
           <div class="us-title">⭐ 리뷰 별점 +${res.fame} 획득 (총 ${PERM_STATE.fame})${res.bossStars ? ' · 보스 보너스 ★+' + res.bossStars : ''} · 누적 Lv.${G ? G.level : res.level} · 순서 정확도 ${res.accuracy || 0}% · 퍼펙트 웨이브 ${res.perfectWaves || 0}회 · 최고 콤보 ${res.bestCombo} · 피버 ${res.feverCount}회</div>
         </div>
       </div></div>`, 'ov ov-dim');
+      /* v5.7.3 — 12월 완주 엔딩 영수증이 처음 열릴 때 축포 + 팡파르 1회.
+         정산 후 [영수증으로] 재진입(res.settled)·상점 복귀 재렌더(_fxPlayed) 시 중복 재생 없음, 12월 재완주(새 결과)면 다시 재생 */
+      if (res.isFinal && !res.settled && !res._fxPlayed) {
+        res._fxPlayed = true;
+        END_FX.fire();
+        Sound.sfx.fanfare();
+      }
       return;
     }
     // 실패 — v4.2: 최상단에 병맛 극화체 좌절 일러스트 + 어느 레벨에서 쓰러졌는지 + 달성률
@@ -15356,6 +15535,7 @@ window.__SB = {
   },
   geo() { return { H: R.H, EXT: R.EXT, OY: R.OY, scale: R.scale, cssW: R.cssW, cssH: R.cssH }; },
   forceResult(clearedFlag, reason) { finish(!!clearedFlag, reason); },
+  fx() { return END_FX.info(); },
   perm() { return Object.assign({}, PERM_STATE); },
   addFame(n) { PERM_STATE.fame += n; savePerm('fame'); },
   setPat(id, ratio) { const c = custById(id); if (!c) return false; c.pat = c.patMax * ratio; return true; },
